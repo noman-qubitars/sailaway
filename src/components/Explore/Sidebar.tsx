@@ -60,10 +60,14 @@ const Sidebar = () => {
                                 values={priceRange}
                                 onChange={(newValues) => setPriceRange(newValues)}
                                 renderTrack={({ props, children }) => {
-                                    type Props = {
-                                        key?: string; 
-                                    } & Record<string, any>;
-                                    const { key, ...restProps } = props as Props;
+                                    type TrackProps = {
+                                        key?: string;
+                                        style: React.CSSProperties;
+                                        ref: React.Ref<HTMLDivElement>;
+                                        onMouseDown: React.MouseEventHandler<HTMLDivElement>;
+                                        onTouchStart: React.TouchEventHandler<HTMLDivElement>;
+                                    };
+                                    const { key, ...restProps } = props as TrackProps;
                                     return (
                                         <div key={key} {...restProps} className="h-2 bg-gray-300 rounded-lg relative mt-[14px] mx-2">
                                             <div
