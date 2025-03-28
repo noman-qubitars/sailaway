@@ -199,7 +199,7 @@ const Sidebar = () => {
                                     <label key={idx} className="flex items-center space-x-2 cursor-pointer">
                                         <input
                                             type="checkbox"
-                                            checked={selectedOptions[filter.category ?? ""]?.includes(option.label) || false}
+                                            checked={selectedOptions[filter.category ?? ""]?.includes(option.label ?? "") || false}
                                             onChange={() => handleOptionChange(filter.category, option.label ?? "")}
                                             className="w-4 h-4"
                                         />
