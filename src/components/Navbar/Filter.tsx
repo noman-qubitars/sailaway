@@ -7,6 +7,13 @@ import Calendar from "./Calendar";
 import { IoSearch } from "react-icons/io5";
 import { CiLocationArrow1 } from "react-icons/ci";
 
+interface Item {
+  id: number;
+  label: string;
+  dropdownType?: string;
+  placeholder: string;
+}
+
 const Filter: React.FC = () => {
 
   const [activeDropdown, setActiveDropdown] = useState<number | null>(null);
@@ -90,7 +97,7 @@ const Filter: React.FC = () => {
     setActiveDropdown(null); // Close dropdown safely
   };
 
-  const getButtonLabel = (item: any) => {
+  const getButtonLabel = (item: Item) => {
     if (item.label === "Guests") {
       const totalGuests = Number(counts.Adults) + Number(counts.Children);
       return totalGuests > 0 ? `${totalGuests} ${totalGuests === 1 ? "Guest" : "Guests"}` : item.label;
