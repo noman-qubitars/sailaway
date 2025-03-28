@@ -9,11 +9,17 @@ import "slick-carousel/slick/slick-theme.css";
 import { FaRegHeart, FaHeart } from "react-icons/fa";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 
+interface CustomPrevArrowProps {
+    onClick?: React.MouseEventHandler<HTMLButtonElement>;
+    className?: string;
+    style?: React.CSSProperties;
+}
+
 const Featured = () => {
 
     const [favorites, setFavorites] = useState<{ [key: number]: boolean }>({});
     const [activeSlide, setActiveSlide] = useState(0);
-    const sliderRef = useRef<any>(null);
+    const sliderRef = useRef<InstanceType<typeof Slider> | null>(null);
 
     const toggleFavorite = (id: number) => {
         setFavorites((prev) => ({
@@ -22,7 +28,7 @@ const Featured = () => {
         }));
     };
 
-    const CustomPrevArrow = (props: any) => {
+    const CustomPrevArrow = (props: CustomPrevArrowProps) => {
         const { onClick } = props;
         return (
             <button
@@ -34,7 +40,7 @@ const Featured = () => {
         );
     };
 
-    const CustomNextArrow = (props: any) => {
+    const CustomNextArrow = (props: CustomPrevArrowProps) => {
         const { onClick } = props;
         return (
             <button

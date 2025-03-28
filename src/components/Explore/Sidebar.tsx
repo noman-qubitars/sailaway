@@ -16,7 +16,7 @@ const Sidebar = () => {
         "Number of bathrooms": 0,
     });
     const [selected, setSelected] = useState("ft.");
-    const [selectedOptions, setSelectedOptions] = useState<{ [key: string]: any }>({});
+    const [selectedOptions, setSelectedOptions] = useState<{ [key: string]: string[] }>({});
 
     const handleIncrement = (category: string) => {
         setCounts((prev) => ({ ...prev, [category]: prev[category] + 1 }));
@@ -33,7 +33,7 @@ const Sidebar = () => {
         setSelectedOptions((prev) => ({
             ...prev,
             [category]: prev[category]?.includes(value)
-                ? prev[category].filter((item: any) => item !== value)
+                ? prev[category].filter((item: string) => item !== value)
                 : [...(prev[category] || []), value],
         }));
     };
@@ -60,7 +60,10 @@ const Sidebar = () => {
                                 values={priceRange}
                                 onChange={(newValues) => setPriceRange(newValues)}
                                 renderTrack={({ props, children }) => {
-                                    const { key, ...restProps } = props as any;
+                                    type Props = {
+                                        key?: string; 
+                                    } & Record<string, any>;
+                                    const { key, ...restProps } = props as Props;
                                     return (
                                         <div key={key} {...restProps} className="h-2 bg-gray-300 rounded-lg relative mt-[14px] mx-2">
                                             <div

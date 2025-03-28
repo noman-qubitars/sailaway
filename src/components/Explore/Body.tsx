@@ -12,7 +12,7 @@ const Body = () => {
 
     const [favorites, setFavorites] = useState<{ [key: number]: boolean }>({});
     const [activeSlide, setActiveSlide] = useState(0);
-    const sliderRef = useRef<any>(null);
+    const sliderRef = useRef<InstanceType<typeof Slider> | null>(null);
 
     const toggleFavorite = (id: number) => {
         setFavorites((prev) => ({
