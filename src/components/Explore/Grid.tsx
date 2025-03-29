@@ -2,6 +2,7 @@
 
 import { useState, useRef } from "react";
 import { BodyData } from "@/data/Explore";
+import { useRouter } from 'next/navigation'
 import Image from "next/image";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
@@ -13,6 +14,7 @@ const Grid = () => {
     const [favorites, setFavorites] = useState<Record<number, Record<number, boolean>>>({});
     const [activeSlide, setActiveSlide] = useState(0);
     const sliderRef = useRef<InstanceType<typeof Slider> | null>(null);
+    const router = useRouter();
 
     const toggleFavorite = (itemId: number, imgIndex: number) => {
         setFavorites((prev) => ({
@@ -36,9 +38,13 @@ const Grid = () => {
         afterChange: (index: number) => setActiveSlide(index),
     };
 
+    const handleNavigate = (id: number | string) => {
+        router.push(`/detail/${id}`);
+    };
+
     return (
         <div className="grid grid-cols-3 gap-3 mt-[12px]">
-            {BodyData.slice(2).map((item, index) => (
+            {BodyData.map((item, index) => (
                 <div key={index} className="bg-white rounded-lg shadow-md overflow-hidden h-[28.4rem]">
                     <div className="relative">
                         <Slider ref={sliderRef} {...settings}>
@@ -59,6 +65,13 @@ const Grid = () => {
                                             ></button>
                                         ))}
                                     </div>
+                                    {item.feature && (
+                                        <div className={`absolute left-2 top-2 text-white px-[8px] py-[4px] rounded-full font-plusjakarta font-extrabold text-[11px]
+                                         ${item.feature === "Instant booking" ? "bg-[#001B48]" : "bg-[#C3974C]"}
+                                        `}>
+                                            {item.feature}
+                                        </div>
+                                    )}
                                     <div className="absolute top-2 right-2 text-[#F7F7F7]/50 text-[24px] cursor-pointer"
                                         onClick={() => toggleFavorite(item.id, index)}>
                                         {favorites[item.id]?.[index] ? (
@@ -115,7 +128,9 @@ const Grid = () => {
                                 </span>
                                 <span className="text-[#3D3D3D] font-plusjakarta font-normal text-[13px]">{item.day}</span>
                             </div>
-                            <button className="px-[24px] py-[8px] cursor-pointer font-plusjakarta font-extrabold text-[13px] bg-[#001B48] text-white rounded-full">
+                            <button className="px-[24px] py-[8px] cursor-pointer font-plusjakarta font-extrabold text-[13px] bg-[#001B48] text-white rounded-full"
+                                onClick={() => handleNavigate(item.id)}
+                            >
                                 {item.btn}
                             </button>
                         </div>

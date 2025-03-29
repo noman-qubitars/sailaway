@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { BodyData } from "@/data/Explore";
+import { BodyHeaderData } from "@/data/Explore";
 import Image from "next/image";
 import { MdKeyboardArrowDown, MdOutlineKeyboardArrowUp } from "react-icons/md";
 import Grid from "./Grid";
@@ -13,7 +13,7 @@ const Body = () => {
     const [isOpen, setIsOpen] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);
     const [selectedLabel, setSelectedLabel] = useState(
-        BodyData[0]?.link?.[0]?.label || "Select"
+        BodyHeaderData[0]?.link?.[0]?.label || "Select"
     );
     const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
     const [activeTab, setActiveTab] = useState<string>("grids");
@@ -35,15 +35,15 @@ const Body = () => {
             <div className="flex justify-between gap-2">
                 <div className="flex items-center gap-1">
                     <h2 className="font-plusjakarta text-[#B0B0B0] font-normal text-[13px]">
-                        {BodyData[0].title}
+                        {BodyHeaderData[0].title}
                     </h2>
                     <h2 className="font-plusjakarta text-[#012A50] font-normal text-[13px]">
-                        {BodyData[0].main}
+                        {BodyHeaderData[0].main}
                     </h2>
                 </div>
                 <div className="flex items-center gap-2">
                     <button className="flex items-center bg-white boxshadow-btn gap-1 z-10 font-medium cursor-pointer px-[8px] py-[12px] min-w-[103px] h-[26px] border border-[#E4E4E4] rounded-full font-plusjakarta text-[13px]">
-                        {BodyData[0].btng?.map((item) => {
+                        {BodyHeaderData[0].btng?.map((item) => {
                             const tabValue = item.label?.toLowerCase() ?? "";
                             const isActive = activeTab === tabValue;
                             return (
@@ -68,7 +68,7 @@ const Body = () => {
                     </button>
 
                     <p className="text-[#B0B0B0] font-semibold text-[13px] font-plusjakarta">
-                        {BodyData[0].sort}
+                        {BodyHeaderData[0].sort}
                     </p>
                     <button
                         className="relative flex items-center z-10 gap-1 cursor-pointer text-[#001B48] font-plusjakarta font-medium text-[16px]"
@@ -81,7 +81,7 @@ const Body = () => {
                                 ref={dropdownRef}
                                 className="absolute boxshadow-btn-one right-0 top-7 py-[5px] px-[4px] w-[182px] border border-[#E7E7E7] bg-white shadow-lg rounded-lg overflow-hidden"
                             >
-                                {BodyData[0].link?.map((item) => (
+                                {BodyHeaderData[0].link?.map((item) => (
                                     <Link
                                         key={item.id}
                                         href={item.href}
@@ -111,7 +111,7 @@ const Body = () => {
                 </div>
             </div>
             <p className="font-plusjakarta text-[#012A50] font-extrabold text-[23px] mt-[15px]">
-                {BodyData[1].title}
+                {BodyHeaderData[1].title}
             </p>
             <div>
                 {activeTab === "grids" && <Grid />}

@@ -210,7 +210,7 @@ export const FilterOptions: FilterOption[] = [
   },
 ];
 
-export interface BodyItem {
+export interface BodyHeaderItem {
   id: number;
   title?: string;
   main?: string;
@@ -226,30 +226,9 @@ export interface BodyItem {
     label: string;
     href: string;
   }[];
-  image?: string[];
-  arrayft?: {
-    id?: number;
-    img?: string;
-    icon?: IconType;
-    label?: string;
-  }[];
-  label?: string;
-  imgstar?: string;
-  per?: string;
-  arraysk?: {
-    id?: number;
-    img?: string;
-    label?: string;
-  }[];
-  icon?: IconType;
-  location?: string;
-  from?: string;
-  price?: string;
-  day?: string;
-  btn?: string;
 }
 
-export const BodyData: BodyItem[] = [
+export const BodyHeaderData: BodyHeaderItem[] = [
   {
     id: 1,
     title: "Home /",
@@ -284,13 +263,43 @@ export const BodyData: BodyItem[] = [
     id: 2,
     title: "50+ yachts available",
   },
+];
+
+export interface BodyItem {
+  id: number;
+  image?: string[];
+  feature?: string;
+  arrayft?: {
+    id?: number;
+    img?: string;
+    icon?: IconType;
+    label?: string;
+  }[];
+  label?: string;
+  imgstar?: string;
+  per?: string;
+  arraysk?: {
+    id?: number;
+    img?: string;
+    label?: string;
+  }[];
+  icon?: IconType;
+  location?: string;
+  from?: string;
+  price?: string;
+  day?: string;
+  btn?: string;
+}
+
+export const BodyData: BodyItem[] = [
   {
-    id: 3,
+    id: 1,
     image: [
       "/images/Home/featured.svg",
       "/images/Home/featured.svg",
       "/images/Home/featured.svg",
     ],
+    feature: "Featured",
     arrayft: [
       {
         id: 1,
@@ -336,12 +345,13 @@ export const BodyData: BodyItem[] = [
     btn: "Detail",
   },
   {
-    id: 4,
+    id: 2,
     image: [
       "/images/Home/featured-one.svg",
       "/images/Home/featured-one.svg",
       "/images/Home/featured-one.svg",
     ],
+    feature: "Instant booking",
     arrayft: [
       {
         id: 1,
@@ -387,7 +397,7 @@ export const BodyData: BodyItem[] = [
     btn: "Detail",
   },
   {
-    id: 5,
+    id: 3,
     image: [
       "/images/Home/feautred-two.svg",
       "/images/Home/feautred-two.svg",
@@ -438,7 +448,7 @@ export const BodyData: BodyItem[] = [
     btn: "Detail",
   },
   {
-    id: 6,
+    id: 4,
     image: [
       "/images/Home/featured.svg",
       "/images/Home/featured.svg",
@@ -489,7 +499,7 @@ export const BodyData: BodyItem[] = [
     btn: "Detail",
   },
   {
-    id: 7,
+    id: 5,
     image: [
       "/images/Home/featured-one.svg",
       "/images/Home/featured-one.svg",
@@ -540,7 +550,7 @@ export const BodyData: BodyItem[] = [
     btn: "Detail",
   },
   {
-    id: 8,
+    id: 6,
     image: [
       "/images/Home/feautred-two.svg",
       "/images/Home/feautred-two.svg",

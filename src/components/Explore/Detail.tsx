@@ -2,6 +2,7 @@
 
 import { useState, useRef } from "react";
 import { DetailData } from "@/data/Explore";
+import { useRouter } from 'next/navigation'
 import Image from "next/image";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
@@ -13,17 +14,18 @@ const Detail = () => {
     const [favorites, setFavorites] = useState<Record<number, Record<number, boolean>>>({});
     const [activeSlide, setActiveSlide] = useState(0);
     const sliderRef = useRef<InstanceType<typeof Slider> | null>(null);
+    const router = useRouter();
 
     const toggleFavorite = (itemId: number, imgIndex: number) => {
         setFavorites((prev) => ({
             ...prev,
             [itemId]: {
-                ...(prev[itemId] || {}), 
-                [imgIndex]: !prev[itemId]?.[imgIndex] || false, 
+                ...(prev[itemId] || {}),
+                [imgIndex]: !prev[itemId]?.[imgIndex] || false,
             },
         }));
     };
-    
+
     const settings = {
         dots: false,
         infinite: true,
@@ -34,6 +36,10 @@ const Detail = () => {
         autoplaySpeed: 3000,
         arrows: false,
         afterChange: (index: number) => setActiveSlide(index),
+    };
+
+    const handleNavigate = (id: number | string) => {
+        router.push(`/detail/${id}`);
     };
 
     return (
@@ -71,8 +77,10 @@ const Detail = () => {
                                             <FaRegHeart />
                                         )}
                                     </div>
-                                    {item.id === 1 && (
-                                        <div className="absolute left-2 top-2 bg-[#C3974C] text-white px-[8px] py-[4px] rounded-md font-plusjakarta font-extrabold text-[11px]">
+                                    {item.feature && (
+                                        <div className={`absolute left-2 top-2 text-white px-[8px] py-[4px] rounded-full font-plusjakarta font-extrabold text-[11px]
+                                            ${item.feature === "Instant booking" ? "bg-[#001B48]" : "bg-[#C3974C]"}
+                                           `}>
                                             {item.feature}
                                         </div>
                                     )}
@@ -144,7 +152,9 @@ const Detail = () => {
                                 {item.price}
                             </p>
                             <p className="text-[#3D3D3D] font-plusjakarta font-normal text-[13px]">{item.day}</p>
-                            <button className="px-[24px] py-[8px] mt-1 cursor-pointer font-plusjakarta font-extrabold text-[13px] bg-[#001B48] text-white rounded-full">
+                            <button className="px-[24px] py-[8px] mt-1 cursor-pointer font-plusjakarta font-extrabold text-[13px] bg-[#001B48] text-white rounded-full"
+                                onClick={() => handleNavigate(item.id)}
+                            >
                                 {item.btn}
                             </button>
                         </div>
