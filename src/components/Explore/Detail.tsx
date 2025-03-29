@@ -10,17 +10,20 @@ import { FaRegHeart, FaHeart } from "react-icons/fa";
 
 const Detail = () => {
 
-    const [favorites, setFavorites] = useState<{ [key: number]: boolean }>({});
+    const [favorites, setFavorites] = useState<Record<number, Record<number, boolean>>>({});
     const [activeSlide, setActiveSlide] = useState(0);
     const sliderRef = useRef<InstanceType<typeof Slider> | null>(null);
 
-    const toggleFavorite = (id: number) => {
+    const toggleFavorite = (itemId: number, imgIndex: number) => {
         setFavorites((prev) => ({
             ...prev,
-            [id]: !prev[id],
+            [itemId]: {
+                ...(prev[itemId] || {}), 
+                [imgIndex]: !prev[itemId]?.[imgIndex] || false, 
+            },
         }));
     };
-
+    
     const settings = {
         dots: false,
         infinite: true,
@@ -44,7 +47,7 @@ const Detail = () => {
                                     <Image
                                         src={imgSrc}
                                         alt={item.label as string}
-                                        width={241}
+                                        width={385}
                                         height={289}
                                         className="rounded-md"
                                     />
@@ -52,33 +55,37 @@ const Detail = () => {
                                         {item.image?.map((_, idx) => (
                                             <button
                                                 key={idx}
-                                                className={`w-[24px] h-[3px] cursor-pointer rounded-md bg-[#B0B0B0] ${idx === activeSlide ? "bg-white" : ""}`}
+                                                className={`w-[24px] h-[3px] cursor-pointer rounded-md bg-[#B0B0B0] ${idx === activeSlide ? "bg-white" : ""
+                                                    }`}
                                                 onClick={() => sliderRef.current?.slickGoTo(idx)}
                                             ></button>
                                         ))}
                                     </div>
+                                    <div
+                                        className="absolute top-2 right-2 text-[#F7F7F7]/50 text-[24px] cursor-pointer"
+                                        onClick={() => toggleFavorite(item.id, index)}
+                                    >
+                                        {favorites[item.id]?.[index] ? (
+                                            <FaHeart className="text-white" />
+                                        ) : (
+                                            <FaRegHeart />
+                                        )}
+                                    </div>
+                                    {item.id === 1 && (
+                                        <div className="absolute left-2 top-2 bg-[#C3974C] text-white px-[8px] py-[4px] rounded-md font-plusjakarta font-extrabold text-[11px]">
+                                            {item.feature}
+                                        </div>
+                                    )}
                                 </div>
                             ))}
                         </Slider>
-                        <div className="absolute top-2 right-2 text-[#F7F7F7]/50 text-[24px] cursor-pointer"
-                            onClick={() => toggleFavorite(item.id)}>
-                            {favorites[item.id] ? (
-                                <FaHeart className="text-white" />
-                            ) : (
-                                <FaRegHeart />
-                            )}
-                        </div>
-                        {item.id === 1 && (
-                            <div className="absolute left-2 top-2 bg-[#C3974C] text-white px-[8px] py-[4px] rounded-md font-plusjakarta font-extrabold text-[11px]">
-                                {item.feature}
-                            </div>
-                        )}
                     </div>
+
                     <div className="pt-[4px] border-r border-[#D1D1D1] pr-5 w-[70%]">
                         <h3 className="font-plusjakarta font-extrabold text-[19px] text-[#0061B1]">{item.label}</h3>
                         <div className="flex items-center gap-1 mt-[11px]">
                             <div className="flex items-center">
-                                <div className="flex gap-1 items-center">
+                                <div className="flex gap-0.5 items-center">
                                     {item.arrays?.map((sk, index) => (
                                         <div key={index} className="flex items-center">
                                             <Image key={index} src={sk.imgstar as string} alt='img' width={10} height={10} />

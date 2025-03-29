@@ -30,6 +30,9 @@ interface MinFilter extends FilterOptionBase {
 interface CheckboxFilter extends FilterOptionBase {
   type: "checkbox";
   options?: {
+    arrays?:{
+      img?: string;
+    }[];
     img?: string;
     label?: string;
   }[];
@@ -105,19 +108,65 @@ export const FilterOptions: FilterOption[] = [
         img: "/images/Explore/new.svg",
       },
       {
-        img: "/images/Explore/star.svg",
+        arrays:[
+          {
+            img: "/images/Explore/star-four.svg",
+          },
+          {
+            img: "/images/Explore/star-four.svg",
+          },
+          {
+            img: "/images/Explore/star-four.svg",
+          },
+          {
+            img: "/images/Explore/star-four.svg",
+          },
+          {
+            img: "/images/Explore/star-four.svg",
+          },
+        ],
         label: "(70)",
       },
       {
-        img: "/images/Explore/star-one.svg",
+        arrays:[
+          {
+            img: "/images/Explore/star-four.svg",
+          },
+          {
+            img: "/images/Explore/star-four.svg",
+          },
+          {
+            img: "/images/Explore/star-four.svg",
+          },
+          {
+            img: "/images/Explore/star-four.svg",
+          },
+        ],
         label: "(200)",
       },
       {
-        img: "/images/Explore/star-two.svg",
+        arrays:[
+          {
+            img: "/images/Explore/star-four.svg",
+          },
+          {
+            img: "/images/Explore/star-four.svg",
+          },
+          {
+            img: "/images/Explore/star-four.svg",
+          },
+        ],
         label: "(300)",
       },
       {
-        img: "/images/Explore/star-three.svg",
+        arrays:[
+          {
+            img: "/images/Explore/star-four.svg",
+          },
+          {
+            img: "/images/Explore/star-four.svg",
+          },
+        ],
         label: "(310)",
       },
       {
@@ -582,9 +631,9 @@ export const DetailData: DetailItem[] = [
   {
     id: 1,
     image: [
-      "/images/Home/featured.svg",
-      "/images/Home/featured.svg",
-      "/images/Home/featured.svg",
+      "/images/Explore/list.svg",
+      "/images/Explore/list.svg",
+      "/images/Explore/list.svg",
     ],
     feature: "Featured",
     arrayft: [
@@ -660,9 +709,9 @@ export const DetailData: DetailItem[] = [
   {
     id: 2,
     image: [
-      "/images/Home/featured-one.svg",
-      "/images/Home/featured-one.svg",
-      "/images/Home/featured-one.svg",
+      "/images/Explore/list.svg",
+      "/images/Explore/list.svg",
+      "/images/Explore/list.svg",
     ],
     arrayft: [
       {
@@ -737,9 +786,9 @@ export const DetailData: DetailItem[] = [
   {
     id: 3,
     image: [
-      "/images/Home/feautred-two.svg",
-      "/images/Home/feautred-two.svg",
-      "/images/Home/feautred-two.svg",
+      "/images/Explore/list.svg",
+      "/images/Explore/list.svg",
+      "/images/Explore/list.svg",
     ],
     arrayft: [
       {
@@ -814,9 +863,9 @@ export const DetailData: DetailItem[] = [
   {
     id: 4,
     image: [
-      "/images/Home/featured.svg",
-      "/images/Home/featured.svg",
-      "/images/Home/featured.svg",
+      "/images/Explore/list.svg",
+      "/images/Explore/list.svg",
+      "/images/Explore/list.svg",
     ],
     arrayft: [
       {
@@ -891,9 +940,9 @@ export const DetailData: DetailItem[] = [
   {
     id: 5,
     image: [
-      "/images/Home/featured-one.svg",
-      "/images/Home/featured-one.svg",
-      "/images/Home/featured-one.svg",
+      "/images/Explore/list.svg",
+      "/images/Explore/list.svg",
+      "/images/Explore/list.svg",
     ],
     arrayft: [
       {
@@ -968,9 +1017,9 @@ export const DetailData: DetailItem[] = [
   {
     id: 6,
     image: [
-      "/images/Home/feautred-two.svg",
-      "/images/Home/feautred-two.svg",
-      "/images/Home/feautred-two.svg",
+      "/images/Explore/list.svg",
+      "/images/Explore/list.svg",
+      "/images/Explore/list.svg",
     ],
     arrayft: [
       {

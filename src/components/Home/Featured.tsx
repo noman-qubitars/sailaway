@@ -17,14 +17,17 @@ interface CustomPrevArrowProps {
 
 const Featured = () => {
 
-    const [favorites, setFavorites] = useState<{ [key: number]: boolean }>({});
+    const [favorites, setFavorites] = useState<Record<number, Record<number, boolean>>>({});
     const [activeSlide, setActiveSlide] = useState(0);
     const sliderRef = useRef<InstanceType<typeof Slider> | null>(null);
 
-    const toggleFavorite = (id: number) => {
+    const toggleFavorite = (itemId: number, imgIndex: number) => {
         setFavorites((prev) => ({
             ...prev,
-            [id]: !prev[id],
+            [itemId]: {
+                ...(prev[itemId] || {}),
+                [imgIndex]: !prev[itemId]?.[imgIndex] || false,
+            },
         }));
     };
 
@@ -119,17 +122,17 @@ const Featured = () => {
                                                         ></button>
                                                     ))}
                                                 </div>
+                                                <div className="absolute top-2 right-2 text-[#F7F7F7]/50 text-[24px] cursor-pointer"
+                                                    onClick={() => toggleFavorite(item.id, index)}>
+                                                    {favorites[item.id]?.[index] ? (
+                                                        <FaHeart className="text-white" />
+                                                    ) : (
+                                                        <FaRegHeart />
+                                                    )}
+                                                </div>
                                             </div>
                                         ))}
                                     </Slider>
-                                    <div className="absolute top-2 right-2 text-[#F7F7F7]/50 text-[24px] cursor-pointer"
-                                        onClick={() => toggleFavorite(item.id)}>
-                                        {favorites[item.id] ? (
-                                            <FaHeart className="text-white" />
-                                        ) : (
-                                            <FaRegHeart />
-                                        )}
-                                    </div>
                                     <div className="absolute top-[13.5rem] left-[2rem] flex py-[9px] px-[18px] bg-white rounded-md" style={{ boxShadow: "0px 4px 24px 0px #B5B5B540" }}>
                                         {item.arrayft?.map((ft) => (
                                             <div

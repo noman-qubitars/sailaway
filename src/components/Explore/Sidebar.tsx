@@ -196,7 +196,7 @@ const Sidebar = () => {
                                     }`}
                             >
                                 {filter.options?.map((option, idx) => (
-                                    <label key={idx} className="flex items-center space-x-2 cursor-pointer">
+                                    <label key={idx} className="flex items-center space-x-1 cursor-pointer max-w-fit">
                                         <input
                                             type="checkbox"
                                             checked={selectedOptions[filter.category ?? ""]?.includes(option.label ?? "") || false}
@@ -219,14 +219,18 @@ const Sidebar = () => {
                                             </>
                                         ) : (
                                             <>
-                                                {option.img && (
-                                                    <Image
-                                                        src={option.img}
-                                                        alt="icon"
-                                                        width={20}
-                                                        height={20}
-                                                    />
-                                                )}
+                                                {option.arrays?.map((option, index) => (
+                                                    <div key={index} className="flex items-center">
+                                                        <Image
+                                                            key={index}
+                                                            src={option.img ?? ""}
+                                                            alt="icon"
+                                                            width={10}
+                                                            height={10}
+                                                        />
+                                                    </div>
+                                                ))}
+
                                                 <span className="font-plusjakarta font-normal text-[#1E1E1E]">
                                                     {option.label}
                                                 </span>
