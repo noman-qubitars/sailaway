@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import { BodyData } from "@/data/Explore";
 import Image from "next/image";
-import { MdKeyboardArrowDown } from "react-icons/md";
+import { MdKeyboardArrowDown, MdOutlineKeyboardArrowUp } from "react-icons/md";
 import Grid from "./Grid";
 import Detail from "./Detail";
 
@@ -44,26 +44,21 @@ const Body = () => {
                 <div className="flex items-center gap-2">
                     <button className="flex items-center bg-white boxshadow-btn gap-1 z-10 font-medium cursor-pointer px-[8px] py-[12px] min-w-[103px] h-[26px] border border-[#E4E4E4] rounded-full font-plusjakarta text-[13px]">
                         {BodyData[0].btng?.map((item) => {
-                            const tabValue = item.label ? item.label.toLowerCase() : '';
+                            const tabValue = item.label?.toLowerCase() ?? "";
                             const isActive = activeTab === tabValue;
                             return (
                                 <div
                                     key={item.id}
                                     className={`flex items-center last:pl-0 pr-[0.3rem] last:pr-0 gap-1 border-r border-[#888888] last:border-0 cursor-pointer 
-                                    ${isActive ? "text-button" : "text-[#001B48]"}`}
-                                    onClick={(e) => {
-                                        e.stopPropagation();
-                                        if (tabValue) {
-                                            setActiveTab(tabValue);
-                                        }
-                                    }}
+                                    ${isActive ? "text-[#001B48]" : "text-button"}`}
+                                    onClick={() => setActiveTab(tabValue)}
                                 >
                                     {item.img ? (
-                                        <Image src={item.img} alt='img' width={13} height={13} />
+                                        <Image src={item.img} alt="img" width={13} height={13} />
                                     ) : item.icon ? (
                                         <item.icon
                                             size={13}
-                                            className={isActive ? "text-button" : "text-[#001B48]"}
+                                            className={isActive ? "text-[#001B48]" : "text-button"}
                                         />
                                     ) : null}
                                     <span className="last:pt-0.5">{item.label}</span>
@@ -76,11 +71,11 @@ const Body = () => {
                         {BodyData[0].sort}
                     </p>
                     <button
-                        className="relative flex items-center z-10 gap-2 cursor-pointer text-[#001B48] font-plusjakarta font-medium text-[13px]"
+                        className="relative flex items-center z-10 gap-1 cursor-pointer text-[#001B48] font-plusjakarta font-medium text-[16px]"
                         onClick={() => setIsOpen(!isOpen)}
                     >
                         {selectedLabel}
-                        <MdKeyboardArrowDown />
+                        {isOpen ? <MdOutlineKeyboardArrowUp size={24} /> : <MdKeyboardArrowDown size={24} />}
                         {isOpen && (
                             <div
                                 ref={dropdownRef}
@@ -90,7 +85,7 @@ const Body = () => {
                                     <Link
                                         key={item.id}
                                         href={item.href}
-                                        className={`block px-2 py-2 rounded-lg font-medium text-[#454545] text-start transition-all duration-200 ease-in-out
+                                        className={`block px-2 py-2 rounded-lg font-medium text-[13px] text-[#454545] text-start transition-all duration-200 ease-in-out
                                        ${hoveredLabel === item.label
                                                 ? "bg-[#C3974C] text-white" // Apply hover styles when hovering
                                                 : selectedLabel === item.label && !hoveredLabel
@@ -102,7 +97,7 @@ const Body = () => {
                                         onClick={() => {
                                             setSelectedLabel(item.label);
                                             setIsOpen(false);
-                                            setHoveredLabel(null); // Reset hover state when selecting an item
+                                            setHoveredLabel(null);
                                         }}
                                         onMouseEnter={() => setHoveredLabel(item.label)}
                                         onMouseLeave={() => setHoveredLabel(null)}
