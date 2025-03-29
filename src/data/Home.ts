@@ -409,7 +409,7 @@ export const WhatData: WhatItem[] = [
   },
   {
     id: 2,
-    image: "/images/Home/Own.svg",
+    image: "/images/Home/What.svg",
     label: "A Perfect Solo Escape!",
     title: "Emily R.",
     img: "/images/Home/what-star.svg",
