@@ -39,7 +39,7 @@ const Sidebar = () => {
     };
 
     return (
-        <div className="bg-[#F4F8FB] border border-[#E7E7E7] rounded-xl py-[16px] px-[6px] w-[330px]">
+        <div className="bg-[#F4F8FB] border border-[#E7E7E7] rounded-xl py-[16px] px-[6px] w-[27%]">
             <div className="flex items-center gap-2 pb-2 border-b border-[#E7E7E7]">
                 <Image src="/images/Explore/filter.svg" alt="filter" width={14} height={14} />
                 <h2 className="font-plusjakarta font-extrabold text-[19px] text-[#005292]">

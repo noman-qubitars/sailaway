@@ -1,128 +1,126 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
+import Link from "next/link";
 import { BodyData } from "@/data/Explore";
 import Image from "next/image";
-import Slider from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-import { FaRegHeart, FaHeart } from "react-icons/fa";
+import { MdKeyboardArrowDown } from "react-icons/md";
+import Grid from "./Grid";
+import Detail from "./Detail";
 
 const Body = () => {
 
-    const [favorites, setFavorites] = useState<{ [key: number]: boolean }>({});
-    const [activeSlide, setActiveSlide] = useState(0);
-    const sliderRef = useRef<InstanceType<typeof Slider> | null>(null);
+    const [isOpen, setIsOpen] = useState(false);
+    const dropdownRef = useRef<HTMLDivElement>(null);
+    const [selectedLabel, setSelectedLabel] = useState(
+        BodyData[0]?.link?.[0]?.label || "Select"
+    );
+    const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
+    const [activeTab, setActiveTab] = useState<string>("grids");
 
-    const toggleFavorite = (id: number) => {
-        setFavorites((prev) => ({
-            ...prev,
-            [id]: !prev[id],
-        }));
-    };
-
-    const settings = {
-        dots: false,
-        infinite: true,
-        speed: 500,
-        slidesToShow: 1,
-        slidesToScroll: 1,
-        autoplay: true,
-        autoplaySpeed: 3000,
-        arrows: false,
-        afterChange: (index: number) => setActiveSlide(index),
-    };
+    useEffect(() => {
+        function handleClickOutside(event: MouseEvent) {
+            if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+                setIsOpen(false);
+            }
+        }
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, []);
 
     return (
-        <div className="w-[1000px] bg-white">
-            <p className="font-plusjakarta text-[#012A50] font-extrabold text-[23px]">
-                {BodyData[0].title}
-            </p>
-            <div className="grid grid-cols-3 gap-3">
-                {BodyData.slice(1).map((item, index) => (
-                    <div key={index} className="bg-white rounded-lg shadow-md overflow-hidden h-[28.4rem]">
-                        <div className="relative">
-                            <Slider ref={sliderRef} {...settings}>
-                                {item.image?.map((imgSrc, index) => (
-                                    <div key={index} className="relative">
-                                        <Image
-                                            src={imgSrc}
-                                            alt={item.label as string}
-                                            width={344}
-                                            height={258}
+        <div className="w-[71%] bg-white">
+            <div className="flex justify-between gap-2">
+                <div className="flex items-center gap-1">
+                    <h2 className="font-plusjakarta text-[#B0B0B0] font-normal text-[13px]">
+                        {BodyData[0].title}
+                    </h2>
+                    <h2 className="font-plusjakarta text-[#012A50] font-normal text-[13px]">
+                        {BodyData[0].main}
+                    </h2>
+                </div>
+                <div className="flex items-center gap-2">
+                    <button className="flex items-center bg-white boxshadow-btn gap-1 z-10 font-medium cursor-pointer px-[8px] py-[12px] min-w-[103px] h-[26px] border border-[#E4E4E4] rounded-full font-plusjakarta text-[13px]">
+                        {BodyData[0].btng?.map((item) => {
+                            const tabValue = item.label ? item.label.toLowerCase() : '';
+                            const isActive = activeTab === tabValue;
+                            return (
+                                <div
+                                    key={item.id}
+                                    className={`flex items-center last:pl-0 pr-[0.3rem] last:pr-0 gap-1 border-r border-[#888888] last:border-0 cursor-pointer 
+                                    ${isActive ? "text-button" : "text-[#001B48]"}`}
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        if (tabValue) {
+                                            setActiveTab(tabValue);
+                                        }
+                                    }}
+                                >
+                                    {item.img ? (
+                                        <Image src={item.img} alt='img' width={13} height={13} />
+                                    ) : item.icon ? (
+                                        <item.icon
+                                            size={13}
+                                            className={isActive ? "text-button" : "text-[#001B48]"}
                                         />
-                                        <div className="flex flex-col gap-2 absolute right-4 top-[6rem]">
-                                            {item.image?.map((_, idx) => (
-                                                <button
-                                                    key={idx}
-                                                    className={`w-[3px] h-[24px] cursor-pointer rounded-md bg-[#B0B0B0] ${idx === activeSlide ? "bg-white" : ""}`}
-                                                    onClick={() => sliderRef.current?.slickGoTo(idx)}
-                                                ></button>
-                                            ))}
-                                        </div>
-                                    </div>
-                                ))}
-                            </Slider>
-                            <div className="absolute top-2 right-2 text-[#F7F7F7]/50 text-[24px] cursor-pointer"
-                                onClick={() => toggleFavorite(item.id)}>
-                                {favorites[item.id] ? (
-                                    <FaHeart className="text-white" />
-                                ) : (
-                                    <FaRegHeart />
-                                )}
-                            </div>
-                            <div className="absolute top-[13.5rem] left-[2rem] flex py-[9px] px-[18px] bg-white rounded-md" style={{ boxShadow: "0px 4px 24px 0px #B5B5B540" }}>
-                                {item.arrayft?.map((ft) => (
-                                    <div
-                                        key={ft.id}
-                                        className="flex items-center px-2 border-r last:border-r-0 border-[#E8E8E8] py-1 rounded-md text-sm"
+                                    ) : null}
+                                    <span className="last:pt-0.5">{item.label}</span>
+                                </div>
+                            );
+                        })}
+                    </button>
+
+                    <p className="text-[#B0B0B0] font-semibold text-[13px] font-plusjakarta">
+                        {BodyData[0].sort}
+                    </p>
+                    <button
+                        className="relative flex items-center z-10 gap-2 cursor-pointer text-[#001B48] font-plusjakarta font-medium text-[13px]"
+                        onClick={() => setIsOpen(!isOpen)}
+                    >
+                        {selectedLabel}
+                        <MdKeyboardArrowDown />
+                        {isOpen && (
+                            <div
+                                ref={dropdownRef}
+                                className="absolute boxshadow-btn-one right-0 top-7 py-[5px] px-[4px] w-[182px] border border-[#E7E7E7] bg-white shadow-lg rounded-lg overflow-hidden"
+                            >
+                                {BodyData[0].link?.map((item) => (
+                                    <Link
+                                        key={item.id}
+                                        href={item.href}
+                                        className={`block px-2 py-2 rounded-lg font-medium text-[#454545] text-start transition-all duration-200 ease-in-out
+                                       ${hoveredLabel === item.label
+                                                ? "bg-[#C3974C] text-white" // Apply hover styles when hovering
+                                                : selectedLabel === item.label && !hoveredLabel
+                                                    ? "bg-[#C3974C] text-white" // Show active styles only when nothing is hovered
+                                                    : "bg-transparent text-[#454545]" // Ensure smooth transition back to default
+                                            }
+                                       hover:bg-[#C3974C] hover:text-white
+                                   `}
+                                        onClick={() => {
+                                            setSelectedLabel(item.label);
+                                            setIsOpen(false);
+                                            setHoveredLabel(null); // Reset hover state when selecting an item
+                                        }}
+                                        onMouseEnter={() => setHoveredLabel(item.label)}
+                                        onMouseLeave={() => setHoveredLabel(null)}
                                     >
-                                        {ft.img && (
-                                            <Image src={ft.img} alt={ft.label as string} width={16} height={16} />
-                                        )}
-                                        {ft.icon && <ft.icon className="text-[#122B3F] text-[16px]" />}
-                                        <span className="ml-1 font-normal text-[13px] text-[#1A2C37] font-plusjakarta">{ft.label}</span>
-                                    </div>
+                                        {item.label}
+                                    </Link>
                                 ))}
                             </div>
-                        </div>
-                        <div className="pt-7 p-4">
-                            <div className="flex justify-between items-center">
-                                <h3 className="font-plusjakarta font-extrabold text-[19px] text-[#0061B1]">{item.label}</h3>
-                                <div className="flex items-center">
-                                    <Image src={item.imgstar as string} alt="star" width={10} height={10} />
-                                    <span className="ml-1 text-[#1E1E1E] font-plusjakarta font-normal text-[13px]">{item.per}</span>
-                                </div>
-                            </div>
-                            <div className="flex flex-wrap gap-3 mt-[12px] items-center">
-                                {item.arraysk?.map((sk) => (
-                                    <div key={sk.id} className="flex items-center">
-                                        <Image src={sk.img as string} alt={sk.label as string} width={12} height={12} />
-                                        <span className="ml-1 font-plusjakarta font-normal text-[13px] text-[#6D6D6D]">{sk.label}</span>
-                                    </div>
-                                ))}
-                            </div>
-                            <div className="flex items-center mt-[8px]">
-                                {item.icon && <item.icon className="text-[#012A50]" />}
-                                <span className="ml-1 text-[#012A50] font-plusjakarta font-extrabold text-[13px]">{item.location}</span>
-                            </div>
-                            <p className="mt-[16px] text-[#3D3D3D] font-normal text-[13px] font-plusjakarta">
-                                {item.from}
-                            </p>
-                            <div className="mt-1 flex items-center justify-between">
-                                <div>
-                                    <span className="text-[#C3974C] font-plusjakarta font-extrabold text-[23px]">
-                                        {item.price}
-                                    </span>
-                                    <span className="text-[#3D3D3D] font-plusjakarta font-normal text-[13px]">{item.day}</span>
-                                </div>
-                                <button className="px-[24px] py-[8px] cursor-pointer font-plusjakarta font-extrabold text-[13px] bg-[#001B48] text-white rounded-full">
-                                    {item.btn}
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                ))}
+                        )}
+                    </button>
+                </div>
+            </div>
+            <p className="font-plusjakarta text-[#012A50] font-extrabold text-[23px] mt-[15px]">
+                {BodyData[1].title}
+            </p>
+            <div>
+                {activeTab === "grids" && <Grid />}
+                {activeTab === "list" && <Detail />}
             </div>
         </div>
     );

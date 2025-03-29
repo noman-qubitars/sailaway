@@ -93,7 +93,7 @@ const Navbar = () => {
                             List Your Yacht
                         </h3>
                         <button
-                            className="flex items-center bg-white boxshadow-btn gap-1 font-medium cursor-pointer min-w-[103px] h-[26px] border border-[#E4E4E4] text-button rounded-full font-plusjakarta text-[13px]"
+                            className="flex items-center bg-white boxshadow-btn gap-1 z-10 font-medium cursor-pointer min-w-[103px] h-[26px] border border-[#E4E4E4] text-button rounded-full font-plusjakarta text-[13px]"
                         >
                             <div className="flex items-center pl-[0.4rem] pr-1 gap-1 border-r border-[#888888]">
                                 <Image src="/images/world.svg" alt="world" width={13} height={13} />
@@ -102,7 +102,7 @@ const Navbar = () => {
                             <span>$USD</span>
                         </button>
                         <button
-                            className="relative flex items-center gap-3 border border-[#D4D4D4] rounded-full px-3 py-2 cursor-pointer"
+                            className="relative flex items-center z-10 gap-3 border border-[#D4D4D4] rounded-full px-3 py-2 cursor-pointer"
                             onClick={() => setIsOpen(!isOpen)}
                         >
                             <HiOutlineMenu className="text-[#7B7B7B] cursor-pointer" />
