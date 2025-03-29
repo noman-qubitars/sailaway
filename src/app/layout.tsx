@@ -44,7 +44,7 @@ export default function RootLayout({
           <Navbar />
         </div>
         {/* Main content */}
-        <main className="flex-1 pt-48">
+        <main className="flex-1 pt-[11.5rem]">
           {children}
         </main>
         <Footer />
