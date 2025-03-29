@@ -10,7 +10,7 @@ import Own from "@/components/Home/Own";
 
 export default function Home() {
   return (
-    <div>
+    <div className="bg-white">
       <Hero />
       <Destination />
       <Featured />

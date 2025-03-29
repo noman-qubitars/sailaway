@@ -10,7 +10,7 @@ const DetailPage = async ({
     const { id } = await params
 
     return (
-        <div>
+        <div className="bg-white">
             <Hero id={id} />
         </div>
     );

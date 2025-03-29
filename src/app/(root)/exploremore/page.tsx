@@ -3,7 +3,7 @@ import Hero from "@/components/Explore/Hero";
 const ExploreMorePage: React.FC = () => {
 
     return (
-        <div>
+        <div className="bg-white">
             <Hero />
         </div>
     );
