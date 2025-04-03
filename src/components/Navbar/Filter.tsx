@@ -171,7 +171,7 @@ const Filter: React.FC = () => {
               </div>
               <div className="flex flex-col gap-1">
                 <h2 className="font-plusjakarta font-extrabold text-[16px] text-start text-[#122B3F]">
-                {item.label}
+                  {item.label}
                 </h2>
                 <h3 className="font-plusjakarta font-bold text-[13px] text-[#6D6D6D] leading-3">{getButtonLabel(item)}</h3>
               </div>
