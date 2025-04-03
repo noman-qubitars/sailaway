@@ -111,7 +111,7 @@ const About = ({ id }: { id: string | number }) => {
                                             </button>
                                         </div>
                                     )}
-                                    <div className="grid grid-cols-2 gap-8 mt-[16px]">
+                                    <div className="grid grid-cols-2 gap-4 mt-[16px]">
                                         {activeIndex < item.desp.length &&
                                             Array.isArray(item.desp?.[activeIndex]?.watch) &&
                                             item.desp[activeIndex].watch.map((category, index) => (
