@@ -73,9 +73,9 @@ const Navbar = () => {
                     </h2>
                     <div className={`flex space-x-2 bg-white border border-[#D6D6D6] rounded-full fixed left-1/2 transform -translate-x-1/2 transition-all duration-500 ease-in-out ${scrolled ? "top-6 opacity-100" : "top-16 opacity-0"}`}>
                         {NavbarData.map((item, index) => (
-                            <button key={item.id} className={`cursor-pointer flex items-center gap-2 py-[10px] first:pl-[15px] pl-[10px] ${index === NavbarData.length - 1 ? "pr-[10px]" : "pr-[10px]"
+                            <button key={item.id} className={`cursor-pointer flex items-center gap-2 py-[10px] first:pl-[15px] pl-[10px] z-10 ${index === NavbarData.length - 1 ? "pr-[10px]" : "pr-[10px]"
                                 }`}>
-                                <h2 className="font-plusjakarta font-extrabold text-[16px] text-start text-[#122B3F]">
+                                <h2 className="font-plusjakarta font-semibold text-[14px] text-start text-[#122B3F]">
                                     {item.label}
                                 </h2>
                                 {index === NavbarData.length - 1 && (
@@ -126,7 +126,7 @@ const Navbar = () => {
                         </button>
                     </div>
                 </div>
-                <div className={`flex justify-center pt-[30px] transition-all duration-500 ease-in-out ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-20"}`}>
+                <div className={`flex justify-center pt-[30px] transition-all duration-500 ease-in-out ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-20 z-0"}`}>
                     <Filter />
                 </div>
             </div>

@@ -121,9 +121,9 @@ const Filter: React.FC = () => {
   );
 
   const widthMap: Record<number, string> = {
-    1: "w-[340px] py-[16px] px-[12px] -left-1",
-    2: "w-[815px] py-[16px] px-[24px] left-[-11.5rem]",
-    3: "w-[440px] py-[20px] px-[18px]",
+    1: "w-[340px] py-[16px] px-[12px] left-0",
+    2: "w-[815px] py-[16px] px-[24px] left-[-13.4rem]",
+    3: "w-[440px] py-[20px] px-[18px] left-[-3rem]",
   };
 
   useEffect(() => {
@@ -154,7 +154,7 @@ const Filter: React.FC = () => {
   };
 
   return (
-    <div className="flex space-x-10 bg-white border border-[#D6D6D6] rounded-full">
+    <div className="flex bg-white border border-[#D6D6D6] rounded-full">
       {DropdownData.map((item, index) => (
         <div key={item.id} className="relative">
           <button
@@ -176,9 +176,12 @@ const Filter: React.FC = () => {
                 <h3 className="font-plusjakarta font-bold text-[13px] text-[#6D6D6D] leading-3">{getButtonLabel(item)}</h3>
               </div>
               {index === DropdownData.length - 1 && (
-                <div className="ml-[50px] w-[40px] h-[40px] rounded-full bg-[#C3974C] flex justify-center items-center"
-                  onClick={(e) => e.stopPropagation()}
-                >
+                <div
+                className={`h-[40px] rounded-full bg-[#C3974C] flex justify-center items-center ${
+                  activeDropdown === item.id ? "w-[60px]" : "ml-[50px] w-[40px]"
+                }`}
+                onClick={(e) => e.stopPropagation()}
+              >
                   {item.serchicon && typeof item.serchicon === "function" && <item.serchicon className="text-[16px] text-white" />}
                 </div>
               )}
