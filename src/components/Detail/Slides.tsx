@@ -2,7 +2,6 @@
 
 import { useState, useRef } from "react";
 import { BodyData } from "@/data/Explore";
-import { useRouter } from 'next/navigation'
 import Image from "next/image";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
@@ -14,7 +13,6 @@ const Slides = () => {
     const [favorites, setFavorites] = useState<Record<number, Record<number, boolean>>>({});
     const [activeSlide, setActiveSlide] = useState(0);
     const sliderRef = useRef<InstanceType<typeof Slider> | null>(null);
-    const router = useRouter();
 
     const toggleFavorite = (itemId: number, imgIndex: number) => {
         setFavorites((prev) => ({
