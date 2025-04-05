@@ -6,6 +6,7 @@ import Image from 'next/image';
 // import { GoogleMap, LoadScript, Circle } from "@react-google-maps/api";
 import Calendar from './Calendar';
 import Slider from "react-slick";
+import Slides from './Slides';
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
@@ -14,6 +15,8 @@ interface DescriptionProps {
     data: {
         id: number | string;
         label: string;
+        price: string;
+        day: string;
     };
 }
 
@@ -313,9 +316,49 @@ const Description: React.FC<DescriptionProps> = ({ data }) => {
                             ))}
                         </Slider>
                     </div>
-
-
-
+                    <div className='mt-[34px] bg-[#EEF8FF] border border-[#D1D1D1] flex justify-between rounded-md shadow-md py-[12px] px-[16px]'>
+                        <div className='flex gap-2 h-[1.6rem]'>
+                            <p className='text-[#001B48] font-extrabold text-[19px] font-plusjakarta border-r-2 border-[#001B48] pr-2'>{data?.label}</p>
+                            <p className='text-[#001B48] font-extrabold text-[19px] font-plusjakarta'>{item.luxury}</p>
+                        </div>
+                        <div className='flex flex-col gap-3 items-end'>
+                            <div className='flex items-center gap-2'>
+                                <Image src={item.imgalways} alt='img' width={24} height={24} />
+                                <p className='text-[#012A50] font-medium text-[13px] font-plusjakarta'>{item.always}</p>
+                            </div>
+                            <div className='flex items-end flex-col'>
+                                <p className='text-[#3D3D3D] font-normal text-[13px] font-plusjakarta'>{item.starting}</p>
+                                <div className='flex items-center gap-1'>
+                                    <p className='text-[#C3974C] font-bold text-[20px] font-plusjakarta'>{data?.price}</p>
+                                    <p className='text-[#3D3D3D] font-normal text-[13px] font-plusjakarta'>{data?.day}</p>
+                                </div>
+                            </div>
+                            <button className='bg-[#001B48] text-white cursor-pointer font-normal text-[13px] font-plusjakarta px-[24px] py-[8px] rounded-full'>
+                                {item?.check}
+                            </button>
+                        </div>
+                    </div>
+                    <div className='flex items-center justify-end gap-2 mt-[16px] pb-[16px] border-b border-[#B0B0B0]'>
+                        <div className='flex items-center'>
+                            <p className='text-[#1E1E1E] font-extrabold text-[13px] font-plusjakarta'>{item?.not}</p>
+                            <p className='text-[#1E1E1E] font-medium text-[13px] font-plusjakarta'>{item?.discover}</p>
+                        </div>
+                        <button className='bg-[#001B48] text-white cursor-pointer font-normal text-[13px] font-plusjakarta px-[24px] py-[8px] rounded-full'>
+                            {item?.request}
+                        </button>
+                    </div>
+                    <div className='flex justify-center mt-[16px]'>
+                        <button className='bg-[#001B48] text-white cursor-pointer font-normal text-[13px] font-plusjakarta px-[24px] py-[8px] rounded-full'>
+                            {item?.booknow}
+                        </button>
+                    </div>
+                    <div className='flex items-center gap-2 mt-[16px]'>
+                        <Image src={item.imgpopular} alt='img' width={24} height={24} />
+                        <p className='text-[#001B48] font-extrabold text-[19px] font-plusjakarta'>{item?.popular}</p>
+                    </div>
+                    <div className='mt-[16px'>
+                        <Slides />
+                    </div>
                 </div>
             ))
             }

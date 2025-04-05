@@ -73,7 +73,7 @@ body {
 
 /* Force arrows above everything */
 .slick-arrow {
-  z-index: 100 !important;
+  z-index: 999 !important;
 }
 
 /* Ensure slider content stays behind */
@@ -84,5 +84,5 @@ body {
 
 /* Fix any parent container issues */
 .slick-list, .slick-track {
-  position: static !important;
+  z-index: 0 !important;
 }

@@ -45,7 +45,7 @@ const Grid = () => {
     return (
         <div className="grid grid-cols-3 gap-3 mt-[12px]">
             {BodyData.map((item, index) => (
-                <div key={index} className="bg-white rounded-lg shadow-md overflow-hidden h-[28.4rem]">
+                <div key={index} className="bg-white rounded-lg shadow-md overflow-hidden h-[28.4rem] cursor-pointer border border-[#CECECE]" onClick={() => handleNavigate(item.id)}>
                     <div className="relative">
                         <Slider ref={sliderRef} {...settings}>
                             {item.image?.map((imgSrc, index) => (
@@ -65,24 +65,24 @@ const Grid = () => {
                                             ></button>
                                         ))}
                                     </div>
-                                    {item.feature && (
-                                        <div className={`absolute left-2 top-2 text-white px-[8px] py-[4px] rounded-full font-plusjakarta font-extrabold text-[11px]
-                                         ${item.feature === "Instant booking" ? "bg-[#001B48]" : "bg-[#C3974C]"}
-                                        `}>
-                                            {item.feature}
-                                        </div>
-                                    )}
-                                    <div className="absolute top-2 right-2 text-[#F7F7F7]/50 text-[24px] cursor-pointer"
-                                        onClick={() => toggleFavorite(item.id, index)}>
-                                        {favorites[item.id]?.[index] ? (
-                                            <FaHeart className="text-white" />
-                                        ) : (
-                                            <FaRegHeart />
-                                        )}
-                                    </div>
                                 </div>
                             ))}
                         </Slider>
+                        {item.feature && (
+                            <div className={`absolute left-2 top-2 text-white px-[8px] py-[4px] rounded-full font-plusjakarta font-extrabold text-[11px]
+                                         ${item.feature === "Instant booking" ? "bg-[#001B48]" : "bg-[#C3974C]"}
+                                        `}>
+                                {item.feature}
+                            </div>
+                        )}
+                        <div className="absolute top-2 right-2 text-[#F7F7F7]/50 text-[24px] cursor-pointer"
+                            onClick={() => toggleFavorite(item.id, index)}>
+                            {favorites[item.id]?.[index] ? (
+                                <FaHeart className="text-[#C3974C]" />
+                            ) : (
+                                <FaRegHeart />
+                            )}
+                        </div>
                         <div className="absolute top-[12rem] left-[0.5rem] flex py-[9px] px-[18px] bg-white rounded-md" style={{ boxShadow: "0px 4px 24px 0px #B5B5B540" }}>
                             {item.arrayft?.map((ft) => (
                                 <div

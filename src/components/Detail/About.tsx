@@ -43,7 +43,7 @@ const About = ({ id }: { id: string | number }) => {
                             </div>
 
                             {/* Conditional rendering of components */}
-                            {activeIndices[item.id] === 0 && <Description data={selectedItem as { id: string | number; label: string; }} />}
+                            {activeIndices[item.id] === 0 && <Description data={selectedItem as { id: string | number; label: string; day: string; price: string;}} />}
                             {activeIndices[item.id] === 1 && <Amenities />}
                             {/* {activeIndices[item.id] === 2 && <Add />} */}
                             {/* {activeIndices[item.id] === 3 && <Good />} */}

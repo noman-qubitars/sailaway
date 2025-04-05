@@ -59,8 +59,8 @@ const Navbar = () => {
         <div
             className={`w-full transition-colors duration-500 bg-white border-b border-b-[#C3C3C3] boxshadow-navbar`}
         >
-            <div className={`max-w-7xl mx-auto px-6 pb-4 sm:pb-4 ${isVisible ? "h-[11.5rem]" : "h-[5.7rem]"}`}>
-                <div className="flex justify-between items-center pt-[30px] z-10 relative">
+            <div className={`max-w-7xl mx-auto px-6 pb-4 sm:pb-4 ${isVisible ? "h-[10.2rem]" : "h-[5.7rem]"}`}>
+                <div className="flex justify-between items-center pt-[20px] z-10 relative">
                     <Link href="/">
                         <h2 className="font-extrabold text-[23px] text-primary font-plusjakarta">
                             SailAway Charters
@@ -126,7 +126,7 @@ const Navbar = () => {
                         </button>
                     </div>
                 </div>
-                <div className={`flex justify-center pt-[30px] transition-all duration-500 ease-in-out ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-20 z-0"}`}>
+                <div className={`flex justify-center pt-[20px] transition-all duration-500 ease-in-out ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-20 z-0"}`}>
                     <Filter />
                 </div>
             </div>

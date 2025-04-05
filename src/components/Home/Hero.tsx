@@ -6,16 +6,17 @@ const Hero = () => {
 
 
     return (
-        <header className="max-w-7xl mx-auto px-6 py-4 sm:py-6 relative">
+        <header className="max-w-7xl mx-auto px-6 py-4 sm:py-6 h-[calc(100vh-10.1rem)]">
             <div className="grid grid-cols-2 gap-6 items-center">
                 {HeroData.map((item) =>
                     item.image ? (
-                        <div key={item.id} className="relative flex justify-center">
+                        <div key={item.id} className="flex justify-center">
                             <Image
                                 src={item.image}
                                 alt="Hero"
-                                width={558}
-                                height={639}
+                                width={0}
+                                height={0}
+                                className="w-[558px] h-[540px]"
                             />
                         </div>
                     ) : (
@@ -37,9 +38,6 @@ const Hero = () => {
                         </div>
                     )
                 )}
-            </div>
-            <div className="absolute right-0 bottom-0 cursor-pointer w-[52px] h-[52px] rounded-full bg-[#C3974C] flex items-center justify-center" style={{ boxShadow: "0px 4px 4px 0px #95959540" }}>
-                <Image src="/images/Home/hero_vector.svg" alt="" width={30} height={30} />
             </div>
         </header>
     );

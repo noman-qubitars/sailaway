@@ -249,7 +249,7 @@ const Sidebar = () => {
                     Reset filters
                 </button>
             </div>
-        </div >
+        </div>
     );
 };
 

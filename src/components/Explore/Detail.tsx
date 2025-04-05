@@ -45,7 +45,7 @@ const Detail = () => {
     return (
         <div className="grid grid-cols-1 gap-3 mt-[12px]">
             {DetailData.map((item, index) => (
-                <div key={index} className="bg-white border border-[#CECECE] rounded-lg shadow-md px-[8px] py-[8px] flex gap-4 items-center overflow-hidden">
+                <div key={index} className="bg-white border border-[#CECECE] rounded-lg shadow-md px-[8px] py-[8px] flex gap-4 items-center overflow-hidden cursor-pointer"  onClick={() => handleNavigate(item.id)}>
                     <div className="relative w-[37%] overflow-hidden">
                         <Slider ref={sliderRef} {...settings}>
                             {item.image?.map((imgSrc, index) => (

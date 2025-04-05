@@ -37,14 +37,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`flex flex-col min-h-screen ${PlusJakartaSans.variable} ${DMSerifDisplay.variable} ${gloss.variable} antialiased`}
+        className={`flex flex-col min-h-screen bg-white ${PlusJakartaSans.variable} ${DMSerifDisplay.variable} ${gloss.variable} antialiased`}
       >
         {/* Navbar */}
         <div className="fixed top-0 z-40 w-full">
           <Navbar />
         </div>
         {/* Main content */}
-        <main className="flex-1 pt-[11.5rem]">
+        <main className="flex-1 pt-[10.1rem]">
           {children}
         </main>
         <Footer />

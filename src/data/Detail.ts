@@ -301,6 +301,17 @@ export interface DescriptionItem {
     endDate: string;
     status: string;
   }[];
+  imgalways: string;
+  always: string;
+  luxury: string;
+  starting: string;
+  check: string;
+  not: string;
+  discover: string;
+  request: string;
+  booknow: string;
+  imgpopular: string;
+  popular: string;
 }
 
 export const DescriptionData: DescriptionItem[] = [
@@ -518,5 +529,16 @@ export const DescriptionData: DescriptionItem[] = [
         status: "Available",
       },
     ],
+    imgalways: "/images/Detail/always.svg",
+    always: "Always the best prices",
+    luxury: "Luxury on the Waves!",
+    starting: "Starting from",
+    check: "Starting from",
+    not: "Not sure yet?",
+    discover: "Discover your personal quote",
+    request: "Request a quote",
+    booknow: "BookNow",
+    imgpopular: "/images/Detail/popular.svg",
+    popular: "Popular yachts close to your destination"
   },
 ];
