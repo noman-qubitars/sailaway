@@ -70,3 +70,19 @@ body {
 .text-blue-accent {
   color: var(--blue-accent);
 }
+
+/* Force arrows above everything */
+.slick-arrow {
+  z-index: 100 !important;
+}
+
+/* Ensure slider content stays behind */
+.slick-slide {
+  position: relative;
+  z-index: 0 !important;
+}
+
+/* Fix any parent container issues */
+.slick-list, .slick-track {
+  position: static !important;
+}

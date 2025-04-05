@@ -293,8 +293,14 @@ export interface DescriptionItem {
   }[];
   calendar: string;
   calendarl: string;
-  un: string;
-  av: string;
+  unA: {
+    label: string;
+  }[];
+  dateAvailability:{
+    startDate: string;
+    endDate: string;
+    status: string;
+  }[];
 }
 
 export const DescriptionData: DescriptionItem[] = [
@@ -477,7 +483,40 @@ export const DescriptionData: DescriptionItem[] = [
     ],
     calendar: "/images/Detail/calendar.svg",
     calendarl: "Availability",
-    un: "Unavailable",
-    av: "Available",
+    unA:[
+      {
+        label: "Unavailable",
+      },
+      {
+        label: "Available",
+      },
+    ],
+    dateAvailability: [
+      {
+        startDate: "Mar. 25, 2025",
+        endDate: "Mar. 29, 2025",
+        status: "Reserved",
+      },
+      {
+        startDate: "Mar. 29, 2025",
+        endDate: "Apr. 5, 2025",
+        status: "Reserved",
+      },
+      {
+        startDate: "Apr. 5, 2025",
+        endDate: "Apr. 12, 2025",
+        status: "Available",
+      },
+      {
+        startDate: "Apr. 12, 2025",
+        endDate: "Apr. 19, 2025",
+        status: "Available",
+      },
+      {
+        startDate: "Apr. 19, 2025",
+        endDate: "Apr. 26, 2025",
+        status: "Available",
+      },
+    ],
   },
 ];

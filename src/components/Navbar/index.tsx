@@ -60,7 +60,7 @@ const Navbar = () => {
             className={`w-full transition-colors duration-500 bg-white border-b border-b-[#C3C3C3] boxshadow-navbar`}
         >
             <div className={`max-w-7xl mx-auto px-6 pb-4 sm:pb-4 ${isVisible ? "h-[11.5rem]" : "h-[5.7rem]"}`}>
-                <div className="flex justify-between items-center pt-[30px]">
+                <div className="flex justify-between items-center pt-[30px] z-10 relative">
                     <Link href="/">
                         <h2 className="font-extrabold text-[23px] text-primary font-plusjakarta">
                             SailAway Charters

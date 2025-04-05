@@ -5,6 +5,10 @@ import { DescriptionData } from '@/data/Detail';
 import Image from 'next/image';
 // import { GoogleMap, LoadScript, Circle } from "@react-google-maps/api";
 import Calendar from './Calendar';
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 
 interface DescriptionProps {
     data: {
@@ -13,12 +17,53 @@ interface DescriptionProps {
     };
 }
 
+interface CustomPrevArrowProps {
+    onClick?: React.MouseEventHandler<HTMLButtonElement>;
+    className?: string;
+    style?: React.CSSProperties;
+}
+
 const Description: React.FC<DescriptionProps> = ({ data }) => {
 
     const [activeIndex, setActiveIndex] = useState<number>(0);
 
     const handleToggle = (index: number) => {
         setActiveIndex(activeIndex === index ? -1 : index); // Toggle visibility
+    };
+
+    const CustomPrevArrow = (props: CustomPrevArrowProps) => {
+        const { onClick } = props;
+        return (
+            <button
+                onClick={onClick}
+                className="absolute left-[-10px] shadow-lg flex items-center justify-center w-[63px] h-[51px] rounded-r-full cursor-pointer top-1/2 transform -translate-y-1/2 z-50 bg-white gradient-text"
+            >
+                <IoIosArrowBack size={25} />
+            </button>
+        );
+    };
+
+    const CustomNextArrow = (props: CustomPrevArrowProps) => {
+        const { onClick } = props;
+        return (
+            <button
+                onClick={onClick}
+                className="absolute right-[-10px] shadow-xl flex items-center justify-center w-[63px] h-[51px] rounded-l-full cursor-pointer top-1/2 transform -translate-y-1/2 z-50 bg-white gradient-text"
+            >
+                <IoIosArrowForward size={25} />
+            </button>
+        );
+    };
+
+    const settings = {
+        dots: false,
+        infinite: false,
+        speed: 500,
+        slidesToShow: 4,
+        slidesToScroll: 1,
+        arrows: true,
+        prevArrow: <CustomPrevArrow />,
+        nextArrow: <CustomNextArrow />,
     };
 
     // const mapContainerStyle = {
@@ -220,7 +265,7 @@ const Description: React.FC<DescriptionProps> = ({ data }) => {
                         </div>
                         <div className="grid grid-cols-2 gap-x-5 gap-y-2">
                             {item.reviewA[1]?.quality?.map((q, qIndex) => (
-                                <div key={qIndex} className="flexflex-col">
+                                <div key={qIndex} className="flex flex-col">
                                     <p className="text-[#1E1E1E] font-plusjakarta font-normal text-[14px]">
                                         {q.label}
                                     </p>
@@ -236,9 +281,39 @@ const Description: React.FC<DescriptionProps> = ({ data }) => {
                         <Image src={item.calendar} alt='img' width={16} height={16} />
                         <p className='text-[#001B48] font-extrabold text-[19px] font-plusjakarta'>{item.calendarl}</p>
                     </div>
-                    <div className='mt-[16px] flex justify-center'>
+                    <div className='mt-[16px] flex flex-col items-center gap-4'>
                         <Calendar />
+                        <div className='flex items-center gap-4'>
+                            {item.unA.map((item, index) => (
+                                <div key={index} className='flex items-center gap-2'>
+                                    <div className={`w-[16px] h-[16px] rounded-md ${item.label === "Unavailable" ? "bg-[#D1D1D1]" : "bg-gradient-to-r from-[#022252] to-[#013D70]"}`} />
+                                    <p className='text-[#1E1E1E] font-normal text-[16px] font-plusjakarta'>{item.label}</p>
+                                </div>
+                            ))}
+                        </div>
                     </div>
+                    <div className="mt-[50px]">
+                        <Slider {...settings}>
+                            {item.dateAvailability.map((item, index) => (
+                                <div
+                                    key={index}
+                                    className={`text-center px-4 relative z-0 ${(index + 1) % 4 === 0 ? "" : "border-r border-[#D1D1D1]"
+                                        }`}
+                                >
+                                    <p className="font-medium font-plusjakarta text-[14px] text-[#000000]">
+                                        {item.startDate} – {item.endDate}
+                                    </p>
+                                    <p
+                                        className={`text-[14px] font-medium font-plusjakarta mt-1 ${item.status === "Reserved" ? "text-[#FF4234]" : "text-[#00B45F]"
+                                            }`}
+                                    >
+                                        {item.status}
+                                    </p>
+                                </div>
+                            ))}
+                        </Slider>
+                    </div>
+
 
 
                 </div>
