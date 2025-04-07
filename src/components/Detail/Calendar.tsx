@@ -116,7 +116,7 @@ const Calendar = () => {
             return (
               <button
                 key={index}
-                className={`p-3 rounded-md text-center transition-all ${isCurrentMonth
+                className={`p-3 rounded-md text-[#888888] text-center transition-all ${isCurrentMonth
                   ? isStart || isEnd
                     ? "bg-gradient-to-r from-[#022252] to-[#013D70] text-white font-normal"
                     : isInRange
@@ -124,7 +124,7 @@ const Calendar = () => {
                       : isPastDate
                         ? "bg-[#D1D1D1] text-[#6D6D6D] cursor-not-allowed"
                         : "hover:bg-gray-200"
-                  : "text-gray-400 cursor-not-allowed"
+                  : "text-[#E7E7E7] cursor-not-allowed"
                   }`}
                 onClick={() => isCurrentMonth && handleDateClick(day)}
               >

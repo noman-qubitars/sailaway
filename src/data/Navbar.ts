@@ -83,24 +83,30 @@ export const DropdownData: DropdownMenuItem[] = [
 export interface DropdownMenuNavbarItem {
   id: number;
   label: string;
+  icon?: IconType;
+  ico?: string;
   serchicon?: IconType;
 }
 
 export const NavbarData: DropdownMenuNavbarItem[] = [
   {
     id: 1,
+    icon: CiLocationOn,
     label: "Anywhere",
   },
   {
     id: 2,
+    icon: CiCalendar,
     label: "Any week",
   },
   {
     id: 3,
+    ico: "/images/guest.svg",
     label: "Guests",
   },
   {
     id: 4,
+    ico: "/images/yacht.svg",
     label: "Yacht Type",
     serchicon: IoSearch,
   },

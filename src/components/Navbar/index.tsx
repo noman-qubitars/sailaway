@@ -6,12 +6,15 @@ import Link from "next/link";
 import { HiOutlineMenu } from "react-icons/hi";
 import { MenuItems, NavbarData } from "@/data/Navbar";
 import Filter from "./Filter";
+import { IoSearch } from "react-icons/io5";
 
 const Navbar = () => {
     const [scrolled, setScrolled] = useState(false);
     const [isOpen, setIsOpen] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);
     const [isVisible, setIsVisible] = useState(true);
+    const [showFilterContent, setShowFilterContent] = useState(false);
+
 
     useEffect(() => {
         const handleScroll = () => {
@@ -32,11 +35,11 @@ const Navbar = () => {
         const handleScroll = () => {
             if (window.scrollY > 50) {
                 setScrolled(true);
+                setShowFilterContent(false);
             } else {
                 setScrolled(false);
             }
         };
-
         window.addEventListener("scroll", handleScroll);
         return () => {
             window.removeEventListener("scroll", handleScroll);
@@ -59,22 +62,46 @@ const Navbar = () => {
         <div
             className={`w-full transition-colors duration-500 bg-white border-b border-b-[#C3C3C3] boxshadow-navbar`}
         >
-            <div className={`max-w-7xl mx-auto px-6 pb-4 sm:pb-4 ${isVisible ? "h-[10.2rem]" : "h-[5.7rem]"}`}>
+            <div className={`hidden md:block max-w-7xl mx-auto bg-white px-6 pb-4 sm:pb-4 
+            ${showFilterContent
+                    ? "h-[10.2rem]"
+                    : isVisible
+                        ? "h-[10.2rem]"
+                        : "h-[5.7rem]"
+                }`}
+            >
                 <div className="flex justify-between items-center pt-[20px] z-10 relative">
-                    <Link href="/">
+                    <Link href="/" className="hidden md:block">
                         <h2 className="font-extrabold text-[23px] text-primary font-plusjakarta">
                             SailAway Charters
                         </h2>
                     </Link>
-                    <h2 className={`hidden lg:block font-normal text-[22px] font-gloss gradient-text ml-[6rem] transition-all duration-500 ease-in-out
-                        ${scrolled ? "opacity-0 translate-y-[-20px]" : "opacity-100 translate-y-0"}
-                        `}>
+                    <h2
+                        className={`hidden md:block font-normal text-[22px] font-gloss gradient-text lg:ml-[2rem] xl:ml-[6.5rem] transition-all duration-500 ease-in-out
+                        ${showFilterContent
+                                ? "opacity-100 translate-y-0"
+                                : scrolled
+                                    ? "opacity-0 -translate-y-5"
+                                    : "opacity-100 translate-y-0 pt-2"
+                            }`}
+                    >
                         The sea calls, luxury answers.
                     </h2>
-                    <div className={`flex space-x-2 bg-white border border-[#D6D6D6] rounded-full fixed left-1/2 transform -translate-x-1/2 transition-all duration-500 ease-in-out ${scrolled ? "top-6 opacity-100" : "top-16 opacity-0"}`}>
+                    <div
+                        className={`hidden md:flex bg-white border border-[#D6D6D6] rounded-full fixed py-2 left-1/2 transform -translate-x-1/2 transition-all duration-500 ease-in-out
+                        ${showFilterContent ? "opacity-0 pointer-events-none" : scrolled ? "top-5 opacity-100" : "top-16 opacity-0"}`}>
                         {NavbarData.map((item, index) => (
-                            <button key={item.id} className={`cursor-pointer flex items-center gap-2 py-[10px] first:pl-[15px] pl-[10px] z-10 ${index === NavbarData.length - 1 ? "pr-[10px]" : "pr-[10px]"
-                                }`}>
+                            <button key={item.id} className={`cursor-pointer flex items-center gap-2 outline-none first:pl-[15px] pl-[10px] z-10 ${index !== NavbarData.length - 1 ? "border-r border-[#888888]" : ""} ${index === NavbarData.length - 1 ? "pr-[10px]" : "pr-[10px]"
+                                }`}
+                                onClick={() => {
+                                    setShowFilterContent(true)
+                                }}>
+                                <div className="pt-0.5 hidden lg:block">
+                                    {item.icon && typeof item.icon === "function" && <item.icon className="text-[16px] text-[#012A50]" />}
+                                    {item.ico && typeof item.ico === "string" && (
+                                        <Image src={item.ico} alt='img' width={15} height={15} />
+                                    )}
+                                </div>
                                 <h2 className="font-plusjakarta font-semibold text-[14px] text-start text-[#122B3F]">
                                     {item.label}
                                 </h2>
@@ -88,14 +115,14 @@ const Navbar = () => {
                             </button>
                         ))}
                     </div>
-                    <div className="flex items-center gap-2">
-                        <h3 className="font-plusjakarta font-extrabold text-[16px] text-blue-accent cursor-pointer">
+                    <div className="hidden md:flex items-center gap-3">
+                        <h3 className="hidden xl:block font-plusjakarta font-extrabold text-[16px] text-blue-accent cursor-pointer">
                             List Your Yacht
                         </h3>
                         <button
-                            className="flex items-center bg-white boxshadow-btn gap-1 z-10 font-medium cursor-pointer min-w-[103px] h-[26px] border border-[#E4E4E4] text-button rounded-full font-plusjakarta text-[13px]"
+                            className="flex items-center bg-white boxshadow-btn gap-2 z-10 font-medium cursor-pointer min-w-[112px] h-[26px] border border-[#E4E4E4] text-button rounded-full font-plusjakarta text-[13px]"
                         >
-                            <div className="flex items-center pl-[0.4rem] pr-1 gap-1 border-r border-[#888888]">
+                            <div className="flex items-center pl-[0.4rem] pr-2 gap-1 border-r border-[#888888]">
                                 <Image src="/images/world.svg" alt="world" width={13} height={13} />
                                 <span>ENG</span>
                             </div>
@@ -126,8 +153,36 @@ const Navbar = () => {
                         </button>
                     </div>
                 </div>
-                <div className={`flex justify-center pt-[20px] transition-all duration-500 ease-in-out ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-20 z-0"}`}>
+                <div className={`hidden md:flex justify-center pt-[20px] transition-all duration-500 ease-in-out transform-gpuwill-change-[opacity,transform]
+                    ${showFilterContent
+                        ? "opacity-100 translate-y-0"
+                        : scrolled
+                            ? "opacity-0 -translate-y-20"
+                            : "opacity-100 translate-y-0"
+                    }
+                    `}
+                >
                     <Filter />
+                </div>
+                <div className={`flex sm:flex md:hidden justify-center pt-[20px] transition-all duration-500 ease-in-out transform-gpuwill-change-[opacity,transform]
+                    ${showFilterContent
+                        ? "opacity-100 translate-y-0"
+                        : "opacity-0 -translate-y-20"
+                    }
+                    `}
+                >
+                    <Filter />
+                </div>
+            </div>
+            <div className={`md:hidden max-w-7xl mx-auto bg-white px-6 ${showFilterContent ? "h-[10.2rem]" : "h-auto"}`}>
+                <div className="pt-[20px]">
+                    <div className="bg-white rounded-full shadow-lg flex sm:flex md:hidden gap-1 items-center justify-center h-[40px]"
+                        onClick={() => { setShowFilterContent(true) }}>
+                        <IoSearch className="text-[16px] text-black" />
+                        <h3 className="font-plusjakarta font-extrabold text-[16px] text-blue-accent cursor-pointer">
+                            Start Your Search
+                        </h3>
+                    </div>
                 </div>
             </div>
         </div>

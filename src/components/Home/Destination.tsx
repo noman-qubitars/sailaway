@@ -3,7 +3,6 @@ import Image from "next/image";
 
 const Destination = () => {
 
-
     return (
         <div className="bg-white">
             <div className="max-w-7xl mx-auto px-6 py-4 sm:py-10">

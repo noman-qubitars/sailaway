@@ -122,8 +122,9 @@ const Filter: React.FC = () => {
 
   const widthMap: Record<number, string> = {
     1: "w-[340px] py-[16px] px-[12px] left-0",
-    2: "w-[815px] py-[16px] px-[24px] left-[-13.4rem]",
-    3: "w-[440px] py-[20px] px-[18px] left-[-3rem]",
+    2: "w-[815px] py-[16px] px-[24px] left-[-12.6rem]",
+    3: "w-[440px] py-[20px] px-[18px] left-[-2rem]",
+    4: "w-[250px] py-[16px] px-[12px] left-[1.2rem]",
   };
 
   useEffect(() => {
@@ -154,13 +155,13 @@ const Filter: React.FC = () => {
   };
 
   return (
-    <div className="flex bg-white border border-[#D6D6D6] rounded-full">
+    <div className={`flex border border-[#D6D6D6] rounded-full ${activeDropdown ? "bg-[#DDDDDD]" : "bg-white"}`}>
       {DropdownData.map((item, index) => (
         <div key={item.id} className="relative">
           <button
             onClick={() => handleDropdownToggle(item.id)}
             className={`cursor-pointer py-[10px] pl-[30px] ${index === DropdownData.length - 1 ? "pr-[10px]" : "pr-[30px]"
-              } ${activeDropdown === item.id ? "shadow-lg rounded-full" : ""} hover:bg-[#E7E7E7] hover:rounded-full`}
+              } ${activeDropdown === item.id ? "bg-white shadow-lg rounded-full hover:bg-white" : ""} hover:bg-[#E7E7E7] hover:rounded-full`}
           >
             <div className="flex gap-2">
               <div className="pt-1">
@@ -176,13 +177,14 @@ const Filter: React.FC = () => {
                 <h3 className="font-plusjakarta font-bold text-[13px] text-[#6D6D6D] leading-3">{getButtonLabel(item)}</h3>
               </div>
               {index === DropdownData.length - 1 && (
-                <div
-                className={`h-[40px] rounded-full bg-[#C3974C] flex justify-center items-center ${
-                  activeDropdown === item.id ? "w-[60px]" : "ml-[50px] w-[40px]"
-                }`}
-                onClick={(e) => e.stopPropagation()}
-              >
-                  {item.serchicon && typeof item.serchicon === "function" && <item.serchicon className="text-[16px] text-white" />}
+                <div className="w-[60px] ml-[50px] flex justify-end">
+                  <div
+                    className={`h-[40px] rounded-full bg-[#C3974C] flex justify-center items-center ${activeDropdown ? "w-[60px]" : "w-[40px]"
+                      }`}
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    {item.serchicon && typeof item.serchicon === "function" && <item.serchicon className="text-[16px] text-white" />}
+                  </div>
                 </div>
               )}
             </div>
@@ -218,7 +220,6 @@ const Filter: React.FC = () => {
                   <ul className="mt-[12px]">
                     {filteredItems?.map((loc, index) => {
                       const isSelected = selectedIndex[item.id] !== undefined && selectedIndex[item.id] === index;
-
                       return (
                         <li key={index}
                           className="p-2 last:pb-0 hover:bg-[#E7E7E7] rounded-lg transition-all duration-200 cursor-pointer"
@@ -293,7 +294,7 @@ const Filter: React.FC = () => {
                             type="text"
                             value={counts[guest.name as GuestType]}
                             readOnly
-                            className="w-[30px] text-center font-bold text-[16px] bg-transparent outline-none"
+                            className="w-[30px] text-center text-[#1E1E1E] font-bold text-[16px] bg-transparent outline-none"
                           />
                           <button
                             onClick={() => handleIncrement(guest.name as GuestType)}
