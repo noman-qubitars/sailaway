@@ -6,15 +6,15 @@ const Plan = () => {
 
     return (
         <div className="bg-white">
-            <div className="max-w-7xl mx-auto px-6 py-4 sm:py-[83px]">
-                <h2 className="font-plusjakarta text-center text-[48px] font-extrabold text-[#2E8BC0]">
+            <div className="max-w-7xl mx-auto px-6 py-[50px]">
+                <h2 className="font-plusjakarta text-center text-[40px] sm:text-[48px] leading-13 font-extrabold text-[#2E8BC0]">
                     {PlanData[0].title}
                 </h2>
                 <p className="font-plusjakarta text-center text-[#1E1E1E] font-normal text-[19px]">
                     {PlanData[0].desp}
                 </p>
-                <div className="grid grid-cols-1 gap-12 md:grid-cols-2 mt-[80px]">
-                    <div className="space-y-5">
+                <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 mt-[30px]">
+                    <div className="space-y-3 flex flex-col items-center lg:items-start">
                         {PlanData[1].array?.map((step) => (
                             <div key={step.id}>
                                 <div>
@@ -28,7 +28,7 @@ const Plan = () => {
                                     >
                                         {step.id.toString().padStart(2, "0")}
                                     </div>
-                                    <h3 className="font-plusjakarta text-[23px] font-extrabold mt-[16px] text-[#1E1E1E]">
+                                    <h3 className="font-plusjakarta text-[23px] font-extrabold mt-[15px] text-[#1E1E1E]">
                                         {step.label}
                                     </h3>
                                     <p className="mt-[8px] font-plusjakarta text-[19px] text-[#454545] max-w-lg">
@@ -45,6 +45,7 @@ const Plan = () => {
                                 alt="Yacht planning illustration"
                                 width={615}
                                 height={619}
+                                className="h-[490px] w-full"
                             />
                         )}
                     </div>

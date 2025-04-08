@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { WhatData } from "@/data/Home";
 import Image from "next/image";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
@@ -9,30 +9,39 @@ const What = () => {
 
     const [activeIndex, setActiveIndex] = useState(0);
 
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setActiveIndex((prevIndex) => (prevIndex + 1) % WhatData.length);
+        }, 2000); // Change every 2 seconds
+
+        return () => clearInterval(interval); // Cleanup on unmount
+    }, [WhatData.length]);
+
+
     return (
         <div className="bg-white relative">
-            <Image src="/images/Home/What-top.svg" alt="vec" width={300} height={300} className="absolute left-[-6rem] top-[0rem]" />
-            <div className="max-w-7xl mx-auto px-6 py-4 sm:pt-10 sm:pb-[120px]">
+            <Image src="/images/Home/What-top.svg" alt="vec" width={300} height={300} className="absolute sm:h-[300px] md:h-[400px] lg:h-[500px] lg:w-[300px] left-[-6rem] top-[0rem]" />
+            <div className="max-w-7xl mx-auto px-6 pt-10 pb-[50px]">
                 <h3 className="font-gloss text-[24px] font-normal text-center text-[#26BFFF]">
                     Echoes of Adventure
                 </h3>
-                <h2 className="font-dmserif text-center text-[72px] font-normal text-[#1A2C37]">
+                <h2 className="font-dmserif text-center text-[72px] font-normal text-[#1A2C37] leading-18">
                     What Our Guests Say
                 </h2>
                 <p className="font-plusjakarta text-center text-[#1E1E1E] font-normal text-[23px]">
                     Real Stories from Happy Sailors Around the World!
                 </p>
-                <div className="max-w-2xl mx-auto relative mt-[55px]">
+                <div className="max-w-2xl mx-auto relative mt-[40px]">
                     <button
                         onClick={() => setActiveIndex((prev) => (prev === 0 ? WhatData.length - 1 : prev - 1))}
-                        className="absolute left-[-60px] top-1/2 transform -translate-y-1/2 z-10 gradient-text cursor-pointer"
+                        className="absolute left-[-60px] top-1/2 transform -translate-y-1/2 z-10 text-[#022252] cursor-pointer"
                     >
                         <IoIosArrowBack size={40} />
                     </button>
 
                     <button
                         onClick={() => setActiveIndex((prev) => (prev === WhatData.length - 1 ? 0 : prev + 1))}
-                        className="absolute right-[-60px] top-1/2 transform -translate-y-1/2 z-10 gradient-text cursor-pointer"
+                        className="absolute right-[-60px] top-1/2 transform -translate-y-1/2 z-10 text-[#022252] cursor-pointer"
                     >
                         <IoIosArrowForward size={40} />
                     </button>
@@ -93,7 +102,7 @@ const What = () => {
                     </div>
                 </div>
             </div>
-            <Image src="/images/Home/What-bottom.svg" alt="vec" width={400} height={300} className="absolute right-[0rem] bottom-[0rem]" />
+            <Image src="/images/Home/What-bottom.svg" alt="vec" width={400} height={300} className="absolute sm:h-[150px] sm:w-[100px] md:h-[250px] md:w-[150px] lg:h-[400px] lg:w-[300px] right-0 bottom-0" />
         </div>
     );
 };

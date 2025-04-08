@@ -27,7 +27,7 @@ const Subscribe = () => {
                             <input
                                 type="email"
                                 placeholder="Enter your email"
-                                className="w-full md:w-2/3 px-4 py-3 border border-[#EEF8FF] bg-[#F2F8FD] rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                className="w-full md:w-2/3 px-4 py-3 border border-[#EEF8FF] bg-[#F2F8FD] rounded-md focus:outline-none focus:ring-2 text-[#1E1E1E] placeholder:text-[#888888] focus:ring-[#022252]"
                             />
                             <button className="bg-[#001B48] font-plusjakarta cursor-pointer font-extrabold text-[16px] hover:bg-[#003366] text-white px-[23px] py-[16px] rounded-md">
                                 {SubscribeData[1].btn}
