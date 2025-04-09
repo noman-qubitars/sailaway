@@ -27,7 +27,7 @@ const ResetPasswordForm: React.FC = () => {
             confirmPassword: "",
         },
         validationSchema: validationSchema,
-        onSubmit: (values) => {
+        onSubmit: () => {
             router.push("/resetPasswordDone");
         },
     });

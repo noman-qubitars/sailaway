@@ -21,7 +21,7 @@ const ForgetPasswordForm: React.FC = () => {
             email: "",
         },
         validationSchema: validationSchema,
-        onSubmit: (values) => {
+        onSubmit: () => {
             router.push("/otpVerification");
         },
     });
