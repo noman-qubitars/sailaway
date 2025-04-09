@@ -1,7 +1,6 @@
 "use client";
 import React, { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import Input from "@/common/Input";
 import GoogleButton from "@/common/GoogleButton";
 import Button from "@/common/Button";
