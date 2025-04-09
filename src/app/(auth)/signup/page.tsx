@@ -1,4 +1,4 @@
-import SignupForm from '@/components/authentication/SignupForm';
+import SignupForm from '@/components/Authentication/SignupForm';
 
 const SignupPage:React.FC = () => {
   return (
