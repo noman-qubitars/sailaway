@@ -1,0 +1,85 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import Input from "@/common/Input";
+import Button from "@/common/Button";
+import Lock from "@/icons/Lock";
+import { useFormik } from "formik";
+import * as Yup from "yup";
+
+const ResetPasswordForm: React.FC = () => {
+    const router = useRouter();
+
+    const validationSchema = Yup.object({
+        password: Yup.string()
+            .min(8, "Password must be at least 8 characters")
+            .matches(/[A-Z]/, "Password must contain at least one uppercase letter")
+            .matches(/[a-z]/, "Password must contain at least one lowercase letter")
+            .required("Password is required"),
+        confirmPassword: Yup.string()
+            .oneOf([Yup.ref("password"), undefined], "Passwords must match")
+            .required("Confirm Password is required"),
+    });
+
+    const formik = useFormik({
+        initialValues: {
+            password: "",
+            confirmPassword: "",
+        },
+        validationSchema: validationSchema,
+        onSubmit: (values) => {
+            router.push("/resetPasswordDone");
+        },
+    });
+
+    return (
+        <div>
+            <form onSubmit={formik.handleSubmit} className="space-y-6">
+                <div className="space-y-3">
+                    <h2 className="text-[#1E1E1E] text-[19px] font-bold font-plusjakarta">Anchor Your Dreams</h2>
+                    <h2 className="text-[#012A50] text-[24px] font-bold font-plusjakarta">
+                        Reset Your Password
+                    </h2>
+                    <p className="text-[14px] font-medium text-[#888888] font-plusjakarta">
+                        Enter your new password below to reset your access. Make sure it&apos;s strong and secure for a smooth sailing experience.
+                    </p>
+                </div>
+                <div className="space-y-6">
+                    <label htmlFor="" className="text-[#012A50] font-plusjakarta font-bold text-[14px] mb-[15px] block">Enter New Password</label>
+                    <div className="space-y-2">
+                        <Input
+                            name="password"
+                            type="password"
+                            icon={<Lock />}
+                            placeholder="Your Password"
+                            value={formik.values.password}
+                            onChange={formik.handleChange}
+                            onBlur={formik.handleBlur}
+                            error={formik.touched.password && !!formik.errors.password}
+                        />
+                        {formik.touched.password && formik.errors.password && (<p className="text-[#FF4234] text-sm">{formik.errors.password}</p>)}
+                    </div>
+                    <label htmlFor="" className="text-[#012A50] font-plusjakarta font-bold text-[14px] mb-[15px] block">Confirm Password</label>
+                    <div className="space-y-2">
+                        <Input
+                            name="confirmPassword"
+                            type="password"
+                            icon={<Lock />}
+                            placeholder="Confirm password"
+                            value={formik.values.confirmPassword}
+                            onChange={formik.handleChange}
+                            onBlur={formik.handleBlur}
+                            error={formik.touched.confirmPassword && !!formik.errors.confirmPassword}
+                        />
+                        {formik.touched.confirmPassword && formik.errors.confirmPassword && (<p className="text-[#FF4234] text-sm">{formik.errors.confirmPassword}</p>)}
+                    </div>
+                </div>
+                <div className="space-y-3">
+                    <Button type="submit">Reset Password</Button>
+                </div>
+            </form>
+        </div>
+    );
+};
+
+export default ResetPasswordForm;

@@ -1,6 +1,4 @@
-
 import Hero from "@/components/Detail/Hero";
-import About from "@/components/Detail/About";
 
 const DetailPage = async ({
     params,
@@ -13,7 +11,6 @@ const DetailPage = async ({
     return (
         <div className="bg-white">
             <Hero id={id}  />
-            <About id={id} />
         </div>
     );
 };

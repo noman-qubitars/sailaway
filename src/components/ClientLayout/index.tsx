@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
-const HIDDEN_ROUTES = ["/signin", "/signup", "/otp", "/forgetPassword"];
+const HIDDEN_ROUTES = ["/signin", "/signup", "/otpVerification", "/forgetPassword", "/resetPassword", "/resetPasswordDone"];
 
 export default function ClientLayout({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();

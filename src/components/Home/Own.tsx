@@ -11,14 +11,14 @@ const Own = () => {
                 <h3 className="font-gloss text-[24px] font-normal text-center text-[#26BFFF]">
                     {OwnData[0].main}
                 </h3>
-                <h2 className="font-dmserif text-center text-[72px] font-normal text-[#1A2C37]">
+                <h2 className="font-dmserif text-center text-[72px] font-normal text-[#1A2C37] leading-13">
                     {OwnData[0].title}
                 </h2>
                 <p className="font-plusjakarta text-center text-[#1E1E1E] font-normal text-[23px]">
                     {OwnData[0].desp}
                 </p>
                 <div className="flex items-center flex-col">
-                    <div className="border border-[#EAEAEA] shadow-md rounded-lg h-[32.5rem] w-[61rem] relative flex flex-col md:flex-row items-center gap-8 mt-[66px]">
+                    <div className="border border-[#EAEAEA] shadow-md rounded-lg h-[28rem] w-[61rem] relative flex flex-col md:flex-row items-center gap-8 mt-[40px]">
                         <div className="w-[330px] h-[480px]">
                             <div className="absolute left-[-2rem] top-[-2rem]">
                                 <Image
@@ -26,9 +26,10 @@ const Own = () => {
                                     alt={OwnData[1].name as string}
                                     width={330}
                                     height={400}
+                                    className="h-[410px]"
                                 />
                             </div>
-                            <div className="mt-[27.3rem] text-end pr-[2rem]">
+                            <div className="mt-[25.2rem] text-end pr-[2rem]">
                                 <h4 className="font-plusjakarta font-extrabold text-[19px] text-[#012A50]">
                                     {OwnData[1].name}
                                 </h4>
@@ -38,7 +39,7 @@ const Own = () => {
                                 </p>
                             </div>
                         </div>
-                        <div className="bg-[#F6F6F6]/50 rounded-xl shadow-lg max-w-[38.5rem] relative pl-[90px] py-[50px]"
+                        <div className="bg-[#F6F6F6]/50 rounded-xl shadow-lg max-w-[38.5rem] relative pl-[90px] py-[35px]"
                             style={{ boxShadow: "-4px 0px 4px 0px #C5C5C540" }}
                         >
                             <Image
@@ -48,10 +49,10 @@ const Own = () => {
                                 height={70}
                                 className="absolute top-[-1rem] left-[-1rem]"
                             />
-                            <div className="absolute w-[3px] h-[252px] bg-[#001B48] left-[2rem] top-[12.5rem]">
+                            <div className="absolute w-[3px] h-[252px] bg-[#001B48] left-[2rem] top-[9rem]">
 
                             </div>
-                            <h3 className="text-[48px] font-extrabold font-plusjakarta text-[#1E1E1E]">
+                            <h3 className="text-[48px] font-extrabold font-plusjakarta text-[#1E1E1E] leading-13">
                                 {OwnData[2].label}
                             </h3>
                             <p className="text-[#3D3D3D] font-normal font-plusjakarta text-[19px] mt-2 max-w-lg">{OwnData[2].description}</p>
@@ -59,7 +60,7 @@ const Own = () => {
                             <p className="text-[#3D3D3D] font-normal font-plusjakarta text-[19px]">{OwnData[2].thank}</p>
                         </div>
                     </div>
-                    <button className="mt-[54px] py-[8px] px-[32px] cursor-pointer bg-[#C3974C] rounded-full text-white font-extrabold text-[19px] font-plusjakarta">
+                    <button className="mt-[30px] py-[8px] px-[32px] cursor-pointer bg-[#C3974C] rounded-full text-white font-extrabold text-[19px] font-plusjakarta">
                         Turn Yacht into Profit
                     </button>
                 </div>

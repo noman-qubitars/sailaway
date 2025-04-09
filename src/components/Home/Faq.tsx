@@ -20,18 +20,18 @@ const Faq = () => {
                 <h3 className="font-gloss text-[24px] font-normal text-center text-[#26BFFF]">
                     {FaqData[0].main}
                 </h3>
-                <h2 className="font-dmserif text-center text-[72px] font-normal text-[#1A2C37]">
+                <h2 className="font-dmserif text-center text-[72px] font-normal text-[#1A2C37] leading-20">
                     {FaqData[0].title}
                 </h2>
                 <p className="font-plusjakarta text-center text-[#1E1E1E] font-normal text-[23px]">
                     {FaqData[0].desp}
                 </p>
-                <div className="flex flex-col md:flex-row gap-10 mt-[37px]">
+                <div className="flex flex-col md:flex-row gap-10 mt-[20px]">
                     <div className="w-full md:w-2/3">
                         {FaqData[1].faq?.map((item) => (
                             <div
                                 key={item.id}
-                                className="border border-[#CFCFCF] py-[15px] px-[23px] cursor-pointer rounded-lg mb-[25px] last:mb-0 transition-all duration-500 ease-in-out"
+                                className="border border-[#CFCFCF] py-[10px] px-[23px] cursor-pointer rounded-lg mb-[15px] last:mb-0 transition-all duration-500 ease-in-out"
                             >
                                 <div
                                     className="flex justify-between items-center"
@@ -64,7 +64,7 @@ const Faq = () => {
                         <p className="text-[#4F4F4F] font-plusjakarta font-normal text-[19px] mt-[21px] text-center">
                             {FaqData[2].desp}
                         </p>
-                        <button className="mt-[95px] bg-[#C3974C] cursor-pointer font-plusjakarta text-[19px] text-white font-extrabold px-[32px] py-[16px] rounded-full">
+                        <button className="mt-[60px] bg-[#C3974C] cursor-pointer font-plusjakarta text-[19px] text-white font-extrabold px-[32px] py-[16px] rounded-full">
                             {FaqData[2].btn}
                         </button>
                     </div>

@@ -5,9 +5,10 @@ import { FaRegEyeSlash, FaRegEye  } from "react-icons/fa";
 interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   icon?: React.ReactNode;
   className?: string;
+  error?: boolean;
 }
 
-const Input: React.FC<InputProps> = ({ icon, className, type, ...props }) => {
+const Input: React.FC<InputProps> = ({ icon, className, type, error = false, ...props }) => {
   const [showPassword, setShowPassword] = useState(false);
 
   // Toggle password visibility
@@ -15,7 +16,9 @@ const Input: React.FC<InputProps> = ({ icon, className, type, ...props }) => {
 
   return (
     <div
-      className={`flex items-center gap-2 w-full px-3 h-10 2xl:h-[46px] 3xl:h-[52px] rounded-lg 2xl:rounded-[10px] 3xl:rounded-xl border border-[#E7E7E7] text-[#1E1E1E]`}
+      className={`flex items-center gap-2 w-full px-3 h-10 2xl:h-[46px] 3xl:h-[52px] rounded-lg 2xl:rounded-[10px] 3xl:rounded-xl border text-[#1E1E1E] 
+        ${error ? "border-[#FF4234]" : "border-[#E7E7E7]"
+      }`}
       style={{ boxShadow: "0px 4px 4px 0px #E3E3E340" }}
     >
       {icon && <span>{icon}</span>}

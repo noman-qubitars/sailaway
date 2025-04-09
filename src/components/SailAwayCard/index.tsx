@@ -8,11 +8,11 @@ const SailAwayCard: React.FC = () => {
   const router = useRouter();
 
   const handleClose = () => {
-    router.back(); 
+    router.push("/"); 
   };
 
   return (
-    <div className="relative h-full w-full">
+    <div className="relative w-full">
       <Image src="/images/Auth/sailaway.svg" alt="img" width={0} height={917} className="w-full" />
       <IoClose className="text-[#1C274C] text-[24px] cursor-pointer absolute right-8 top-2" onClick={handleClose} />
     </div>

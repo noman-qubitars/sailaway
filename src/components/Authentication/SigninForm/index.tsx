@@ -1,10 +1,10 @@
 "use client";
-import React, { FormEvent, useState } from "react";
+
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Input from "@/common/Input";
-// import { useFormik } from "formik";
-// import * as Yup from "yup";
+import { useFormik } from "formik";
+import * as Yup from "yup";
 import MailBox from "@/icons/MailBox";
 import Lock from "@/icons/Lock";
 import Button from "@/common/Button";
@@ -12,106 +12,64 @@ import GoogleButton from "@/common/GoogleButton";
 
 
 const SigninForm: React.FC = () => {
-    const [email, setEmail] = useState("");
-    const [password, setPassword] = useState("");
-    const [error, setError] = useState("");
-    const [emailError, setEmailError] = useState("");
-    const [passwordError, setPasswordError] = useState("");
     const router = useRouter();
 
-    const validateForm = () => {
-        let isValid = true;
+    const validationSchema = Yup.object({
+        email: Yup.string()
+            .email("Invalid email address")
+            .required("Email is required"),
+        password: Yup.string()
+            .min(8, "Password must be at least 8 characters")
+            .matches(/[A-Z]/, "Password must contain at least one uppercase letter")
+            .matches(/[a-z]/, "Password must contain at least one lowercase letter")
+            .required("Password is required"),
+    });
 
-        // Email validation
-        if (!email) {
-            setEmailError("Email is required");
-            isValid = false;
-        } else if (!/\S+@\S+\.\S+/.test(email)) {
-            setEmailError("Please enter a valid email address");
-            isValid = false;
-        } else {
-            setEmailError("");
-        }
-
-        // Password validation
-        if (!password) {
-            setPasswordError("Password is required");
-            isValid = false;
-        } else {
-            setPasswordError("");
-        }
-
-        return isValid;
-    };
-
-    const handleForm = (e: FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-
-        if (!validateForm()) return;
-
-        // Retrieve user info from localStorage
-        const storedUser = localStorage.getItem("user");
-        if (storedUser) {
-            const { email: storedEmail, password: storedPassword, token } = JSON.parse(storedUser);
-
-            // Check if the entered credentials match
-            if (email === storedEmail && password === storedPassword) {
-                // Store the authentication token in localStorage
-                localStorage.setItem("authToken", token);
-
-                // Redirect to dashboard
-                router.push("/");
-            } else {
-                setError("Invalid email or password");
-            }
-        } else {
-            setError("Sorry, your entered email wasn't found");
-        }
-    };
-
-    const handleEmailChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setEmail(e.target.value);
-        if (emailError) setEmailError(""); // Clear error if user starts typing
-    };
-
-    const handlePasswordChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setPassword(e.target.value);
-        if (passwordError) setPasswordError(""); // Clear error if user starts typing
-    };
+    const formik = useFormik({
+        initialValues: {
+            email: "",
+            password: "",
+        },
+        validationSchema: validationSchema,
+        onSubmit: (values) => {
+            router.push("/");
+        },
+    });
 
     return (
-        <form onSubmit={handleForm} className="space-y-3">
+        <form onSubmit={formik.handleSubmit} className="space-y-2">
             <h2 className="text-[#1E1E1E] text-[19px] font-bold font-plusjakarta">Anchor Your Dreams</h2>
             <p className="font-plusjakarta font-medium text-[14px] text-[#1E1E1E]">Join a world of endless adventures — book your dream yacht or list your own and let the journey begin!</p>
-
-            {error && <p className="text-red text-sm">{error}</p>}
-
-            <div className="space-y-2">
+            {/* {error && <p className="text-red text-sm">{error}</p>} */}
+            <div className="space-y-1">
                 <label htmlFor="" className="text-[#012A50] font-plusjakarta font-bold text-[14px] mb-[15px] block">Email</label>
                 <Input
+                    name="email"
                     type="email"
                     icon={<MailBox />}
                     placeholder="Your email"
-                    value={email}
-                    onChange={handleEmailChange}
-                    className={`${emailError ? "border-red" : ""}`}
+                    value={formik.values.email}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    error={formik.touched.email && !!formik.errors.email}
                 />
-                {emailError && <p className="text-red text-sm">{emailError}</p>}
+                {formik.touched.email && formik.errors.email && (<p className="text-[#FF4234] text-sm">{formik.errors.email}</p>)}
             </div>
-
-            <div className="space-y-2">
+            <div className="space-y-1">
                 <label htmlFor="" className="text-[#012A50] font-plusjakarta font-bold text-[14px] mb-[15px] block">Password</label>
                 <Input
+                    name="password"
                     type="password"
                     icon={<Lock />}
                     placeholder="Enter password"
-                    value={password}
-                    onChange={handlePasswordChange}
-                    className={`${passwordError ? "border-red" : ""}`}
+                    value={formik.values.password}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    error={formik.touched.password && !!formik.errors.password}
                 />
-                {passwordError && <p className="text-red text-sm">{passwordError}</p>}
+                {formik.touched.password && formik.errors.password && (<p className="text-[#FF4234] text-sm">{formik.errors.password}</p>)}
             </div>
-            <div className="flex justify-between items-center">
+            <div className="flex justify-between items-center mt-4 mb-3">
                 <label className="flex items-center gap-2 cursor-pointer text-[13px] text-[#888888] font-normal font-plusjakarta">
                     <input
                         type="checkbox"
@@ -132,7 +90,7 @@ const SigninForm: React.FC = () => {
                 <p className="text-[#1E1E1E] font-plusjakarta font-semibold text-[16px]">Or</p>
                 <div className="bg-[#1E1E1E] w-full h-[0.2rem] rounded-lg" />
             </div>
-            <div className="mx-[110px]">
+            <div className="mx-[90px]">
                 <GoogleButton />
             </div>
         </form>
