@@ -7,6 +7,10 @@ interface OtpVerificationFormProps {
     onNext: () => void;
 }
 
+interface FormValues {
+    otp: string[];
+}
+
 const OtpVerificationForm: React.FC<OtpVerificationFormProps> = ({ onNext }) => {
 
     const formik = useFormik({
@@ -14,7 +18,7 @@ const OtpVerificationForm: React.FC<OtpVerificationFormProps> = ({ onNext }) => 
             otp: ["", "", "", ""],
         },
         validate: (values) => {
-            const errors: any = {};
+            const errors: Partial<Record<keyof FormValues, string | undefined>> = {};
             if (values.otp.some((digit) => digit === "")) {
                 errors.otp = "Please enter all OTP digits.";
             }
