@@ -1,7 +1,6 @@
 "use client"
 import React from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { IoClose } from "react-icons/io5";
 
 interface SailAwayCardProps {
@@ -9,7 +8,6 @@ interface SailAwayCardProps {
 }
 
 const SailAwayCard: React.FC<SailAwayCardProps> = ({ onClose }) => {
-  const router = useRouter();
 
   return (
     <div className="relative w-full">
