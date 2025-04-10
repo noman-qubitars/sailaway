@@ -14,7 +14,7 @@ const Hero = () => {
                             alt="Hero"
                             width={0}
                             height={0}
-                            className="w-[558px] h-[540px]"
+                            className="w-[558px] h-[530px]"
                         />
                     </div>
                 ) : (

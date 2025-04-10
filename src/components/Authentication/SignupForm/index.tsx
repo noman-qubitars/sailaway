@@ -1,5 +1,5 @@
 "use client";
-import React, { FormEvent, useState } from "react";
+
 import { useRouter } from "next/navigation";
 import Input from "@/common/Input";
 import GoogleButton from "@/common/GoogleButton";
@@ -7,180 +7,150 @@ import Button from "@/common/Button";
 import User from "@/icons/User";
 import MailBox from "@/icons/MailBox";
 import Lock from "@/icons/Lock";
+import { useFormik } from "formik";
+import * as Yup from "yup";
 
-interface FormData {
-    firstName: string;
-    lastName: string;
-    email: string;
-    password: string;
+interface SignupFormProps {
+    onSignin: () => void;
 }
 
-const SignupForm: React.FC = () => {
-    const [formData, setFormData] = useState<FormData>({
-        firstName: "",
-        lastName: "",
-        email: "",
-        password: "",
-    });
-
-    const [errors, setErrors] = useState<FormData>({
-        firstName: "",
-        lastName: "",
-        email: "",
-        password: "",
-    });
+const SignupForm: React.FC<SignupFormProps> = ({ onSignin }) => {
 
     const router = useRouter();
 
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const { name, value } = e.target;
+    const validationSchema = Yup.object({
+        firstName: Yup.string()
+            .required("First name is required")
+            .matches(/^[A-Za-z]+$/, "First name must only contain letters"),
+        lastName: Yup.string()
+            .required("Last name is required")
+            .matches(/^[A-Za-z]+$/, "Last name must only contain letters"),
+        email: Yup.string()
+            .email("Invalid email address")
+            .required("Email is required"),
+        password: Yup.string()
+            .min(8, "Password must be at least 8 characters")
+            .matches(/[A-Z]/, "Password must contain at least one uppercase letter")
+            .matches(/[a-z]/, "Password must contain at least one lowercase letter")
+            .matches(/[!@#$%^&*(),.?":{}|<>]/, "Password must contain at least one special character")
+            .required("Password is required"),
+    });
 
-        if (name in formData) {
-            // Update form data
-            setFormData((prev) => ({
-                ...prev,
-                [name]: value,
-            }));
-
-            // Clear errors for the respective field if the value becomes valid
-            setErrors((prev) => ({
-                ...prev,
-                [name]: value ? "" : prev[name as keyof FormData], // Clear error if value is entered
-            }));
-        }
-    };
-
-    const validateForm = () => {
-        let isValid = true;
-        const newErrors: FormData = {
+    const formik = useFormik({
+        initialValues: {
             firstName: "",
             lastName: "",
             email: "",
             password: "",
-        };
-
-        if (!formData.firstName.trim()) {
-            newErrors.firstName = "First Name is required";
-            isValid = false;
-        }
-        if (!formData.lastName.trim()) {
-            newErrors.lastName = "Last Name is required";
-            isValid = false;
-        }
-        if (!formData.email) {
-            newErrors.email = "Email is required";
-            isValid = false;
-        } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-            newErrors.email = "Please enter a valid email address";
-            isValid = false;
-        }
-        if (!formData.password) {
-            newErrors.password = "Password is required";
-            isValid = false;
-        } else if (formData.password.length < 6) {
-            newErrors.password = "Password must be at least 6 characters long";
-            isValid = false;
-        }
-
-        setErrors(newErrors);
-        return isValid;
-    };
-
-    const handleForm = (e: FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-
-        if (!validateForm()) return;
-
-        // Store user info in localStorage
-        localStorage.setItem(
-            "user",
-            JSON.stringify({
-                email: formData.email,
-                password: formData.password,
-                firstName: formData.firstName,
-                lastName: formData.lastName,
-            })
-        );
-        router.push("/addDetails");
-    };
+        },
+        validationSchema: validationSchema,
+        onSubmit: () => {
+            router.push("/");
+        },
+    });
 
     return (
-        <form onSubmit={handleForm} className="space-y-3">
-            <div className="space-y-2">
-            <h2 className="text-[#1E1E1E] text-[19px] font-bold font-plusjakarta">Anchor Your Dreams</h2>
-            <p className="font-plusjakarta font-medium text-[14px] text-[#1E1E1E]">Join a world of endless adventures — book your dream yacht or list your own and let the journey begin!</p>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="space-y-2">
-                    <label htmlFor="" className="text-[#012A50] font-plusjakarta font-bold text-[14px] mb-[10px] block">First name</label>
-                    <Input
-                        type="text"
-                        icon={<User />}
-                        placeholder="First Name"
-                        name="firstName"
-                        value={formData.firstName}
-                        onChange={handleInputChange}
-                        className={`${errors.firstName ? "border-red" : ""}`}
-                    />
-                    {errors.firstName && <p className="text-red text-sm">{errors.firstName}</p>}
+        <form onSubmit={formik.handleSubmit} className="flex flex-col justify-between h-[37.8rem] overflow-y-auto custom-scrollbar">
+            <div className="px-12 space-y-2">
+                <div className="space-y-1">
+                    <h2 className="text-[#012A50] font-extrabold text-[40px] font-plusjakarta">SailAway Charters</h2>
+                    <h2 className="text-[#1E1E1E] text-[19px] font-bold font-plusjakarta">Anchor Your Dreams</h2>
+                    <p className="font-plusjakarta font-medium text-[14px] text-[#1E1E1E]">Join a world of endless adventures — book your dream yacht or list your own and let the journey begin!</p>
                 </div>
-                <div className="space-y-2">
-                    <label htmlFor="" className="text-[#012A50] font-plusjakarta font-bold text-[14px] mb-[10px] block">Last name</label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-1">
+                        <label htmlFor="" className="text-[#012A50] font-plusjakarta font-bold text-[14px] mb-[10px] block">First name</label>
+                        <Input
+                            name="firstName"
+                            type="text"
+                            icon={<User />}
+                            placeholder="First Name"
+                            value={formik.values.firstName}
+                            onChange={formik.handleChange}
+                            onBlur={formik.handleBlur}
+                            error={formik.touched.firstName && !!formik.errors.firstName}
+                        />
+                        {formik.touched.firstName && formik.errors.firstName && (<p className="text-[#FF4234] text-sm">{formik.errors.firstName}</p>)}
+                    </div>
+                    <div className="space-y-1">
+                        <label htmlFor="" className="text-[#012A50] font-plusjakarta font-bold text-[14px] mb-[10px] block">Last name</label>
+                        <Input
+                            name="lastName"
+                            type="text"
+                            icon={<User />}
+                            placeholder="Last Name"
+                            value={formik.values.lastName}
+                            onChange={formik.handleChange}
+                            onBlur={formik.handleBlur}
+                            error={formik.touched.lastName && !!formik.errors.lastName}
+                        />
+                        {formik.touched.lastName && formik.errors.lastName && (<p className="text-[#FF4234] text-sm">{formik.errors.lastName}</p>)}
+                    </div>
+                </div>
+                <div className="space-y-1">
+                    <label htmlFor="" className="text-[#012A50] font-plusjakarta font-bold text-[14px] mb-[10px] block">Email</label>
                     <Input
-                        type="text"
-                        icon={<User />}
-                        placeholder="Last Name"
-                        name="lastName"
-                        value={formData.lastName}
-                        onChange={handleInputChange}
-                        className={`${errors.lastName ? "border-red" : ""}`}
+                        name="email"
+                        type="email"
+                        icon={<MailBox />}
+                        placeholder="Your email"
+                        value={formik.values.email}
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        error={formik.touched.email && !!formik.errors.email}
                     />
-                    {errors.lastName && <p className="text-red text-sm">{errors.lastName}</p>}
+                    {formik.touched.email && formik.errors.email && (<p className="text-[#FF4234] text-sm">{formik.errors.email}</p>)}
+                </div>
+                <div className="space-y-1">
+                    <label htmlFor="" className="text-[#012A50] font-plusjakarta font-bold text-[14px] mb-[10px] block">Password</label>
+                    <Input
+                        name="password"
+                        type="password"
+                        icon={<Lock />}
+                        placeholder="Enter password"
+                        value={formik.values.password}
+                        onChange={formik.handleChange}
+                        onBlur={formik.handleBlur}
+                        error={formik.touched.password && !!formik.errors.password}
+                    />
+                    {formik.touched.password && formik.errors.password && (<p className="text-[#FF4234] text-sm">{formik.errors.password}</p>)}
+                </div>
+                <label className="flex items-center gap-2 cursor-pointer text-[13px] text-[#888888] font-normal font-plusjakarta w-fit">
+                    <input
+                        type="checkbox"
+                        className="w-[14px] h-[14px] appearance-none cursor-pointer rounded-sm border border-[#888888] checked:bg-[#001B48] checked:border-[#001B48] checked:after:content-['✓'] after:text-white after:text-[10px] after:flex after:items-center after:justify-center"
+                    />
+                    <span>
+                        I agree to the <span className="font-extrabold underline">Terms and Conditions</span>
+                    </span>
+                </label>
+                <Button type="submit">Create Account</Button>
+                <div className="flex justify-between items-center gap-3">
+                    <div className="bg-[#1E1E1E] w-full h-[0.2rem] rounded-lg" />
+                    <p className="text-[#1E1E1E] font-plusjakarta font-semibold text-[16px]">Or</p>
+                    <div className="bg-[#1E1E1E] w-full h-[0.2rem] rounded-lg" />
+                </div>
+                <div className="mx-[60px] sm:mx-[90px]">
+                    <GoogleButton />
                 </div>
             </div>
-            <div className="space-y-2">
-                <label htmlFor="" className="text-[#012A50] font-plusjakarta font-bold text-[14px] mb-[10px] block">Email</label>
-                <Input
-                    type="email"
-                    icon={<MailBox />}
-                    placeholder="Your email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleInputChange}
-                    className={`${errors.email ? "border-red" : ""}`}
-                />
-                {errors.email && <p className="text-red text-sm">{errors.email}</p>}
-            </div>
-            <div className="space-y-2">
-                <label htmlFor="" className="text-[#012A50] font-plusjakarta font-bold text-[14px] mb-[10px] block">Password</label>
-                <Input
-                    type="password"
-                    icon={<Lock />}
-                    placeholder="Enter password"
-                    name="password"
-                    value={formData.password}
-                    onChange={handleInputChange}
-                    className={`${errors.password ? "border-red" : ""}`}
-                />
-                {errors.password && <p className="text-red text-sm">{errors.password}</p>}
-            </div>
-            <label className="flex items-center gap-2 cursor-pointer text-[13px] text-[#888888] font-normal font-plusjakarta w-fit">
-                <input
-                    type="checkbox"
-                    className="w-[14px] h-[14px] appearance-none cursor-pointer rounded-sm border border-[#888888] checked:bg-[#001B48] checked:border-[#001B48] checked:after:content-['✓'] after:text-white after:text-[10px] after:flex after:items-center after:justify-center"
-                />
-                <span>
-                    I agree to the <span className="font-extrabold underline">Terms and Conditions</span>
-                </span>
-            </label>
-            <Button type="submit">Create Account</Button>
-            <div className="flex justify-between items-center gap-3">
-                <div className="bg-[#1E1E1E] w-full h-[0.2rem] rounded-lg" />
-                <p className="text-[#1E1E1E] font-plusjakarta font-semibold text-[16px]">Or</p>
-                <div className="bg-[#1E1E1E] w-full h-[0.2rem] rounded-lg" />
-            </div>
-            <div className="mx-[90px]">
-            <GoogleButton />
+            <div className="flex justify-between items-center">
+                <p className="font-plusjakarta text-[14px] font-semibold text-[#1E1E1E]">
+                    Already have an account?{" "}
+                    <button
+                        className="text-[#1E1E1E] underline text-[16px] font-plusjakarta"
+                        onClick={onSignin}
+                    >
+                        Sign In
+                    </button>{" "}
+                </p>
+                <div>
+                    <button
+                        className="text-[#454545] underline text-[14px] font-semibold font-plusjakarta"
+                    >
+                        Terms & Conditions
+                    </button>
+                </div>
             </div>
         </form>
     );

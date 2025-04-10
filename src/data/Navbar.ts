@@ -9,8 +9,8 @@ export interface MenuItem {
 }
 
 export const MenuItems: MenuItem[] = [
-  { id: 1, label: "Sign up", href: "/signup" },
-  { id: 2, label: "Sign in", href: "/signin" },
+  { id: 1, label: "Sign up", href: "" },
+  { id: 2, label: "Sign in", href: "" },
   { id: 3, label: "Help Center", href: "#" },
 ];
 

@@ -4,17 +4,17 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { IoClose } from "react-icons/io5";
 
-const SailAwayCard: React.FC = () => {
-  const router = useRouter();
+interface SailAwayCardProps {
+  onClose: () => void;
+}
 
-  const handleClose = () => {
-    router.push("/"); 
-  };
+const SailAwayCard: React.FC<SailAwayCardProps> = ({ onClose }) => {
+  const router = useRouter();
 
   return (
     <div className="relative w-full">
       <Image src="/images/Auth/sailaway.svg" alt="img" width={0} height={917} className="w-full" />
-      <IoClose className="text-[#1C274C] text-[24px] cursor-pointer absolute right-8 top-2" onClick={handleClose} />
+      <IoClose className="text-[#1C274C] text-[24px] cursor-pointer absolute right-5 top-1" onClick={onClose}  />
     </div>
   );
 };

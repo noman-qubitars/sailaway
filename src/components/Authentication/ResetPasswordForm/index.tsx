@@ -1,20 +1,23 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import Input from "@/common/Input";
 import Button from "@/common/Button";
 import Lock from "@/icons/Lock";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 
-const ResetPasswordForm: React.FC = () => {
-    const router = useRouter();
+interface ResetPasswordFormProps {
+    onNext: () => void;
+}
+
+const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({ onNext }) => {
 
     const validationSchema = Yup.object({
         password: Yup.string()
             .min(8, "Password must be at least 8 characters")
             .matches(/[A-Z]/, "Password must contain at least one uppercase letter")
             .matches(/[a-z]/, "Password must contain at least one lowercase letter")
+            .matches(/[!@#$%^&*(),.?":{}|<>]/, "Password must contain at least one special character")
             .required("Password is required"),
         confirmPassword: Yup.string()
             .oneOf([Yup.ref("password"), undefined], "Passwords must match")
@@ -28,14 +31,15 @@ const ResetPasswordForm: React.FC = () => {
         },
         validationSchema: validationSchema,
         onSubmit: () => {
-            router.push("/resetPasswordDone");
+            onNext();
         },
     });
 
     return (
-        <div>
-            <form onSubmit={formik.handleSubmit} className="space-y-6">
+        <form onSubmit={formik.handleSubmit} className="flex flex-col justify-between h-[37.8rem]">
+            <div className="px-12 space-y-6">
                 <div className="space-y-3">
+                    <h2 className="text-[#012A50] font-extrabold text-[40px] font-plusjakarta">SailAway Charters</h2>
                     <h2 className="text-[#1E1E1E] text-[19px] font-bold font-plusjakarta">Anchor Your Dreams</h2>
                     <h2 className="text-[#012A50] text-[24px] font-bold font-plusjakarta">
                         Reset Your Password
@@ -46,7 +50,7 @@ const ResetPasswordForm: React.FC = () => {
                 </div>
                 <div className="space-y-6">
                     <label htmlFor="" className="text-[#012A50] font-plusjakarta font-bold text-[14px] mb-[15px] block">Enter New Password</label>
-                    <div className="space-y-2">
+                    <div className="space-y-1">
                         <Input
                             name="password"
                             type="password"
@@ -60,7 +64,7 @@ const ResetPasswordForm: React.FC = () => {
                         {formik.touched.password && formik.errors.password && (<p className="text-[#FF4234] text-sm">{formik.errors.password}</p>)}
                     </div>
                     <label htmlFor="" className="text-[#012A50] font-plusjakarta font-bold text-[14px] mb-[15px] block">Confirm Password</label>
-                    <div className="space-y-2">
+                    <div className="space-y-1">
                         <Input
                             name="confirmPassword"
                             type="password"
@@ -74,11 +78,16 @@ const ResetPasswordForm: React.FC = () => {
                         {formik.touched.confirmPassword && formik.errors.confirmPassword && (<p className="text-[#FF4234] text-sm">{formik.errors.confirmPassword}</p>)}
                     </div>
                 </div>
-                <div className="space-y-3">
-                    <Button type="submit">Reset Password</Button>
-                </div>
-            </form>
-        </div>
+                <Button type="submit">Reset Password</Button>
+            </div>
+            <div className="flex justify-center">
+                <button
+                    className="text-[#3D3D3D] underline text-[14px] font-semibold font-plusjakarta"
+                >
+                    Terms & Conditions
+                </button>
+            </div>
+        </form>
     );
 };
 

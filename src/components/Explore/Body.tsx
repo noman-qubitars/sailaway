@@ -42,14 +42,14 @@ const Body = () => {
                     </h2>
                 </div>
                 <div className="flex items-center gap-2">
-                    <button className="flex items-center bg-white boxshadow-btn gap-1 z-10 font-medium cursor-pointer px-[8px] py-[12px] min-w-[103px] h-[26px] border border-[#E4E4E4] rounded-full font-plusjakarta text-[13px]">
+                    <button className="flex items-center bg-white boxshadow-btn gap-2 z-10 font-medium cursor-pointer px-[8px] py-[12px] min-w-[112px] h-[26px] border border-[#E4E4E4] rounded-full font-plusjakarta text-[13px]">
                         {BodyHeaderData[0].btng?.map((item) => {
                             const tabValue = item.label?.toLowerCase() ?? "";
                             const isActive = activeTab === tabValue;
                             return (
                                 <div
                                     key={item.id}
-                                    className={`flex items-center last:pl-0 pr-[0.3rem] last:pr-0 gap-1 border-r border-[#888888] last:border-0 cursor-pointer 
+                                    className={`flex items-center last:pl-0 pr-[0.5rem] last:pr-0 gap-1 border-r border-[#888888] last:border-0 cursor-pointer 
                                     ${isActive ? "text-[#001B48]" : "text-button"}`}
                                     onClick={() => setActiveTab(tabValue)}
                                 >

@@ -7,33 +7,25 @@ import { HiOutlineMenu } from "react-icons/hi";
 import { MenuItems, NavbarData } from "@/data/Navbar";
 import Filter from "./Filter";
 import { IoSearch } from "react-icons/io5";
+import SigninForm from "../Authentication/SigninForm";
+import ForgetPasswordForm from "../Authentication/ForgetPasswordForm";
+import OtpVerificationForm from "../Authentication/OtpVerificationForm";
+import ResetPasswordForm from "../Authentication/ResetPasswordForm";
+import ResetPasswordDoneForm from "../Authentication/ResetPasswordDone";
+import SignupForm from "../Authentication/SignupForm";
+import SailAwayCard from "../SailAwayCard";
 
 const Navbar = () => {
     const [scrolled, setScrolled] = useState(false);
     const [isOpen, setIsOpen] = useState(false);
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [authView, setAuthView] = useState<"signin" | "signup" | "forget" | "otp" | "reset" | "resetdone">("signin");
     const dropdownRef = useRef<HTMLDivElement>(null);
-    const [isVisible, setIsVisible] = useState(true);
     const [showFilterContent, setShowFilterContent] = useState(false);
 
-
     useEffect(() => {
         const handleScroll = () => {
-            const currentScrollY = window.scrollY;
-            if (currentScrollY === 0) {
-                setIsVisible(true);
-            } else {
-                setIsVisible(false);
-            }
-        };
-        window.addEventListener("scroll", handleScroll);
-        return () => {
-            window.removeEventListener("scroll", handleScroll);
-        };
-    }, []);
-
-    useEffect(() => {
-        const handleScroll = () => {
-            if (window.scrollY > 50) {
+            if (window.scrollY > 0) {
                 setScrolled(true);
                 setShowFilterContent(false);
             } else {
@@ -58,6 +50,29 @@ const Navbar = () => {
         };
     }, []);
 
+    const handleMenuClick = (label: string) => {
+        if (label === "Sign in") {
+            setAuthView("signin");
+            setIsModalOpen(true);
+        } else if (label === "Sign up") {
+            setAuthView("signup");
+            setIsModalOpen(true);
+        }
+        setIsOpen(false); // close dropdown
+    };
+
+    useEffect(() => {
+        if (isModalOpen) {
+          document.body.classList.add("overflow-hidden");
+        } else {
+          document.body.classList.remove("overflow-hidden");
+        }
+        return () => {
+          document.body.classList.remove("overflow-hidden");
+        };
+      }, [isModalOpen]);
+
+
     return (
         <div
             className={`w-full transition-colors duration-500 bg-white border-b border-b-[#C3C3C3] boxshadow-navbar`}
@@ -65,9 +80,9 @@ const Navbar = () => {
             <div className={`hidden md:block max-w-7xl mx-auto bg-white px-6 pb-4 sm:pb-4 
             ${showFilterContent
                     ? "h-[10.2rem]"
-                    : isVisible
-                        ? "h-[10.2rem]"
-                        : "h-[5.7rem]"
+                    : scrolled
+                        ? "h-[5.7rem]"
+                        : "h-[10.2rem]"
                 }`}
             >
                 <div className="flex justify-between items-center pt-[20px] z-10 relative">
@@ -142,7 +157,8 @@ const Navbar = () => {
                                     {MenuItems.map((item) => (
                                         <Link
                                             key={item.id}
-                                            href={item.href}
+                                            href=""
+                                            onClick={() => handleMenuClick(item.label)}
                                             className="block px-3 py-2 bg-white hover:text-white rounded-lg hover:font-bold font-medium text-[#454545] text-start hover:bg-[#001B48]"
                                         >
                                             {item.label}
@@ -185,6 +201,35 @@ const Navbar = () => {
                     </div>
                 </div>
             </div>
+
+            {isModalOpen && (
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#A7A7A7]/50 bg-opacity-50">
+                    <div className="bg-white rounded-xl w-[1100px] flex gap-6 p-6 relative shadow-xl animate-fadeIn">
+                        <div className="w-[770px]">
+                            {authView === "signin" && (
+                                <SigninForm onForget={() => setAuthView("forget")} onSignup={() => setAuthView("signup")} />
+                            )}
+                            {authView === "forget" && (
+                                <ForgetPasswordForm onNext={() => setAuthView("otp")} onSignup={() => setAuthView("signup")} />
+                            )}
+                            {authView === "otp" && (
+                                <OtpVerificationForm onNext={() => setAuthView("reset")} />
+                            )}
+                            {authView === "reset" && (
+                                <ResetPasswordForm onNext={() => setAuthView("resetdone")} />
+                            )}
+                            {authView === "resetdone" && (
+                                <ResetPasswordDoneForm onNext={() => setAuthView("signin")} />
+                            )}
+                            {authView === "signup" && <SignupForm onSignin={() => setAuthView("signin")} />}
+                        </div>
+                        <div>
+                            <SailAwayCard onClose={() => setIsModalOpen(false)} />
+                        </div>
+                    </div>
+                </div>
+            )}
+
         </div>
     );
 };

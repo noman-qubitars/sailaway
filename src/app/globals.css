@@ -86,3 +86,8 @@ body {
 .slick-list, .slick-track {
   z-index: 0 !important;
 }
+
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #022252 transparent;
+}

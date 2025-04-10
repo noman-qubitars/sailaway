@@ -2,7 +2,7 @@
 
 import React, { ReactNode } from "react";
 import Link from "next/link";
-import SailAwayCard from "@/components/SailAwayCard";
+// import SailAwayCard from "@/components/SailAwayCard";
 import { usePathname } from "next/navigation";
 
 interface Props {
@@ -22,7 +22,7 @@ const AuthLayout: React.FC<Props> = ({ children }) => {
         <div className="max-w-7xl py-10 2xl:py-8 mx-auto flex items-center gap-20 sm:px-4 h-screen">
             <div className={`w-full sm:w-[500px] sm:mx-auto xl:w-full px-4 space-y-10`}>
                 <div
-                    className={`bg-white w-full py-7 px-6 sm:px-20 space-y-4 ${isSignup ? "sm:py-0" : "sm:py-10"} ${isCentered ? "mt-8" : ""} ${isResetPasswordDone ? "mt-28" : ""} ${isForgetPassword ? "mt-9" : ""}`}>
+                    className={`bg-white w-full py-7 px-6 sm:px-12 xl:px-20 space-y-4 ${isSignup ? "sm:py-0" : "sm:py-10"} ${isCentered ? "mt-8" : ""} ${isResetPasswordDone ? "mt-28" : ""} ${isForgetPassword ? "mt-9" : ""}`}>
                     <h2 className="text-[#012A50] font-extrabold text-[40px] font-plusjakarta">SailAway Charters</h2>
                     {children}
                 </div>
@@ -58,7 +58,7 @@ const AuthLayout: React.FC<Props> = ({ children }) => {
                 )}
             </div>
             <div className="hidden xl:block w-full">
-                <SailAwayCard />
+                {/* <SailAwayCard /> */}
             </div>
         </div>
     );
