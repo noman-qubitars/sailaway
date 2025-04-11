@@ -17,7 +17,7 @@ export default function ClientLayout({ children }: { children: React.ReactNode }
                     <Navbar />
                 </div>
             )}
-            <main className={`flex-1 ${!hideLayout ? "pt-[5rem] md:pt-[10.1rem]" : ""}`}>
+            <main className={`flex-1 ${!hideLayout ? "pt-[3.9rem] md:pt-[10.1rem]" : ""}`}>
                 {children}
             </main>
             {!hideLayout && <Footer />}
