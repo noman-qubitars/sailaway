@@ -20,12 +20,12 @@ const What = () => {
 
     return (
         <div className="bg-white relative">
-            <Image src="/images/Home/What-top.svg" alt="vec" width={300} height={300} className="absolute sm:h-[300px] md:h-[400px] lg:h-[500px] lg:w-[300px] left-[-6rem] top-[0rem]" />
+            <Image src="/images/Home/What-top.svg" alt="vec" width={300} height={300} className="absolute h-[300px] sm:h-[300px] md:h-[400px] lg:h-[500px] lg:w-[300px] left-[-6rem] top-[0rem]" />
             <div className="max-w-7xl mx-auto px-6 pt-10 pb-[50px]">
                 <h3 className="font-gloss text-[24px] font-normal text-center text-[#26BFFF]">
                     Echoes of Adventure
                 </h3>
-                <h2 className="font-dmserif text-center text-[72px] font-normal text-[#1A2C37] leading-18">
+                <h2 className="font-dmserif text-center text-[40px] sm:text-[62px] md:text-[72px] font-normal text-[#1A2C37] leading-18">
                     What Our Guests Say
                 </h2>
                 <p className="font-plusjakarta text-center text-[#1E1E1E] font-normal text-[23px]">
@@ -34,18 +34,18 @@ const What = () => {
                 <div className="max-w-2xl mx-auto relative mt-[40px]">
                     <button
                         onClick={() => setActiveIndex((prev) => (prev === 0 ? WhatData.length - 1 : prev - 1))}
-                        className="absolute left-[-60px] top-1/2 transform -translate-y-1/2 z-10 text-[#022252] cursor-pointer"
+                        className="absolute hidden sm:block sm:left-[-20px] md:left-[-60px] top-1/2 transform -translate-y-1/2 z-10 text-[#022252] cursor-pointer"
                     >
                         <IoIosArrowBack size={40} />
                     </button>
 
                     <button
                         onClick={() => setActiveIndex((prev) => (prev === WhatData.length - 1 ? 0 : prev + 1))}
-                        className="absolute right-[-60px] top-1/2 transform -translate-y-1/2 z-10 text-[#022252] cursor-pointer"
+                        className="absolute hidden sm:block sm:right-[-20px] md:right-[-60px] top-1/2 transform -translate-y-1/2 z-10 text-[#022252] cursor-pointer"
                     >
                         <IoIosArrowForward size={40} />
                     </button>
-                    <div className="relative h-[400px]">
+                    <div className="relative h-[440px] sm:h-[350px] md:h-[400px] flex justify-center">
                         {WhatData.map((item, index) => {
                             const isPrev = index === (activeIndex - 1 + WhatData.length) % WhatData.length;
                             const isActive = index === activeIndex;
@@ -53,7 +53,7 @@ const What = () => {
                             return (
                                 <div
                                     key={index}
-                                    className={`absolute w-full transition-transform duration-500 ${isActive
+                                    className={`absolute w-full sm:w-[32rem] md:w-full transition-transform duration-500 ${isActive
                                         ? "z-30 translate-y-0 scale-100 shadow-xl"
                                         : isPrev
                                             ? "z-20 translate-y-6 scale-95 opacity-80"
@@ -63,8 +63,8 @@ const What = () => {
                                         }`}
                                 >
                                     <div className="relative bg-white rounded-lg pt-3 p-6 pb-0 shadow-md">
-                                        <div className="flex gap-6">
-                                            <div className="w-1/3 relative">
+                                        <div className="md:flex gap-6">
+                                            <div className="hidden md:block w-1/3 relative">
                                                 <div className="absolute top-[-2rem]">
                                                     <Image
                                                         src={item.image as string}
@@ -74,9 +74,9 @@ const What = () => {
                                                     />
                                                 </div>
                                             </div>
-                                            <div className="w-2/3">
+                                            <div className="w-full md:w-2/3">
                                                 <h2 className="text-[40px] font-extrabold font-plusjakarta leading-10 text-[#001B48]">{item.label}</h2>
-                                                <div className="flex justify-between items-center">
+                                                <div className="flex justify-between items-center mt-3 md:mt-0">
                                                     <p className="text-[#0096FF] font-extrabold text-[19px] font-plusjakarta">{item.title}</p>
                                                     <div className="flex items-center">
                                                         <Image src={item.img as string} alt="stars" width={120} height={24} />
@@ -102,7 +102,7 @@ const What = () => {
                     </div>
                 </div>
             </div>
-            <Image src="/images/Home/What-bottom.svg" alt="vec" width={400} height={300} className="absolute sm:h-[150px] sm:w-[100px] md:h-[250px] md:w-[150px] lg:h-[400px] lg:w-[300px] right-0 bottom-0" />
+            <Image src="/images/Home/What-bottom.svg" alt="vec" width={400} height={300} className="absolute h-[150px] w-[100px] sm:h-[150px] sm:w-[100px] md:h-[250px] md:w-[150px] lg:h-[400px] lg:w-[300px] right-0 bottom-0" />
         </div>
     );
 };

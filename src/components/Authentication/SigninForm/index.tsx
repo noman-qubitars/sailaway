@@ -42,7 +42,7 @@ const SigninForm: React.FC<SigninFormProps> = ({ onForget, onSignup }) => {
 
     return (
         <form onSubmit={formik.handleSubmit} className="flex flex-col justify-between h-[37.8rem]">
-            <div className="px-12 space-y-1">
+            <div className="px-10 xl:px-12 space-y-1">
                 <h2 className="text-[#012A50] font-extrabold text-[40px] font-plusjakarta">SailAway Charters</h2>
                 <h2 className="text-[#1E1E1E] text-[19px] font-bold font-plusjakarta">Anchor Your Dreams</h2>
                 <p className="font-plusjakarta font-medium text-[14px] text-[#1E1E1E]">Join a world of endless adventures — book your dream yacht or list your own and let the journey begin!</p>

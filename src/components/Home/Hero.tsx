@@ -5,7 +5,7 @@ import Link from "next/link";
 const Hero = () => {
 
     return (
-        <header className="max-w-7xl mx-auto px-6 py-4 sm:py-6 grid lg:grid-cols-2 gap-6 items-center lg:h-[calc(100vh-10.1rem)]">
+        <header className="max-w-7xl mx-auto px-6 py-4 sm:py-6 grid lg:grid-cols-2 gap-6 items-center h-auto lg:h-[calc(100vh-10.1rem)]">
             {HeroData.map((item) =>
                 item.image ? (
                     <div key={item.id} className="flex justify-center">

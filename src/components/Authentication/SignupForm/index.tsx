@@ -51,7 +51,7 @@ const SignupForm: React.FC<SignupFormProps> = ({ onSignin }) => {
 
     return (
         <form onSubmit={formik.handleSubmit} className="flex flex-col justify-between h-[37.8rem] overflow-y-auto custom-scrollbar">
-            <div className="px-12 space-y-2">
+            <div className="px-10 xl:px-12 space-y-2">
                 <div className="space-y-1">
                     <h2 className="text-[#012A50] font-extrabold text-[40px] font-plusjakarta">SailAway Charters</h2>
                     <h2 className="text-[#1E1E1E] text-[19px] font-bold font-plusjakarta">Anchor Your Dreams</h2>

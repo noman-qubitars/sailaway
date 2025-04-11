@@ -14,6 +14,7 @@ import ResetPasswordForm from "../Authentication/ResetPasswordForm";
 import ResetPasswordDoneForm from "../Authentication/ResetPasswordDone";
 import SignupForm from "../Authentication/SignupForm";
 import SailAwayCard from "../SailAwayCard";
+import { IoClose } from "react-icons/io5";
 
 const Navbar = () => {
     const [scrolled, setScrolled] = useState(false);
@@ -63,14 +64,14 @@ const Navbar = () => {
 
     useEffect(() => {
         if (isModalOpen) {
-          document.body.classList.add("overflow-hidden");
+            document.body.classList.add("overflow-hidden");
         } else {
-          document.body.classList.remove("overflow-hidden");
+            document.body.classList.remove("overflow-hidden");
         }
         return () => {
-          document.body.classList.remove("overflow-hidden");
+            document.body.classList.remove("overflow-hidden");
         };
-      }, [isModalOpen]);
+    }, [isModalOpen]);
 
 
     return (
@@ -204,7 +205,7 @@ const Navbar = () => {
 
             {isModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#A7A7A7]/50 bg-opacity-50">
-                    <div className="bg-white rounded-xl w-[1100px] flex gap-6 p-6 relative shadow-xl animate-fadeIn">
+                    <div className="bg-white rounded-xl w-[500px] sm:w-[500px] xl:w-[1100px] flex gap-6 p-6 relative shadow-xl animate-fadeIn">
                         <div className="w-[770px]">
                             {authView === "signin" && (
                                 <SigninForm onForget={() => setAuthView("forget")} onSignup={() => setAuthView("signup")} />
@@ -222,8 +223,9 @@ const Navbar = () => {
                                 <ResetPasswordDoneForm onNext={() => setAuthView("signin")} />
                             )}
                             {authView === "signup" && <SignupForm onSignin={() => setAuthView("signin")} />}
+                            <IoClose className="text-[#1C274C] text-[24px] cursor-pointer absolute right-5 top-4 block xl:hidden"  onClick={() => setIsModalOpen(false)} />
                         </div>
-                        <div>
+                        <div className="hidden xl:block">
                             <SailAwayCard onClose={() => setIsModalOpen(false)} />
                         </div>
                     </div>

@@ -41,7 +41,7 @@ const Footer = () => {
                 </div>
             </div>
             <div className="bg-white w-full h-0.5 mt-10" />
-            <div className="max-w-7xl mx-auto px-6 my-9 flex flex-col md:flex-row justify-between z-10 relative">
+            <div className="max-w-7xl mx-auto px-6 my-9 flex flex-col items-center md:flex-row justify-between z-10 relative">
                 <p className="font-plusjakarta">©2025 Sailaway Charters All rights reserved</p>
                 <div className="flex space-x-4 mt-4 md:mt-0">
                     {FooterData.find(item => item.type === 'legal')?.links?.map((link, index) => (

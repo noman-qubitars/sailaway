@@ -17,7 +17,7 @@ const ResetPasswordDoneForm: React.FC<ResetPasswordDoneFormProps> = ({ onNext })
 
     return (
         <form onSubmit={handleForm} className="flex flex-col justify-between h-[37.8rem]">
-            <div className="px-12 space-y-4 pt-14">
+            <div className="px-10 xl:px-12 space-y-4 pt-14">
                 <h2 className="text-[#012A50] font-extrabold text-[40px] font-plusjakarta">SailAway Charters</h2>
                 <h2 className="text-[#1E1E1E] text-[19px] font-bold font-plusjakarta">Anchor Your Dreams</h2>
                 <div className="flex justify-center">

@@ -14,7 +14,7 @@ const Plan = () => {
                     {PlanData[0].desp}
                 </p>
                 <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 mt-[30px]">
-                    <div className="space-y-3 flex flex-col items-center lg:items-start">
+                    <div className="space-y-2 flex flex-col items-center lg:items-start">
                         {PlanData[1].array?.map((step) => (
                             <div key={step.id}>
                                 <div>
@@ -28,7 +28,7 @@ const Plan = () => {
                                     >
                                         {step.id.toString().padStart(2, "0")}
                                     </div>
-                                    <h3 className="font-plusjakarta text-[23px] font-extrabold mt-[15px] text-[#1E1E1E]">
+                                    <h3 className="font-plusjakarta text-[23px] font-extrabold mt-[12px] text-[#1E1E1E]">
                                         {step.label}
                                     </h3>
                                     <p className="mt-[8px] font-plusjakarta text-[19px] text-[#454545] max-w-lg">

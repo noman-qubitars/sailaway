@@ -31,7 +31,7 @@ const ForgetPasswordForm: React.FC<ForgotPasswordFormProps> = ({ onNext, onSignu
 
     return (
         <form onSubmit={formik.handleSubmit} className="flex flex-col justify-between h-[37.8rem]">
-            <div className="px-12 space-y-5">
+            <div className="px-10 xl:px-12 space-y-5">
                 <div className="flex flex-col gap-4">
                     <h2 className="text-[#012A50] font-extrabold text-[40px] font-plusjakarta">SailAway Charters</h2>
                     <h2 className="text-[#1E1E1E] text-[19px] font-bold font-plusjakarta">Anchor Your Dreams</h2>
