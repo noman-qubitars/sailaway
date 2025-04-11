@@ -88,12 +88,12 @@ const Navbar = () => {
             >
                 <div className="flex justify-between items-center pt-[20px] z-10 relative">
                     <Link href="/" className="hidden md:block">
-                        <h2 className="font-extrabold text-[23px] text-primary font-plusjakarta">
+                        <h2 className="font-extrabold md:text-[21px] lg:text-[23px] text-primary font-plusjakarta">
                             SailAway Charters
                         </h2>
                     </Link>
                     <h2
-                        className={`hidden md:block font-normal text-[22px] font-gloss gradient-text lg:ml-[2rem] xl:ml-[6.5rem] transition-all duration-500 ease-in-out
+                        className={`hidden md:block font-normal md:text-[20px] lg:text-[22px] font-gloss gradient-text lg:ml-[2rem] xl:ml-[6.5rem] transition-all duration-500 ease-in-out
                         ${showFilterContent
                                 ? "opacity-100 translate-y-0"
                                 : scrolled
@@ -118,11 +118,11 @@ const Navbar = () => {
                                         <Image src={item.ico} alt='img' width={15} height={15} />
                                     )}
                                 </div>
-                                <h2 className="font-plusjakarta font-semibold text-[14px] text-start text-[#122B3F]">
+                                <h2 className="font-plusjakarta font-semibold md:text-[13px] lg:text-[14px] text-start text-[#122B3F]">
                                     {item.label}
                                 </h2>
                                 {index === NavbarData.length - 1 && (
-                                    <div className="ml-[10px] w-[30px] h-[30px] rounded-full bg-[#C3974C] flex justify-center items-center"
+                                    <div className="hidden ml-[10px] w-[30px] h-[30px] rounded-full bg-[#C3974C] lg:flex justify-center items-center"
                                         onClick={(e) => e.stopPropagation()}
                                     >
                                         {item.serchicon && typeof item.serchicon === "function" && <item.serchicon className="text-[16px] text-white" />}

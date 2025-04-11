@@ -5,7 +5,7 @@ const Destination = () => {
 
     return (
         <div className="bg-white">
-            <div className="max-w-7xl mx-auto px-6 py-6 sm:py-5 h-screen flex flex-col justify-center">
+            <div className="max-w-7xl mx-auto px-6 py-6 sm:py-5">
                 <h3 className="font-gloss text-[24px] font-normal text-center text-[#26BFFF]">
                     {AboutData[0].main}
                 </h3>
