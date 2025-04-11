@@ -36,7 +36,7 @@ const Featured = () => {
         return (
             <button
                 onClick={onClick}
-                className="absolute left-[-35px] md:left-[-35px] lg:left-[-30px] xl:left-[-40px] cursor-pointer top-1/2 transform -translate-y-1/2 z-10 text-[#022252]"
+                className="absolute hidden sm:block left-[-35px] md:left-[-35px] lg:left-[-30px] xl:left-[-40px] cursor-pointer top-1/2 transform -translate-y-1/2 z-10 text-[#022252]"
             >
                 <IoIosArrowBack size={35} />
             </button>
@@ -48,7 +48,7 @@ const Featured = () => {
         return (
             <button
                 onClick={onClick}
-                className="absolute right-[-35px] md:right-[-20px] lg:right-[-30px] cursor-pointer top-1/2 transform -translate-y-1/2 z-10 text-[#022252]"
+                className="absolute hidden sm:block right-[-35px] md:right-[-20px] lg:right-[-30px] cursor-pointer top-1/2 transform -translate-y-1/2 z-10 text-[#022252]"
             >
                 <IoIosArrowForward size={35} />
             </button>
@@ -98,12 +98,12 @@ const Featured = () => {
                 <h2 className="font-dmserif text-center text-[52px] sm:text-[72px] font-normal gradient-text leading-13">
                     {FeaturedData[0].title}
                 </h2>
-                <p className="font-plusjakarta text-center text-[#1E1E1E] font-normal text-[23px] leading-7 mt-2">{FeaturedData[0].desp}</p>
-                <div className="max-w-[21rem] md:max-w-[47rem] lg:max-w-[68rem] mx-[1.5rem] sm:mx-[8rem] md:mx-auto">
+                <p className="font-plusjakarta text-center text-[#1E1E1E] font-normal sm:text-[23px] leading-6 sm:leading-7 mt-2">{FeaturedData[0].desp}</p>
+                <div className="sm:max-w-[21rem] md:max-w-[47rem] lg:max-w-[68rem] sm:mx-[8rem] md:mx-auto">
                     <Slider {...sliderSettings} className="mt-8">
                         {FeaturedData.slice(1).map((item, index) => (
                             <div key={index} className="px-2">
-                                <div className="bg-white rounded-lg shadow-md overflow-hidden h-[28.4rem] w-80">
+                                <div className="bg-white rounded-lg shadow-md overflow-hidden h-[28.4rem] w-full sm:w-80">
                                     <div className="relative">
                                         <Slider ref={sliderRef} {...settings}>
                                             {item.image?.map((imgSrc, index) => (

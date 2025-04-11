@@ -7,7 +7,7 @@ const Subscribe = () => {
     return (
         <div className="bg-white">
             <div className="max-w-6xl mx-auto px-6 py-4 sm:py-[85px]">
-                <div className="bg-white rounded-xl shadow-lg px-[40px] lg:pl-[53px] lg:pr-[53px] xl:pr-[140px] flex flex-col md:flex-row items-center gap-6 md:gap-10">
+                <div className="bg-white rounded-xl shadow-lg px-[30px] sm:px-[40px] lg:pl-[53px] lg:pr-[53px] xl:pr-[140px] flex flex-col md:flex-row items-center gap-6 md:gap-10">
                     <div className="w-full md:w-1/3 flex justify-center">
                         <Image
                             src={SubscribeData[0].image as string}
@@ -16,8 +16,8 @@ const Subscribe = () => {
                             height={309}
                         />
                     </div>
-                    <div className="w-full md:w-2/3 py-[56px]">
-                        <h2 className="font-plusjakarta text-[28px] font-extrabold text-[#1E1E1E]">
+                    <div className="w-full md:w-2/3 pb-[56px] md:py-[56px]">
+                        <h2 className="font-plusjakarta text-[25px] sm:text-[28px] font-extrabold text-[#1E1E1E]">
                             {SubscribeData[1].title}
                         </h2>
                         <p className="text-[#1E1E1E] font-plusjakarta font-normal text-[16px]">

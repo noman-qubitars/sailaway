@@ -25,10 +25,10 @@ const What = () => {
                 <h3 className="font-gloss text-[24px] font-normal text-center text-[#26BFFF]">
                     Echoes of Adventure
                 </h3>
-                <h2 className="font-dmserif text-center text-[40px] sm:text-[62px] md:text-[72px] font-normal text-[#1A2C37] leading-18">
+                <h2 className="font-dmserif text-center text-[35px] sm:text-[62px] md:text-[72px] font-normal text-[#1A2C37] leading-16 sm:leading-18">
                     What Our Guests Say
                 </h2>
-                <p className="font-plusjakarta text-center text-[#1E1E1E] font-normal text-[23px]">
+                <p className="font-plusjakarta text-center text-[#1E1E1E] font-normal sm:text-[23px]">
                     Real Stories from Happy Sailors Around the World!
                 </p>
                 <div className="max-w-2xl mx-auto relative mt-[40px]">

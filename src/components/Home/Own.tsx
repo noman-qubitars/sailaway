@@ -14,7 +14,7 @@ const Own = () => {
                 <h2 className="font-dmserif text-center text-[55px] sm:text-[72px] font-normal text-[#1A2C37] leading-13">
                     {OwnData[0].title}
                 </h2>
-                <p className="font-plusjakarta text-center text-[#1E1E1E] font-normal text-[23px]">
+                <p className="font-plusjakarta text-center text-[#1E1E1E] font-normal sm:text-[23px]">
                     {OwnData[0].desp}
                 </p>
                 <div className="flex items-center flex-col">

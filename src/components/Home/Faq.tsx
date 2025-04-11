@@ -23,7 +23,7 @@ const Faq = () => {
                 <h2 className="font-dmserif text-center text-[40px] sm:text-[72px] font-normal text-[#1A2C37] leading-12 sm:leading-20">
                     {FaqData[0].title}
                 </h2>
-                <p className="font-plusjakarta text-center text-[#1E1E1E] font-normal text-[23px]">
+                <p className="font-plusjakarta text-center text-[#1E1E1E] font-normal sm:text-[23px]">
                     {FaqData[0].desp}
                 </p>
                 <div className="flex flex-col lg:flex-row gap-10 mt-[20px]">
@@ -53,14 +53,14 @@ const Faq = () => {
                             </div>
                         ))}
                     </div>
-                    <div className="w-full lg:w-1/3 border border-[#CFCFCF] pt-[40px] px-[33px] lg:px-[23px] xl:px-[33px] pb-[24px] rounded-lg flex items-center flex-col">
+                    <div className="w-full lg:w-1/3 border border-[#CFCFCF] pt-[40px] px-[30px] lg:px-[23px] xl:px-[33px] pb-[24px] rounded-lg flex items-center flex-col">
                         <Image
                             src={FaqData[2].image as string}
                             alt="FAQ"
                             width={65}
                             height={65}
                         />
-                        <h4 className="font-plusjakarta text-[20px] sm:text-[23px] lg:text-[18px] xl:text-[23px] font-extrabold text-[#1E1E1E] mt-[35px]">{FaqData[2].title}</h4>
+                        <h4 className="font-plusjakarta text-[18px] sm:text-[23px] lg:text-[18px] xl:text-[23px] font-extrabold text-[#1E1E1E] mt-[35px]">{FaqData[2].title}</h4>
                         <p className="text-[#4F4F4F] font-plusjakarta font-normal text-[19px] mt-[21px] text-center">
                             {FaqData[2].desp}
                         </p>

@@ -12,7 +12,7 @@ const Destination = () => {
                 <h2 className="font-dmserif text-center text-[52px] sm:text-[72px] font-normal gradient-text leading-13">
                     {AboutData[0].title}
                 </h2>
-                <p className="font-plusjakarta text-center text-[#1E1E1E] font-normal text-[23px] mt-2">{AboutData[0].desp}</p>
+                <p className="font-plusjakarta text-center text-[#1E1E1E] font-normal text-[16px] sm:text-[23px] mt-2">{AboutData[0].desp}</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mt-4">
                     {AboutData.slice(1).map((item) => (
                         <div
