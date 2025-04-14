@@ -52,6 +52,7 @@ const SigninForm: React.FC<SigninFormProps> = ({ onForget, onSignup }) => {
                     router.push("/exploremore");
                 }
             } catch (error) {
+                console.error("Login error:", error);
                 setFieldError("password", "An unexpected error occurred");
             } finally {
                 setSubmitting(false);
