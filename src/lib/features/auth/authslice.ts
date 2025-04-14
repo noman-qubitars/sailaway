@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import axios from "axios";
+import axios, { AxiosError } from "axios";
 
 export const loginUser = createAsyncThunk(
   "user/loginUser",
@@ -14,8 +14,10 @@ export const loginUser = createAsyncThunk(
       );
       localStorage.setItem("user", JSON.stringify(response.data));
       return response.data;
-    } catch (error: any) {
-      return rejectWithValue(error.response?.data?.message || "Your login credentials are invalid.");
+    } catch (error: unknown) {
+        const axiosError = error as AxiosError<{ message: string }>;
+        const message = axiosError.response?.data?.message || "Your login credentials are invalid.";
+        return rejectWithValue(message);
     }
   }
 );
