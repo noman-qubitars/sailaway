@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, DM_Serif_Display } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
-import ClientLayout from "@/components/ClientLayout";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import StoreProvider from "./StoreProvider";
 
 const PlusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plusjakarta-sans",
@@ -39,9 +41,15 @@ export default function RootLayout({
       <body
         className={`flex flex-col min-h-screen bg-white ${PlusJakartaSans.variable} ${DMSerifDisplay.variable} ${gloss.variable} antialiased`}
       >
-        <ClientLayout>
-          {children}
-        </ClientLayout>
+        <StoreProvider>
+          <div className="fixed top-0 z-40 w-full">
+            <Navbar />
+          </div>
+          <main className="flex-1 pt-[3.9rem] md:pt-[10.1rem]">
+            {children}
+          </main>
+          <Footer />
+        </StoreProvider>
       </body>
     </html>
   );

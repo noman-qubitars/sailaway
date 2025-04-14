@@ -8,6 +8,9 @@ import MailBox from "@/icons/MailBox";
 import Lock from "@/icons/Lock";
 import Button from "@/common/Button";
 import GoogleButton from "@/common/GoogleButton";
+import { useSelector, useDispatch } from "react-redux";
+import { loginUser } from "@/lib/features/auth/authslice";
+import type { AppDispatch, RootState } from '@/lib/store/store';
 
 interface SigninFormProps {
     onForget: () => void;
@@ -16,16 +19,18 @@ interface SigninFormProps {
 
 const SigninForm: React.FC<SigninFormProps> = ({ onForget, onSignup }) => {
     const router = useRouter();
+    const dispatch = useDispatch<AppDispatch>();
+    const { error } = useSelector((state: RootState) => state.user);
 
     const validationSchema = Yup.object({
         email: Yup.string()
             .email("Invalid email address")
             .required("Email is required"),
         password: Yup.string()
-            .min(8, "Password must be at least 8 characters")
-            .matches(/[A-Z]/, "Password must contain at least one uppercase letter")
-            .matches(/[a-z]/, "Password must contain at least one lowercase letter")
-            .matches(/[!@#$%^&*(),.?":{}|<>]/, "Password must contain at least one special character")
+            .min(6, "Password must be at least 6 characters")
+            // .matches(/[A-Z]/, "Password must contain at least one uppercase letter")
+            // .matches(/[a-z]/, "Password must contain at least one lowercase letter")
+            // .matches(/[!@#$%^&*(),.?":{}|<>]/, "Password must contain at least one special character")
             .required("Password is required"),
     });
 
@@ -34,9 +39,23 @@ const SigninForm: React.FC<SigninFormProps> = ({ onForget, onSignup }) => {
             email: "",
             password: "",
         },
-        validationSchema: validationSchema,
-        onSubmit: () => {
-            router.push("/");
+        validationSchema,
+        onSubmit: async (values, { resetForm, setSubmitting, setFieldError }) => {
+            try {
+                const resultAction = await dispatch(loginUser({
+                    email: values.email,
+                    password: values.password
+                }));
+
+                if (loginUser.fulfilled.match(resultAction)) {
+                    resetForm();
+                    router.push("/exploremore");
+                }
+            } catch (error) {
+                setFieldError("password", "An unexpected error occurred");
+            } finally {
+                setSubmitting(false);
+            }
         },
     });
 
@@ -46,7 +65,7 @@ const SigninForm: React.FC<SigninFormProps> = ({ onForget, onSignup }) => {
                 <h2 className="text-[#012A50] font-extrabold text-[40px] font-plusjakarta">SailAway Charters</h2>
                 <h2 className="text-[#1E1E1E] text-[19px] font-bold font-plusjakarta">Anchor Your Dreams</h2>
                 <p className="font-plusjakarta font-medium text-[14px] text-[#1E1E1E]">Join a world of endless adventures — book your dream yacht or list your own and let the journey begin!</p>
-                {/* {error && <p className="text-red text-sm">{error}</p>} */}
+                {error && <p className="text-[#FF4234] text-sm">{error}</p>}
                 <div className="space-y-1">
                     <label htmlFor="" className="text-[#012A50] font-plusjakarta font-bold text-[14px] mb-[12px] block">Email</label>
                     <Input
@@ -90,7 +109,12 @@ const SigninForm: React.FC<SigninFormProps> = ({ onForget, onSignup }) => {
                         Forget password?
                     </button>
                 </div>
-                <Button type="submit">Sign In</Button>
+                <Button
+                    type="submit"
+                    className={`w-full ${formik.isSubmitting ? "bg-[#C3974C]" : "bg-[#001B48]"}`}
+                    disabled={formik.isSubmitting}>
+                    {formik.isSubmitting ? "Loading..." : "Sign In"}
+                </Button>
                 <div className="flex justify-between items-center gap-3">
                     <div className="bg-[#1E1E1E] w-full h-[0.2rem] rounded-lg" />
                     <p className="text-[#1E1E1E] font-plusjakarta font-semibold text-[16px]">Or</p>
