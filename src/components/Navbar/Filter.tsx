@@ -106,12 +106,10 @@ const Filter: React.FC = () => {
     placeIdOrId: string | number,
     idOrValue: number | string,
     valueOrIndex: string | number,
-    index?: number
   ) => {
     if (typeof placeIdOrId === "string" && typeof idOrValue === "string" && typeof valueOrIndex === "number") {
       // From predictions list
       const placeId = placeIdOrId;
-      const value = idOrValue;
       const idx = valueOrIndex;
 
       setSelectedIndex((prev) => ({
