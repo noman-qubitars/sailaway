@@ -7,7 +7,6 @@ import Calendar from "./Calendar";
 import { IoSearch } from "react-icons/io5";
 import { CiLocationArrow1 } from "react-icons/ci";
 import { autocomplete } from "@/lib/google";
-import { PlaceQueryAutocompletePrediction } from "@googlemaps/google-maps-services-js";
 import { debounce } from "lodash";
 
 interface Item {
