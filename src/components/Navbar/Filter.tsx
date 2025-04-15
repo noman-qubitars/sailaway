@@ -154,8 +154,10 @@ const Filter: React.FC = () => {
   // );
 
   useEffect(() => {
+    if (!searchQuery) return;
     const fetchPredictions = debounce(async () => {
       const predictions = await autocomplete(searchQuery);
+      console.log(predictions);
       setPredictions(predictions ?? []);
     }, 300); // Delay 300ms
 
@@ -262,20 +264,26 @@ const Filter: React.FC = () => {
                   </div>
                   <h2 className="mt-[11px] text-[#012A50] font-plusjakarta font-bold text-[13px]">Most popular searches</h2>
                   <ul className="mt-[12px]">
-                    {predictions.map((prediction, index) => {
-                      return (
-                        <ul key={prediction.place_id}>
-                          <li
-                            onClick={() =>
-                              handleSelect(prediction.place_id!, prediction.description, index)
-                            }
-                            className={`cursor-pointer ${selectedIndex[prediction.place_id!] === index ? 'bg-blue-500 text-white' : ''}`}
-                          >
-                            {prediction.description}
-                          </li>
-                        </ul>
-                      );
-                    })}
+                    {predictions.length === 0 && searchQuery ? (
+                      <p className="font-plusjakarta font-semibold text-[13px] text-[#1E1E1E]">No locations found</p>
+                    ) : (
+                      predictions.map((prediction, index) => {
+                        return (
+                          <ul key={prediction.place_id}>
+                            <li
+                              onClick={() =>
+                                handleSelect(prediction.place_id!, prediction.description, index)
+                              }
+                              className={`cursor-pointer font-plusjakarta font-semibold text-[13px] text-[#1E1E1E] ${selectedIndex[prediction.place_id!] === index ? 'bg-blue-500 text-white' : ''
+                                }`}
+                            >
+                              {prediction.description}
+                            </li>
+                          </ul>
+                        );
+                      })
+                    )}
+
 
 
                     {/* {filteredItems?.map((loc, index) => {
