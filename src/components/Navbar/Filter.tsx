@@ -21,7 +21,7 @@ const Filter: React.FC = () => {
 
   const [activeDropdown, setActiveDropdown] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedIndex, setSelectedIndex] = useState<{ [key: number]: number }>({});
+  const [selectedIndex, setSelectedIndex] = useState<{ [placeId: string]: number }>({});
   const [selectedValues, setSelectedValues] = useState<{ [key: number]: string }>({});
   const dropdownRefs = useRef<Map<number, HTMLDivElement | null>>(new Map());
   const [counts, setCounts] = React.useState<{ Adults: number | string; Children: number }>({
@@ -32,7 +32,7 @@ const Filter: React.FC = () => {
   const [predictions, setPredictions] = useState<PlaceQueryAutocompletePrediction[]>([]);
 
 
-  type GuestType = "Adults" | "Children"; // Define allowed keys
+  type GuestType = "Adults" | "Children";
 
   const handleIncrement = (name: GuestType) => {
     setCounts((prevCounts) => {
@@ -86,21 +86,51 @@ const Filter: React.FC = () => {
     });
   };
 
-  const handleSelect = (id: number, value: string, index: number) => {
-    if (id === null) return; // Prevent accessing null keys
+  // const handleSelect = (placeId: string, id: number, value: string, index: number) => {
+  //   if (id === null) return; // Prevent accessing null keys
 
-    setSelectedValues((prev) => ({
-      ...prev,
-      [id]: value ?? "",
-    }));
+  //   setSelectedValues((prev) => ({
+  //     ...prev,
+  //     [id]: value ?? "",
+  //   }));
 
-    setSelectedIndex((prev) => ({
-      ...(prev ?? {}), // Ensure prev is an object
-      [id]: index,
-    }));
+  //   setSelectedIndex((prev) => ({
+  //     ...(prev ?? {}), // Ensure prev is an object
+  //     [placeId]: index,
+  //   }));
 
-    setActiveDropdown(null); // Close dropdown safely
+  //   setActiveDropdown(null); // Close dropdown safely
+  // };
+
+  const handleSelect = (
+    placeIdOrId: string | number,
+    idOrValue: number | string,
+    valueOrIndex: string | number,
+    index?: number
+  ) => {
+    if (typeof placeIdOrId === "string" && typeof idOrValue === "string" && typeof valueOrIndex === "number") {
+      // From predictions list
+      const placeId = placeIdOrId;
+      const value = idOrValue;
+      const idx = valueOrIndex;
+
+      setSelectedIndex((prev) => ({
+        ...prev,
+        [placeId]: idx,
+      }));
+      setActiveDropdown(null);
+    } else if (typeof placeIdOrId === "number" && typeof idOrValue === "string") {
+      // From Calendar component
+      const id = placeIdOrId;
+      const value = idOrValue;
+
+      setSelectedValues((prev) => ({
+        ...prev,
+        [id]: value ?? "",
+      }));
+    }
   };
+
 
   const getButtonLabel = (item: Item) => {
     if (item.label === "Guests") {
@@ -234,10 +264,17 @@ const Filter: React.FC = () => {
                   </div>
                   <h2 className="mt-[11px] text-[#012A50] font-plusjakarta font-bold text-[13px]">Most popular searches</h2>
                   <ul className="mt-[12px]">
-                    {predictions.map((prediction) => {
+                    {predictions.map((prediction, index) => {
                       return (
                         <ul key={prediction.place_id}>
-                          <li>{prediction.description}</li>
+                          <li
+                            onClick={() =>
+                              handleSelect(prediction.place_id!, prediction.description, index)
+                            }
+                            className={`cursor-pointer ${selectedIndex[prediction.place_id!] === index ? 'bg-blue-500 text-white' : ''}`}
+                          >
+                            {prediction.description}
+                          </li>
                         </ul>
                       );
                     })}
