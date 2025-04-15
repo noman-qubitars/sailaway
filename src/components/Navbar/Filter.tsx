@@ -17,6 +17,11 @@ interface Item {
   placeholder: string;
 }
 
+type Prediction = {
+  place_id: string | undefined;
+  description: string;
+};
+
 const Filter: React.FC = () => {
 
   const [activeDropdown, setActiveDropdown] = useState<number | null>(null);
@@ -29,7 +34,7 @@ const Filter: React.FC = () => {
     Children: 0,
   });
   const [selectedCheckboxes, setSelectedCheckboxes] = useState<{ [key: number]: string[] }>({});
-  const [predictions, setPredictions] = useState<PlaceQueryAutocompletePrediction[]>([]);
+  const [predictions, setPredictions] = useState<Prediction[]>([]);
 
 
   type GuestType = "Adults" | "Children";
@@ -155,16 +160,26 @@ const Filter: React.FC = () => {
 
   useEffect(() => {
     if (!searchQuery) return;
+
     const fetchPredictions = debounce(async () => {
+      console.log("Fetching predictions for:", searchQuery); // Log when the function is invoked
       const predictions = await autocomplete(searchQuery);
-      console.log(predictions);
-      setPredictions(predictions ?? []);
+      console.log(predictions); // Log predictions to check the structure
+
+      // Filter out predictions that don't have a valid place_id
+      const validPredictions = predictions.filter(
+        (prediction) => prediction.place_id !== undefined
+      );
+
+      setPredictions(validPredictions as Prediction[]); // Typecast to Prediction[]
     }, 300); // Delay 300ms
 
-    if (searchQuery) fetchPredictions();
+    fetchPredictions();
 
+    // Cleanup debounce on unmount
     return () => fetchPredictions.cancel();
   }, [searchQuery]);
+
 
   const widthMap: Record<number, string> = {
     1: "w-[340px] py-[16px] px-[12px] left-0",
