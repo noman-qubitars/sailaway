@@ -246,7 +246,7 @@ const Description: React.FC<DescriptionProps> = ({ data }) => {
                         ))}
                     </div>
                     <div className='mt-[16px] flex justify-end items-center gap-1'>
-                        <p className='text-[##888888] font-medium text-[14px] font-plusjakarta'>{item.missing}</p>
+                        <p className='text-[#888888] font-medium text-[14px] font-plusjakarta'>{item.missing}</p>
                         <p className='text-[#0063FF] font-extrabold text-[19px] font-plusjakarta'>{item.yes}</p>
                     </div>
                     <div className='mt-[16px] flex items-center gap-2'>

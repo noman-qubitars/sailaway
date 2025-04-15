@@ -40,7 +40,7 @@ const Slides = () => {
     return (
         <div className="grid grid-cols-3 gap-3 mt-[12px]">
             {BodyData.slice(0, 3).map((item, index) => (
-                <div key={index} className="bg-white rounded-lg shadow-md overflow-hidden h-[28.4rem] cursor-pointer border border-[#CECECE]">
+                <div key={index} className="bg-white rounded-lg shadow-md overflow-hidden cursor-pointer border border-[#CECECE]">
                     <div className="relative">
                         <Slider ref={sliderRef} {...settings}>
                             {item.image?.map((imgSrc, index) => (
@@ -49,7 +49,8 @@ const Slides = () => {
                                         src={imgSrc}
                                         alt={item.label as string}
                                         width={344}
-                                        height={258}
+                                        height={0}
+                                        className="h-[210px] w-full"
                                     />
                                     <div className="flex flex-col gap-2 absolute right-4 top-[6rem]">
                                         {item.image?.map((_, idx) => (
@@ -78,7 +79,7 @@ const Slides = () => {
                                 <FaRegHeart />
                             )}
                         </div>
-                        <div className="absolute top-[12rem] left-[0.5rem] flex py-[9px] px-[18px] bg-white rounded-md" style={{ boxShadow: "0px 4px 24px 0px #B5B5B540" }}>
+                        <div className="absolute top-[12rem] left-[1rem] flex py-[9px] px-[18px] bg-white rounded-md" style={{ boxShadow: "0px 4px 24px 0px #B5B5B540" }}>
                             {item.arrayft?.map((ft) => (
                                 <div
                                     key={ft.id}

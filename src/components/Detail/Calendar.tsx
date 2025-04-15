@@ -93,7 +93,7 @@ const Calendar = () => {
         </div>
 
         {/* Days of Week */}
-        <div className="grid grid-cols-7 gap-2 text-center font-medium">
+        <div className="grid grid-cols-7 gap-2 text-[#012A50] text-center font-medium">
           {["S", "M", "T", "W", "T", "F", "S"].map((day, index) => (
             <div key={index} className="p-2">
               {day}

@@ -17,16 +17,22 @@ interface Item {
 }
 
 type Prediction = {
-  place_id: string | undefined;
+  place_id: string;
   description: string;
 };
+
+interface SelectedValue {
+  display: string;
+  fullDisplay?: string;
+  placeId: string;
+}
 
 const Filter: React.FC = () => {
 
   const [activeDropdown, setActiveDropdown] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState<{ [placeId: string]: number }>({});
-  const [selectedValues, setSelectedValues] = useState<{ [key: number]: string }>({});
+  const [selectedValues, setSelectedValues] = useState<{ [key: number]: SelectedValue }>({});
   const dropdownRefs = useRef<Map<number, HTMLDivElement | null>>(new Map());
   const [counts, setCounts] = React.useState<{ Adults: number | string; Children: number }>({
     Adults: 0,
@@ -41,19 +47,19 @@ const Filter: React.FC = () => {
   const handleIncrement = (name: GuestType) => {
     setCounts((prevCounts) => {
       const totalGuests = Number(prevCounts.Adults) + prevCounts.Children;
-      if (totalGuests >= 16) return prevCounts; // Prevent exceeding 16 guests
+      if (totalGuests >= 16) return prevCounts;
 
       if (name === "Children") {
         return {
           ...prevCounts,
-          Adults: prevCounts.Adults === 0 ? 1 : prevCounts.Adults, // Ensure at least 1 Adult
+          Adults: prevCounts.Adults === 0 ? 1 : prevCounts.Adults,
           Children: Math.min(prevCounts.Children + 1, 15),
         };
       }
 
       if (name === "Adults") {
-        if (prevCounts.Adults === 16) return { ...prevCounts, Adults: "16+" }; // Display "16+"
-        if (prevCounts.Adults === "16+") return prevCounts; // Stop further increments
+        if (prevCounts.Adults === 16) return { ...prevCounts, Adults: "16+" };
+        if (prevCounts.Adults === "16+") return prevCounts;
         return { ...prevCounts, Adults: Math.min(Number(prevCounts.Adults) + 1, 16) };
       }
 
@@ -64,12 +70,12 @@ const Filter: React.FC = () => {
   const handleDecrement = (name: GuestType) => {
     setCounts((prevCounts) => {
       if (name === "Adults") {
-        if (prevCounts.Adults === "16+") return { ...prevCounts, Adults: 16 }; // Convert "16+" back to 16
+        if (prevCounts.Adults === "16+") return { ...prevCounts, Adults: 16 };
         return { ...prevCounts, Adults: Math.max(Number(prevCounts.Adults) - 1, 0) };
       }
 
       if (name === "Children") {
-        if (prevCounts.Children === 0) return prevCounts; // Prevent negative values
+        if (prevCounts.Children === 0) return prevCounts;
         return { ...prevCounts, Children: prevCounts.Children - 1 };
       }
 
@@ -90,49 +96,44 @@ const Filter: React.FC = () => {
     });
   };
 
-  // const handleSelect = (placeId: string, id: number, value: string, index: number) => {
-  //   if (id === null) return; // Prevent accessing null keys
-
-  //   setSelectedValues((prev) => ({
-  //     ...prev,
-  //     [id]: value ?? "",
-  //   }));
-
-  //   setSelectedIndex((prev) => ({
-  //     ...(prev ?? {}), // Ensure prev is an object
-  //     [placeId]: index,
-  //   }));
-
-  //   setActiveDropdown(null); // Close dropdown safely
-  // };
-
   const handleSelect = (
-    placeIdOrId: string | number,
-    idOrValue: number | string,
-    valueOrIndex: string | number,
+    description: string | number,
+    placeId: string | number,
+    index?: number,
+    itemId?: number
   ) => {
-    if (typeof placeIdOrId === "string" && typeof idOrValue === "string" && typeof valueOrIndex === "number") {
-      // From predictions list
-      const placeId = placeIdOrId;
-      const idx = valueOrIndex;
-
-      setSelectedIndex((prev) => ({
-        ...prev,
-        [placeId]: idx,
-      }));
-      setActiveDropdown(null);
-    } else if (typeof placeIdOrId === "number" && typeof idOrValue === "string") {
-      // From Calendar component
-      const id = placeIdOrId;
-      const value = idOrValue;
-
+    if (typeof description === "number" && typeof placeId === "string") {
       setSelectedValues((prev) => ({
         ...prev,
-        [id]: value ?? "",
+        [description]: { display: placeId, placeId: "" },
       }));
+      return;
     }
+  
+    if (
+      typeof description === "string" &&
+      typeof placeId === "string" &&
+      typeof index === "number" &&
+      typeof itemId === "number"
+    ) {
+      const firstWord = description.split(',')[0].trim();
+      setSelectedValues((prev) => ({
+        ...prev,
+        [itemId]: { 
+          display: firstWord,  
+          fullDisplay: description,
+          placeId 
+        },
+      }));
+  
+      setSelectedIndex((prev) => ({
+        ...prev,
+        [itemId]: index,
+      }));
+      setActiveDropdown(null);
+    }
+    console.log(selectedIndex)
   };
-
 
   const getButtonLabel = (item: Item) => {
     if (item.label === "Guests") {
@@ -144,38 +145,23 @@ const Filter: React.FC = () => {
       const formattedItems = selectedItems.map((name: string) => name.split(" ")[0]);
       return selectedItems.length > 0 ? formattedItems.join(", ") : item.placeholder;
     }
-    return selectedValues[item.id] ?? item.placeholder;
+    return selectedValues[item.id]?.display ?? item.placeholder;
   };
 
   const handleDropdownToggle = (id: number) => {
     setActiveDropdown(activeDropdown === id ? null : id);
   };
 
-  // const allItems = DropdownData.flatMap((item) => item.dropdownContent || []);
-
-  // const filteredItems = allItems.filter((loc) =>
-  //   loc.name?.toLowerCase().includes(searchQuery.toLowerCase())
-  // );
-
   useEffect(() => {
     if (!searchQuery) return;
-
     const fetchPredictions = debounce(async () => {
-      console.log("Fetching predictions for:", searchQuery); // Log when the function is invoked
       const predictions = await autocomplete(searchQuery);
-      console.log(predictions); // Log predictions to check the structure
-
-      // Filter out predictions that don't have a valid place_id
       const validPredictions = predictions.filter(
         (prediction) => prediction.place_id !== undefined
       );
-
-      setPredictions(validPredictions as Prediction[]); // Typecast to Prediction[]
-    }, 300); // Delay 300ms
-
+      setPredictions(validPredictions as Prediction[]);
+    }, 300);
     fetchPredictions();
-
-    // Cleanup debounce on unmount
     return () => fetchPredictions.cancel();
   }, [searchQuery]);
 
@@ -190,18 +176,15 @@ const Filter: React.FC = () => {
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       let isClickedInside = false;
-
       dropdownRefs.current.forEach((ref) => {
         if (ref && ref.contains(event.target as Node)) {
           isClickedInside = true;
         }
       });
-
       if (!isClickedInside) {
         setActiveDropdown(null);
       }
     }
-
     document.addEventListener("mousedown", handleClickOutside);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
@@ -277,63 +260,25 @@ const Filter: React.FC = () => {
                     </div>
                   </div>
                   <h2 className="mt-[11px] text-[#012A50] font-plusjakarta font-bold text-[13px]">Most popular searches</h2>
-                  <ul className="mt-[12px]">
-                    {predictions.length === 0 && searchQuery ? (
-                      <p className="font-plusjakarta font-semibold text-[13px] text-[#1E1E1E]">No locations found</p>
-                    ) : (
-                      predictions.map((prediction, index) => {
-                        return (
-                          <ul key={prediction.place_id}>
-                            <li
-                              onClick={() =>
-                                handleSelect(prediction.place_id!, prediction.description, index)
-                              }
-                              className={`cursor-pointer font-plusjakarta font-semibold text-[13px] text-[#1E1E1E] ${selectedIndex[prediction.place_id!] === index ? 'bg-blue-500 text-white' : ''
-                                }`}
-                            >
-                              {prediction.description}
-                            </li>
-                          </ul>
-                        );
-                      })
-                    )}
-
-
-
-                    {/* {filteredItems?.map((loc, index) => {
-                      const isSelected = selectedIndex[item.id] !== undefined && selectedIndex[item.id] === index;
-                      return (
-                        <li key={index}
-                          className="p-2 last:pb-0 hover:bg-[#E7E7E7] rounded-lg transition-all duration-200 cursor-pointer"
-                          onClick={() => {
-                            handleSelect(item.id, loc.name ?? "", index);
-                          }}
-                        >
-                          <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-2">
-                              <div className={isSelected ? "border border-[#E7E7E7] rounded-full p-2" : ""}>
-                                {loc.img ? (
-                                  <Image
-                                    src={loc.img as string}
-                                    alt="img"
-                                    width={isSelected ? 14 : 26}
-                                    height={isSelected ? 14 : 26}
-                                  />
-                                ) : null}
-                              </div>
-                              <h2 className={`font-plusjakarta font-semibold text-[13px] text-[#1E1E1E] ${isSelected ? "" : "pl-2"}`}>{loc.name}</h2>
-                            </div>
-                            <h3
-                              className={`font-plusjakarta font-medium text-[11px] ${loc.type === "Region" ? "text-[#00B45F]" : "text-[#FF4234]"
-                                }`}
-                            >
-                              {loc.type}
-                            </h3>
-                          </div>
-                        </li>
-                      );
-                    })} */}
-                  </ul>
+                  <div className="mt-[11px]">
+                    {predictions.map((prediction, idx) => (
+                      <li
+                        key={prediction.place_id}
+                        onClick={() => handleSelect(prediction.description, prediction.place_id, idx, item.id)}
+                        className={`cursor-pointer font-plusjakarta font-semibold text-[13px] hover:bg-[#012A50] hover:text-white text-[#1E1E1E] mb-1.5 last:mb-0 ${selectedValues[item.id]?.placeId === prediction.place_id
+                          ? 'bg-[#012A50] text-white'
+                          : ''
+                          }`}
+                      >
+                        {prediction.description}
+                      </li>
+                    ))}
+                  </div>
+                  {predictions.length === 0 && searchQuery && (
+                    <p className="font-plusjakarta font-semibold text-[13px] text-[#1E1E1E]">
+                      No locations found
+                    </p>
+                  )}
                 </div>
               )}
 
