@@ -1,8 +1,6 @@
 "use server";
 
-import {
-  Client,
-} from "@googlemaps/google-maps-services-js";
+import { Client } from "@googlemaps/google-maps-services-js";
 
 const client = new Client();
 
@@ -12,13 +10,12 @@ export const autocomplete = async (input: string) => {
     const response = await client.placeQueryAutocomplete({
       params: {
         input,
-        key: process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!,
+        key: "AIzaSyAwRYINwIrDt_mPuOPk1eewPa7SvSFEBg0",
       },
     });
-    console.log(response.data.predictions); // Log predictions from the API
-    return response.data.predictions ?? []; // Return the predictions or an empty array
+    return response.data.predictions ?? []; 
   } catch (error) {
     console.error("Error fetching predictions:", error);
-    return []; // Return an empty array in case of error
+    return [];
   }
 };

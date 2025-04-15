@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import Input from "@/common/Input";
 import GoogleButton from "@/common/GoogleButton";
 import Button from "@/common/Button";
@@ -9,6 +8,9 @@ import MailBox from "@/icons/MailBox";
 import Lock from "@/icons/Lock";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import { useSelector, useDispatch } from "react-redux";
+import { signupUser } from "@/lib/features/auth/signup/signupslice";
+import type { AppDispatch, RootState } from '@/lib/store/store';
 
 interface SignupFormProps {
     onSignin: () => void;
@@ -16,7 +18,8 @@ interface SignupFormProps {
 
 const SignupForm: React.FC<SignupFormProps> = ({ onSignin }) => {
 
-    const router = useRouter();
+    const dispatch = useDispatch<AppDispatch>();
+    const { error } = useSelector((state: RootState) => state.signup);
 
     const validationSchema = Yup.object({
         firstName: Yup.string()
@@ -44,8 +47,25 @@ const SignupForm: React.FC<SignupFormProps> = ({ onSignin }) => {
             password: "",
         },
         validationSchema: validationSchema,
-        onSubmit: () => {
-            router.push("/");
+        onSubmit: async (values, { resetForm, setSubmitting, setFieldError }) => {
+            try {
+                const resultAction = await dispatch(signupUser({
+                    firstName: values. firstName,
+                    lastName: values.lastName,
+                    email: values.email,
+                    password: values.password
+                }));
+
+                if (signupUser.fulfilled.match(resultAction)) {
+                    resetForm();
+                    onSignin();
+                }
+            } catch (error) {
+                console.error("Login error:", error);
+                setFieldError("password", "An unexpected error occurred");
+            } finally {
+                setSubmitting(false);
+            }
         },
     });
 
@@ -56,6 +76,7 @@ const SignupForm: React.FC<SignupFormProps> = ({ onSignin }) => {
                     <h2 className="text-[#012A50] font-extrabold text-[40px] font-plusjakarta">SailAway Charters</h2>
                     <h2 className="text-[#1E1E1E] text-[19px] font-bold font-plusjakarta">Anchor Your Dreams</h2>
                     <p className="font-plusjakarta font-medium text-[14px] text-[#1E1E1E]">Join a world of endless adventures — book your dream yacht or list your own and let the journey begin!</p>
+                    {error && <p className="text-[#FF4234] text-sm">{error}</p>}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div className="space-y-1">
@@ -124,7 +145,11 @@ const SignupForm: React.FC<SignupFormProps> = ({ onSignin }) => {
                         I agree to the <span className="font-extrabold underline">Terms and Conditions</span>
                     </span>
                 </label>
-                <Button type="submit">Create Account</Button>
+                <Button type="submit"
+                className={`w-full ${formik.isSubmitting ? "bg-[#C3974C]" : "bg-[#001B48]"}`}
+                disabled={formik.isSubmitting}>
+                {formik.isSubmitting ? "Loading..." : "Create Account"}
+                </Button>
                 <div className="flex justify-between items-center gap-3">
                     <div className="bg-[#1E1E1E] w-full h-[0.2rem] rounded-lg" />
                     <p className="text-[#1E1E1E] font-plusjakarta font-semibold text-[16px]">Or</p>
@@ -138,7 +163,7 @@ const SignupForm: React.FC<SignupFormProps> = ({ onSignin }) => {
                 <p className="font-plusjakarta text-[14px] font-semibold text-[#1E1E1E]">
                     Already have an account?{" "}
                     <button
-                        className="text-[#1E1E1E] underline text-[16px] font-plusjakarta"
+                        className="text-[#1E1E1E] underline text-[16px] font-plusjakarta cursor-pointer"
                         onClick={onSignin}
                     >
                         Sign In
@@ -146,7 +171,7 @@ const SignupForm: React.FC<SignupFormProps> = ({ onSignin }) => {
                 </p>
                 <div>
                     <button
-                        className="text-[#454545] underline text-[14px] font-semibold font-plusjakarta"
+                        className="text-[#454545] underline text-[14px] font-semibold font-plusjakarta cursor-pointer"
                     >
                         Terms & Conditions
                     </button>

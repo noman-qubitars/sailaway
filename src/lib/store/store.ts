@@ -1,10 +1,12 @@
 import { configureStore } from "@reduxjs/toolkit";
-import authReducer from "@/lib/features/auth/authslice";
+import SignupReducer from "@/lib/features/auth/signup/signupslice";
+import SigninReducer from "@/lib/features/auth/signin/signinslice"
 
 export const makeStore = () => {
   return configureStore({
     reducer: {
-      user: authReducer,
+      signup: SignupReducer,
+      signin: SigninReducer,
     },
     middleware: (getDefaultMiddleware) =>
       getDefaultMiddleware({

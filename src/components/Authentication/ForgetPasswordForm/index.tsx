@@ -66,7 +66,7 @@ const ForgetPasswordForm: React.FC<ForgotPasswordFormProps> = ({ onNext, onSignu
                 <p className="font-plusjakarta text-[14px] font-semibold text-[#1E1E1E]">
                     Are you new?{" "}
                     <button
-                        className="text-[#1E1E1E] underline text-[16px] font-plusjakarta"
+                        className="text-[#1E1E1E] underline text-[16px] font-plusjakarta cursor-pointer"
                         onClick={onSignup}
                     >
                         Create An Account
@@ -74,7 +74,7 @@ const ForgetPasswordForm: React.FC<ForgotPasswordFormProps> = ({ onNext, onSignu
                 </p>
                 <div>
                     <button
-                        className="text-[#454545] underline text-[14px] font-semibold font-plusjakarta"
+                        className="text-[#454545] underline text-[14px] font-semibold font-plusjakarta cursor-pointer"
                     >
                         Terms & Conditions
                     </button>

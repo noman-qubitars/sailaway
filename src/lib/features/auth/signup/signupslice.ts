@@ -1,21 +1,22 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios, { AxiosError } from "axios";
 
-export const loginUser = createAsyncThunk(
-  "user/loginUser",
+export const signupUser = createAsyncThunk(
+  "user/signupUser",
   async (
-    credentials: { email: string; password: string },
+    credentials: { firstName: string; lastName: string; email: string; password: string },
     { rejectWithValue }
   ) => {
     try {
       const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/CBMS-external/rest/catalogue/v6/yachts/102701`,
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/users/user/v1/signup`,
         credentials
       );
       localStorage.setItem("user", JSON.stringify(response.data));
       return response.data;
     } catch (error: unknown) {
         const axiosError = error as AxiosError<{ message: string }>;
+        console.log("AXIOS ERROR:", axiosError);
         const message = axiosError.response?.data?.message || "Your login credentials are invalid.";
         return rejectWithValue(message);
     }
@@ -24,7 +25,8 @@ export const loginUser = createAsyncThunk(
 
 interface User {
   id: string;
-  name: string;
+  firstName: string;
+  lastName: string;
   email: string;
 }
 
@@ -40,23 +42,23 @@ const initialState: AuthState = {
   error: null,
 };
 
-const authSlice = createSlice({
+const signupSlice = createSlice({
   name: "user",
   initialState,
   reducers: {},
   extraReducers: (builder) => {
     builder
-      .addCase(loginUser.pending, (state) => {
+      .addCase(signupUser.pending, (state) => {
         state.loading = true;
         state.user = null;
         state.error = null;
       })
-      .addCase(loginUser.fulfilled, (state, action) => {
+      .addCase(signupUser.fulfilled, (state, action) => {
         state.loading = false;
         state.user = action.payload;
         state.error = null;
       })
-      .addCase(loginUser.rejected, (state, action) => {
+      .addCase(signupUser.rejected, (state, action) => {
         state.loading = false;
         state.user = null;
         state.error =
@@ -67,4 +69,4 @@ const authSlice = createSlice({
   },
 });
 
-export default authSlice.reducer;
+export default signupSlice.reducer;

@@ -33,7 +33,7 @@ const ResetPasswordDoneForm: React.FC<ResetPasswordDoneFormProps> = ({ onNext })
             </div>
             <div className="flex justify-center">
                 <button
-                    className="text-[#3D3D3D] underline text-[14px] font-semibold font-plusjakarta"
+                    className="text-[#3D3D3D] underline text-[14px] font-semibold font-plusjakarta cursor-pointer"
                 >
                     Terms & Conditions
                 </button>

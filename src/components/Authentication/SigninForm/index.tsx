@@ -9,7 +9,7 @@ import Lock from "@/icons/Lock";
 import Button from "@/common/Button";
 import GoogleButton from "@/common/GoogleButton";
 import { useSelector, useDispatch } from "react-redux";
-import { loginUser } from "@/lib/features/auth/authslice";
+import { signinUser } from "@/lib/features/auth/signin/signinslice";
 import type { AppDispatch, RootState } from '@/lib/store/store';
 
 interface SigninFormProps {
@@ -20,17 +20,17 @@ interface SigninFormProps {
 const SigninForm: React.FC<SigninFormProps> = ({ onForget, onSignup }) => {
     const router = useRouter();
     const dispatch = useDispatch<AppDispatch>();
-    const { error } = useSelector((state: RootState) => state.user);
+    const { error } = useSelector((state: RootState) => state.signin);
 
     const validationSchema = Yup.object({
         email: Yup.string()
             .email("Invalid email address")
             .required("Email is required"),
         password: Yup.string()
-            .min(6, "Password must be at least 6 characters")
-            // .matches(/[A-Z]/, "Password must contain at least one uppercase letter")
-            // .matches(/[a-z]/, "Password must contain at least one lowercase letter")
-            // .matches(/[!@#$%^&*(),.?":{}|<>]/, "Password must contain at least one special character")
+            .min(8, "Password must be at least 8 characters")
+            .matches(/[A-Z]/, "Password must contain at least one uppercase letter")
+            .matches(/[a-z]/, "Password must contain at least one lowercase letter")
+            .matches(/[!@#$%^&*(),.?":{}|<>]/, "Password must contain at least one special character")
             .required("Password is required"),
     });
 
@@ -42,12 +42,12 @@ const SigninForm: React.FC<SigninFormProps> = ({ onForget, onSignup }) => {
         validationSchema,
         onSubmit: async (values, { resetForm, setSubmitting, setFieldError }) => {
             try {
-                const resultAction = await dispatch(loginUser({
+                const resultAction = await dispatch(signinUser({
                     email: values.email,
                     password: values.password
                 }));
 
-                if (loginUser.fulfilled.match(resultAction)) {
+                if (signinUser.fulfilled.match(resultAction)) {
                     resetForm();
                     router.push("/exploremore");
                 }
@@ -129,7 +129,7 @@ const SigninForm: React.FC<SigninFormProps> = ({ onForget, onSignup }) => {
                 <p className="font-plusjakarta text-[14px] font-semibold text-[#1E1E1E]">
                     Are you new?{" "}
                     <button
-                        className="text-[#1E1E1E] underline text-[16px] font-plusjakarta"
+                        className="text-[#1E1E1E] underline text-[16px] font-plusjakarta cursor-pointer"
                         onClick={onSignup}
                     >
                         Create An Account
@@ -137,7 +137,7 @@ const SigninForm: React.FC<SigninFormProps> = ({ onForget, onSignup }) => {
                 </p>
                 <div>
                     <button
-                        className="text-[#454545] underline text-[14px] font-semibold font-plusjakarta"
+                        className="text-[#454545] underline text-[14px] font-semibold font-plusjakarta cursor-pointer"
                     >
                         Terms & Conditions
                     </button>

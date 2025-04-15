@@ -260,7 +260,7 @@ const Filter: React.FC = () => {
                     </div>
                   </div>
                   <h2 className="mt-[11px] text-[#012A50] font-plusjakarta font-bold text-[13px]">Most popular searches</h2>
-                  <div className="mt-[11px]">
+                  <ul className="mt-[11px]">
                     {predictions.map((prediction, idx) => (
                       <li
                         key={prediction.place_id}
@@ -273,7 +273,7 @@ const Filter: React.FC = () => {
                         {prediction.description}
                       </li>
                     ))}
-                  </div>
+                  </ul>
                   {predictions.length === 0 && searchQuery && (
                     <p className="font-plusjakarta font-semibold text-[13px] text-[#1E1E1E]">
                       No locations found
