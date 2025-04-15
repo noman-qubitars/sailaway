@@ -149,11 +149,11 @@ const Filter: React.FC = () => {
     setActiveDropdown(activeDropdown === id ? null : id);
   };
 
-  const allItems = DropdownData.flatMap((item) => item.dropdownContent || []);
+  // const allItems = DropdownData.flatMap((item) => item.dropdownContent || []);
 
-  const filteredItems = allItems.filter((loc) =>
-    loc.name?.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  // const filteredItems = allItems.filter((loc) =>
+  //   loc.name?.toLowerCase().includes(searchQuery.toLowerCase())
+  // );
 
   useEffect(() => {
     const fetchPredictions = debounce(async () => {
