@@ -6,6 +6,9 @@ import { DropdownData } from "@/data/Navbar";
 import Calendar from "./Calendar";
 import { IoSearch } from "react-icons/io5";
 import { CiLocationArrow1 } from "react-icons/ci";
+import { autocomplete } from "@/lib/google";
+import { PlaceQueryAutocompletePrediction } from "@googlemaps/google-maps-services-js";
+import { debounce } from "lodash";
 
 interface Item {
   id: number;
@@ -26,6 +29,8 @@ const Filter: React.FC = () => {
     Children: 0,
   });
   const [selectedCheckboxes, setSelectedCheckboxes] = useState<{ [key: number]: string[] }>({});
+  const [predictions, setPredictions] = useState<PlaceQueryAutocompletePrediction[]>([]);
+
 
   type GuestType = "Adults" | "Children"; // Define allowed keys
 
@@ -119,6 +124,17 @@ const Filter: React.FC = () => {
   const filteredItems = allItems.filter((loc) =>
     loc.name?.toLowerCase().includes(searchQuery.toLowerCase())
   );
+
+  useEffect(() => {
+    const fetchPredictions = debounce(async () => {
+      const predictions = await autocomplete(searchQuery);
+      setPredictions(predictions ?? []);
+    }, 300); // Delay 300ms
+
+    if (searchQuery) fetchPredictions();
+
+    return () => fetchPredictions.cancel();
+  }, [searchQuery]);
 
   const widthMap: Record<number, string> = {
     1: "w-[340px] py-[16px] px-[12px] left-0",
@@ -218,7 +234,16 @@ const Filter: React.FC = () => {
                   </div>
                   <h2 className="mt-[11px] text-[#012A50] font-plusjakarta font-bold text-[13px]">Most popular searches</h2>
                   <ul className="mt-[12px]">
-                    {filteredItems?.map((loc, index) => {
+                    {predictions.map((prediction) => {
+                      return (
+                        <ul key={prediction.place_id}>
+                          <li>{prediction.description}</li>
+                        </ul>
+                      );
+                    })}
+
+
+                    {/* {filteredItems?.map((loc, index) => {
                       const isSelected = selectedIndex[item.id] !== undefined && selectedIndex[item.id] === index;
                       return (
                         <li key={index}
@@ -247,11 +272,10 @@ const Filter: React.FC = () => {
                             >
                               {loc.type}
                             </h3>
-
                           </div>
                         </li>
                       );
-                    })}
+                    })} */}
                   </ul>
                 </div>
               )}

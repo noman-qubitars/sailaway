@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { DescriptionData } from '@/data/Detail';
 import Image from 'next/image';
-// import { GoogleMap, LoadScript, Circle } from "@react-google-maps/api";
+import { GoogleMap, LoadScript, Circle } from "@react-google-maps/api";
 import Calendar from './Calendar';
 import Slider from "react-slick";
 import Slides from './Slides';
@@ -31,7 +31,7 @@ const Description: React.FC<DescriptionProps> = ({ data }) => {
     const [activeIndex, setActiveIndex] = useState<number>(0);
 
     const handleToggle = (index: number) => {
-        setActiveIndex(activeIndex === index ? -1 : index); // Toggle visibility
+        setActiveIndex(activeIndex === index ? -1 : index); 
     };
 
     const CustomPrevArrow = (props: CustomPrevArrowProps) => {
@@ -39,7 +39,7 @@ const Description: React.FC<DescriptionProps> = ({ data }) => {
         return (
             <button
                 onClick={onClick}
-                className="absolute left-[-10px] shadow-lg flex items-center justify-center w-[63px] h-[51px] rounded-r-full cursor-pointer top-1/2 transform -translate-y-1/2 z-50 bg-white gradient-text"
+                className="absolute left-[-10px] shadow-lg flex items-center justify-center w-[63px] h-[51px] rounded-r-full cursor-pointer top-1/2 transform -translate-y-1/2 z-10 bg-white gradient-text"
             >
                 <IoIosArrowBack size={25} />
             </button>
@@ -51,7 +51,7 @@ const Description: React.FC<DescriptionProps> = ({ data }) => {
         return (
             <button
                 onClick={onClick}
-                className="absolute right-[-10px] shadow-xl flex items-center justify-center w-[63px] h-[51px] rounded-l-full cursor-pointer top-1/2 transform -translate-y-1/2 z-50 bg-white gradient-text"
+                className="absolute right-[-10px] shadow-xl flex items-center justify-center w-[63px] h-[51px] rounded-l-full cursor-pointer top-1/2 transform -translate-y-1/2 z-10 bg-white gradient-text"
             >
                 <IoIosArrowForward size={25} />
             </button>
@@ -69,30 +69,30 @@ const Description: React.FC<DescriptionProps> = ({ data }) => {
         nextArrow: <CustomNextArrow />,
     };
 
-    // const mapContainerStyle = {
-    //     width: "100%",
-    //     height: "300px",
-    //     borderRadius: "8px",
-    // };
+    const mapContainerStyle = {
+        width: "100%",
+        height: "300px",
+        borderRadius: "8px",
+    };
 
-    // const center = {
-    //     lat: 46.1603, // Latitude for La Rochelle, France
-    //     lng: -1.1511, // Longitude for La Rochelle, France
-    // };
+    const center = {
+        lat: 46.1603, 
+        lng: -1.1511, 
+    };
 
-    // const options = {
-    //     disableDefaultUI: true, // Hide default controls
-    //     zoomControl: true, // Allow zooming
-    // };
+    const options = {
+        disableDefaultUI: true, 
+        zoomControl: true, 
+    };
 
-    // const circleOptions = {
-    //     strokeColor: "#022252",
-    //     strokeOpacity: 0.8,
-    //     strokeWeight: 2,
-    //     fillColor: "#022252",
-    //     fillOpacity: 0.2,
-    //     radius: 20000, // Radius in meters (20km)
-    // };
+    const circleOptions = {
+        strokeColor: "#022252",
+        strokeOpacity: 0.8,
+        strokeWeight: 2,
+        fillColor: "#022252",
+        fillOpacity: 0.2,
+        radius: 20000, 
+    };
 
     return (
         <div>
@@ -218,11 +218,11 @@ const Description: React.FC<DescriptionProps> = ({ data }) => {
                         <p className='text-[#005292] font-medium text-[19px] font-plusjakarta underline cursor-pointer'>{item.loc}</p>
                     </div>
                     <div className='mt-[16px] pb-[16px] border-b border-[#B0B0B0]'>
-                        {/* <LoadScript googleMapsApiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!}>
+                        <LoadScript googleMapsApiKey={process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY!}>
                             <GoogleMap mapContainerStyle={mapContainerStyle} zoom={9} center={center} options={options}>
                                 <Circle center={center} options={circleOptions} />
                             </GoogleMap>
-                        </LoadScript> */}
+                        </LoadScript>
                     </div>
                     <div className='flex items-center gap-2 mt-[16px]'>
                         {item.question && <item.question className="text-[#012A50] text-[24px]" />}
