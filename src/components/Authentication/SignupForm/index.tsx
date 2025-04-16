@@ -13,7 +13,6 @@ import { signupUser } from "@/lib/features/auth/signupslice";
 import type { AppDispatch, RootState } from '@/lib/store/store';
 import { toast, ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
-import { useEffect } from "react";
 
 interface SignupFormProps {
     onSignin: () => void;
@@ -22,7 +21,7 @@ interface SignupFormProps {
 const SignupForm: React.FC<SignupFormProps> = ({ onSignin }) => {
 
     const dispatch = useDispatch<AppDispatch>();
-    const { error, user } = useSelector((state: RootState) => state.signup);
+    const { error } = useSelector((state: RootState) => state.signup);
 
     const validationSchema = Yup.object({
         firstName: Yup.string()
