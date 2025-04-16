@@ -1,32 +1,32 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios, { AxiosError } from "axios";
 
-export const signupUser = createAsyncThunk(
-  "user/signupUser",
+export const signinUser = createAsyncThunk(
+  "user/signinUser",
   async (
-    credentials: { firstName: string; lastName: string; email: string; password: string },
+    credentials: { email: string; password: string },
     { rejectWithValue }
   ) => {
     try {
       const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/users/user/v1/signup`,
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/users/user/v1/signin`,
         credentials
       );
+      if(response?.data.error){
+        throw new Error(response?.data?.error?.message || "Something went wrong");
+      }
       localStorage.setItem("user", JSON.stringify(response.data));
       return response.data;
     } catch (error: unknown) {
-        const axiosError = error as AxiosError<{ message: string }>;
-        console.log("AXIOS ERROR:", axiosError);
-        const message = axiosError.response?.data?.message || "Your login credentials are invalid.";
-        return rejectWithValue(message);
+      const axiosError = error as AxiosError<{ message: string }>;
+      const message = axiosError.message;
+      return rejectWithValue(message);
     }
   }
 );
 
 interface User {
   id: string;
-  firstName: string;
-  lastName: string;
   email: string;
 }
 
@@ -36,37 +36,41 @@ interface AuthState {
   error: string | null;
 }
 
+interface CustomErrorPayload {
+  error: {
+    message: string;
+  };
+}
+
 const initialState: AuthState = {
   loading: false,
   user: null,
   error: null,
 };
 
-const signupSlice = createSlice({
+const signinSlice = createSlice({
   name: "user",
   initialState,
   reducers: {},
   extraReducers: (builder) => {
     builder
-      .addCase(signupUser.pending, (state) => {
+      .addCase(signinUser.pending, (state) => {
         state.loading = true;
         state.user = null;
         state.error = null;
       })
-      .addCase(signupUser.fulfilled, (state, action) => {
+      .addCase(signinUser.fulfilled, (state, action) => {
         state.loading = false;
         state.user = action.payload;
         state.error = null;
       })
-      .addCase(signupUser.rejected, (state, action) => {
+      .addCase(signinUser.rejected, (state, action) => {
         state.loading = false;
         state.user = null;
-        state.error =
-          action.payload === "Request failed with status code 401"
-            ? "Your login credentials are invalid."
-            : (action.payload as string);
+        const payload = action.payload as CustomErrorPayload;
+        state.error = payload.error.message;
       });
   },
 });
 
-export default signupSlice.reducer;
+export default signinSlice.reducer;

@@ -5,6 +5,11 @@ import Button from "@/common/Button";
 import MailBox from "@/icons/MailBox";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import { useSelector, useDispatch } from "react-redux";
+import { forgetUser } from "@/lib/features/auth/forgetslice";
+import type { AppDispatch, RootState } from '@/lib/store/store';
+import { toast, ToastContainer } from "react-toastify";
+import 'react-toastify/dist/ReactToastify.css';
 
 interface ForgotPasswordFormProps {
     onNext: () => void;
@@ -12,6 +17,9 @@ interface ForgotPasswordFormProps {
 }
 
 const ForgetPasswordForm: React.FC<ForgotPasswordFormProps> = ({ onNext, onSignup }) => {
+
+    const dispatch = useDispatch<AppDispatch>();
+    const { error } = useSelector((state: RootState) => state.forget);
 
     const validationSchema = Yup.object({
         email: Yup.string()
@@ -24,13 +32,37 @@ const ForgetPasswordForm: React.FC<ForgotPasswordFormProps> = ({ onNext, onSignu
             email: "",
         },
         validationSchema: validationSchema,
-        onSubmit: () => {
-            onNext();
+        onSubmit: async (values, { resetForm, setSubmitting, setFieldError }) => {
+            try {
+                const resultAction = await dispatch(forgetUser({
+                    email: values.email,
+                }));
+
+                if (forgetUser.fulfilled.match(resultAction)) {
+                    const message = resultAction.payload?.message;
+                    toast.success(message, {
+                        onClose: () => {
+                            onNext();
+                        },
+                    });
+                    localStorage.setItem("userEmail", values.email);
+                    resetForm();
+                } else if (forgetUser.rejected.match(resultAction)) {
+                    const errorMessage = resultAction.payload as string;
+                    toast.error(errorMessage);
+                }
+            } catch (error) {
+                console.error("Login error:", error);
+                setFieldError("password", "An unexpected error occurred");
+            } finally {
+                setSubmitting(false);
+            }
         },
     });
 
     return (
         <form onSubmit={formik.handleSubmit} className="flex flex-col justify-between h-[37.8rem]">
+            <ToastContainer position="top-right" autoClose={3000} />
             <div className="px-10 xl:px-12 space-y-5">
                 <div className="flex flex-col gap-4">
                     <h2 className="text-[#012A50] font-extrabold text-[40px] font-plusjakarta">SailAway Charters</h2>
@@ -39,6 +71,7 @@ const ForgetPasswordForm: React.FC<ForgotPasswordFormProps> = ({ onNext, onSignu
                     <p className="text-[14px] font-medium text-[#888888] font-plusjakarta">
                         Don&apos;t worry! Enter your email below, and we&apos;ll send you a link to reset your password and get back to sailing in no time.
                     </p>
+                    {error && <p className="text-[#FF4234] text-sm">{error}</p>}
                 </div>
                 <div className="space-y-5">
                     <div className="space-y-1">
@@ -55,7 +88,13 @@ const ForgetPasswordForm: React.FC<ForgotPasswordFormProps> = ({ onNext, onSignu
                         />
                         {formik.touched.email && formik.errors.email && (<p className="text-[#FF4234] text-sm">{formik.errors.email}</p>)}
                     </div>
-                    <Button type="submit">Next</Button>
+                    <Button
+                        type="submit"
+                        className={`w-full ${formik.isSubmitting ? "bg-[#C3974C]" : "bg-[#001B48]"}`}
+                        disabled={formik.isSubmitting}
+                    >
+                        {formik.isSubmitting ? "Loading..." : "Next"}
+                    </Button>
                     <p className="text-[14px] font-medium text-[#B0B0B0]">
                         If you don&apos;t receive the email within a minute, please check your
                         spam folder or try again.

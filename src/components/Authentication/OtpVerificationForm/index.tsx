@@ -2,6 +2,11 @@
 import React, { ChangeEvent } from "react";
 import Button from "@/common/Button";
 import { useFormik } from "formik";
+import { useSelector, useDispatch } from "react-redux";
+import { otpUser } from "@/lib/features/auth/otpslice";
+import type { AppDispatch, RootState } from '@/lib/store/store';
+import { toast, ToastContainer } from "react-toastify";
+import 'react-toastify/dist/ReactToastify.css';
 
 interface OtpVerificationFormProps {
     onNext: () => void;
@@ -12,6 +17,9 @@ interface FormValues {
 }
 
 const OtpVerificationForm: React.FC<OtpVerificationFormProps> = ({ onNext }) => {
+
+    const dispatch = useDispatch<AppDispatch>();
+    const { error } = useSelector((state: RootState) => state.otp);
 
     const formik = useFormik({
         initialValues: {
@@ -24,19 +32,45 @@ const OtpVerificationForm: React.FC<OtpVerificationFormProps> = ({ onNext }) => 
             }
             return errors;
         },
-        onSubmit: async (values, { setSubmitting, setErrors }) => {
+        onSubmit: async (values, { resetForm, setSubmitting, setFieldError }) => {
             const otpString = values.otp.join("");
 
-            const isValidOtp = await validateOtp(otpString);
-            if (isValidOtp) {
-                onNext();
-            } else {
-                setErrors({ otp: "Invalid OTP. Please try again." });
-                resetOtpInputs();
+            const storedEmail = typeof window !== "undefined" ? localStorage.getItem("userEmail") : null;
+
+            if (!storedEmail) {
+                setFieldError("otp", "Email not found. Please try again.");
+                return;
             }
-            setSubmitting(false);
+
+            try {
+                const resultAction = await dispatch(
+                    otpUser({ email: storedEmail, otp: Number(otpString) })
+                );
+                if (otpUser.fulfilled.match(resultAction)) {
+                    const message = resultAction.payload?.message;
+                    toast.success(message, {
+                        onClose: () => {
+                            onNext();
+                        },
+                    });
+                    resetForm();
+                } else if (otpUser.rejected.match(resultAction)) {
+                    const errorMessage = resultAction.payload as string;
+                    toast.error(errorMessage);
+                    setFieldError("otp", (resultAction.payload as string) || "Invalid OTP.");
+                    resetOtpInputs();
+                }
+            } catch (error) {
+                console.error("Unexpected error:", error);
+                setFieldError("otp", "An unexpected error occurred.");
+                resetOtpInputs();
+            } finally {
+                setSubmitting(false);
+            }
         },
     });
+
+
 
     // Handle OTP input change
     const handleOtpChange = (e: ChangeEvent<HTMLInputElement>, index: number) => {
@@ -46,7 +80,6 @@ const OtpVerificationForm: React.FC<OtpVerificationFormProps> = ({ onNext }) => 
             const newOtp = [...formik.values.otp];
             newOtp[index] = value;
             formik.setFieldValue("otp", newOtp);
-
             // Move to next input field
             if (value && index < newOtp.length - 1) {
                 (document.getElementById(`otp-input-${index + 1}`) as HTMLInputElement)?.focus();
@@ -72,18 +105,13 @@ const OtpVerificationForm: React.FC<OtpVerificationFormProps> = ({ onNext }) => 
     // Resend OTP function
     const handleResendOtp = () => {
         console.log("Resending OTP...");
-        resetOtpInputs(); // Clear the OTP inputs
+        resetOtpInputs();
         formik.setErrors({});
-    };
-
-    // Mock function for OTP validation (replace with your API call)
-    const validateOtp = async (otp: string) => {
-        await new Promise((resolve) => setTimeout(resolve, 1000));
-        return otp === "1234";
     };
 
     return (
         <form onSubmit={formik.handleSubmit} className="flex flex-col justify-between h-[37.8rem]">
+            <ToastContainer position="top-right" autoClose={3000} />
             <div className="px-10 xl:px-12 space-y-5">
                 <div className="flex flex-col gap-4">
                     <h2 className="text-[#012A50] font-extrabold text-[40px] font-plusjakarta">SailAway Charters</h2>
@@ -94,6 +122,7 @@ const OtpVerificationForm: React.FC<OtpVerificationFormProps> = ({ onNext }) => 
                     <p className="text-[14px] font-normal text-[#888888] font-plusjakarta">
                         Enter the one-time password (OTP) sent to your email to complete your verification. This ensures a secure and seamless experience on our platform.
                     </p>
+                    {error && <p className="text-[#FF4234] text-sm">{error}</p>}
                 </div>
                 {formik.errors.otp && <p className="text-[#FF4234] text-center">{formik.errors.otp}</p>}
                 <label htmlFor="" className="text-[#012A50] font-plusjakarta font-bold text-[14px] mb-[15px] block">Enter OTP</label>
@@ -112,7 +141,7 @@ const OtpVerificationForm: React.FC<OtpVerificationFormProps> = ({ onNext }) => 
                                 className={`w-11 h-11 sm:w-[46px] sm:h-[46px] text-center text-3xl shadow-lg text-[#1E1E1E] font-medium border rounded-lg outline-none font-plusjakarta ${formik.errors.otp ? "border-[#FF4234]" : "border-[#E7E7E7]"
                                     }`}
                                 style={{ boxShadow: "0px 1px 2px 0px #1018280D" }}
-                                autoFocus={index === 0} // Focus on the first input
+                                autoFocus={index === 0}
                             />
                         ))}
                     </div>
@@ -126,7 +155,7 @@ const OtpVerificationForm: React.FC<OtpVerificationFormProps> = ({ onNext }) => 
                 <div className="flex flex-col gap-3">
                     <Button
                         type="submit"
-                        className={`w-full ${formik.isSubmitting ? "bg-[#009AFF]" : "bg-[#001B48]"}`}
+                        className={`w-full ${formik.isSubmitting ? "bg-[#C3974C]" : "bg-[#001B48]"}`}
                         disabled={formik.isSubmitting}
                     >
                         {formik.isSubmitting ? "Sending..." : "Next"}

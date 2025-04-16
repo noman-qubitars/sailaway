@@ -5,12 +5,20 @@ import Button from "@/common/Button";
 import Lock from "@/icons/Lock";
 import { useFormik } from "formik";
 import * as Yup from "yup";
+import { useSelector, useDispatch } from "react-redux";
+import { resetUser } from "@/lib/features/auth/resetslice";
+import type { AppDispatch, RootState } from '@/lib/store/store';
+import { toast, ToastContainer } from "react-toastify";
+import 'react-toastify/dist/ReactToastify.css';
 
 interface ResetPasswordFormProps {
     onNext: () => void;
 }
 
 const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({ onNext }) => {
+
+    const dispatch = useDispatch<AppDispatch>();
+    const { error } = useSelector((state: RootState) => state.otp);
 
     const validationSchema = Yup.object({
         password: Yup.string()
@@ -29,14 +37,46 @@ const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({ onNext }) => {
             password: "",
             confirmPassword: "",
         },
-        validationSchema: validationSchema,
-        onSubmit: () => {
-            onNext();
+        validationSchema,
+        onSubmit: async (values, { resetForm, setSubmitting, setFieldError }) => {
+
+            const storedEmail = typeof window !== "undefined" ? localStorage.getItem("userEmail") : null;
+            if (!storedEmail) {
+                setFieldError("password", "Email not found. Please try again.");
+                setSubmitting(false);
+                return;
+            }
+            try {
+                const resultAction = await dispatch(resetUser({
+                    email: storedEmail,
+                    password: values.password
+                }));
+
+                if (resetUser.fulfilled.match(resultAction)) {
+                    const message = resultAction.payload?.message;
+                    toast.success(message, {
+                        onClose: () => {
+                            onNext();
+                        },
+                    });
+                    resetForm();
+                    localStorage.removeItem("userEmail");
+                } else if (resetUser.rejected.match(resultAction)) {
+                    const errorMessage = resultAction.payload as string;
+                    toast.error(errorMessage);
+                }
+            } catch (error) {
+                console.error("Login error:", error);
+                setFieldError("password", "An unexpected error occurred");
+            } finally {
+                setSubmitting(false);
+            }
         },
     });
 
     return (
         <form onSubmit={formik.handleSubmit} className="flex flex-col justify-between h-[37.8rem]">
+            <ToastContainer position="top-right" autoClose={3000} />
             <div className="px-10 xl:px-12 space-y-6">
                 <div className="space-y-3">
                     <h2 className="text-[#012A50] font-extrabold text-[40px] font-plusjakarta">SailAway Charters</h2>
@@ -47,6 +87,7 @@ const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({ onNext }) => {
                     <p className="text-[14px] font-medium text-[#888888] font-plusjakarta">
                         Enter your new password below to reset your access. Make sure it&apos;s strong and secure for a smooth sailing experience.
                     </p>
+                    {error && <p className="text-[#FF4234] text-sm">{error}</p>}
                 </div>
                 <div className="space-y-6">
                     <label htmlFor="" className="text-[#012A50] font-plusjakarta font-bold text-[14px] mb-[12px] block">Enter New Password</label>
@@ -78,7 +119,13 @@ const ResetPasswordForm: React.FC<ResetPasswordFormProps> = ({ onNext }) => {
                         {formik.touched.confirmPassword && formik.errors.confirmPassword && (<p className="text-[#FF4234] text-sm">{formik.errors.confirmPassword}</p>)}
                     </div>
                 </div>
-                <Button type="submit">Reset Password</Button>
+                <Button
+                    type="submit"
+                    className={`w-full ${formik.isSubmitting ? "bg-[#C3974C]" : "bg-[#001B48]"}`}
+                    disabled={formik.isSubmitting}
+                >
+                    {formik.isSubmitting ? "Loading..." : "Reset Password"}
+                </Button>
             </div>
             <div className="flex justify-center">
                 <button

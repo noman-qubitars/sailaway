@@ -9,8 +9,11 @@ import Lock from "@/icons/Lock";
 import { useFormik } from "formik";
 import * as Yup from "yup";
 import { useSelector, useDispatch } from "react-redux";
-import { signupUser } from "@/lib/features/auth/signup/signupslice";
+import { signupUser } from "@/lib/features/auth/signupslice";
 import type { AppDispatch, RootState } from '@/lib/store/store';
+import { toast, ToastContainer } from "react-toastify";
+import 'react-toastify/dist/ReactToastify.css';
+import { useEffect } from "react";
 
 interface SignupFormProps {
     onSignin: () => void;
@@ -19,7 +22,7 @@ interface SignupFormProps {
 const SignupForm: React.FC<SignupFormProps> = ({ onSignin }) => {
 
     const dispatch = useDispatch<AppDispatch>();
-    const { error } = useSelector((state: RootState) => state.signup);
+    const { error, user } = useSelector((state: RootState) => state.signup);
 
     const validationSchema = Yup.object({
         firstName: Yup.string()
@@ -50,15 +53,23 @@ const SignupForm: React.FC<SignupFormProps> = ({ onSignin }) => {
         onSubmit: async (values, { resetForm, setSubmitting, setFieldError }) => {
             try {
                 const resultAction = await dispatch(signupUser({
-                    firstName: values. firstName,
+                    firstName: values.firstName,
                     lastName: values.lastName,
                     email: values.email,
                     password: values.password
                 }));
 
                 if (signupUser.fulfilled.match(resultAction)) {
+                    const message = resultAction.payload?.message;
+                    toast.success(message, {
+                        onClose: () => {
+                            onSignin(); 
+                        },
+                    });
                     resetForm();
-                    onSignin();
+                } else if (signupUser.rejected.match(resultAction)) {
+                    const errorMessage = resultAction.payload as string;
+                    toast.error(errorMessage);
                 }
             } catch (error) {
                 console.error("Login error:", error);
@@ -69,8 +80,11 @@ const SignupForm: React.FC<SignupFormProps> = ({ onSignin }) => {
         },
     });
 
+
+    
     return (
         <form onSubmit={formik.handleSubmit} className="flex flex-col justify-between h-[37.8rem] overflow-y-auto custom-scrollbar">
+            <ToastContainer position="top-right" autoClose={3000} />
             <div className="px-10 xl:px-12 space-y-2">
                 <div className="space-y-1">
                     <h2 className="text-[#012A50] font-extrabold text-[40px] font-plusjakarta">SailAway Charters</h2>
@@ -146,9 +160,9 @@ const SignupForm: React.FC<SignupFormProps> = ({ onSignin }) => {
                     </span>
                 </label>
                 <Button type="submit"
-                className={`w-full ${formik.isSubmitting ? "bg-[#C3974C]" : "bg-[#001B48]"}`}
-                disabled={formik.isSubmitting}>
-                {formik.isSubmitting ? "Loading..." : "Create Account"}
+                    className={`w-full ${formik.isSubmitting ? "bg-[#C3974C]" : "bg-[#001B48]"}`}
+                    disabled={formik.isSubmitting}>
+                    {formik.isSubmitting ? "Loading..." : "Create Account"}
                 </Button>
                 <div className="flex justify-between items-center gap-3">
                     <div className="bg-[#1E1E1E] w-full h-[0.2rem] rounded-lg" />

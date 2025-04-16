@@ -10,8 +10,6 @@ interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
 
 const Input: React.FC<InputProps> = ({ icon, className, type, error = false, ...props }) => {
   const [showPassword, setShowPassword] = useState(false);
-
-  // Toggle password visibility
   const togglePasswordVisibility = () => setShowPassword(!showPassword);
 
   return (
@@ -27,7 +25,7 @@ const Input: React.FC<InputProps> = ({ icon, className, type, error = false, ...
           type === "file" ? "file-input" : ""
         } bg-white w-full h-full outline-0 text-sm 2xl:text-base 3xl:text-lg text-[#1E1E1E] placeholder:text-[#6D6D6D]  ${className}`}
         {...props}
-        type={type === "password" && showPassword ? "text" : type} // Toggle between text/password
+        type={type === "password" && showPassword ? "text" : type}
       />
 
       {type === "password" && (

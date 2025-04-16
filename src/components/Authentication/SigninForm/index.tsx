@@ -9,8 +9,10 @@ import Lock from "@/icons/Lock";
 import Button from "@/common/Button";
 import GoogleButton from "@/common/GoogleButton";
 import { useSelector, useDispatch } from "react-redux";
-import { signinUser } from "@/lib/features/auth/signin/signinslice";
+import { signinUser } from "@/lib/features/auth/signinslice";
 import type { AppDispatch, RootState } from '@/lib/store/store';
+import { toast, ToastContainer } from "react-toastify";
+import 'react-toastify/dist/ReactToastify.css';
 
 interface SigninFormProps {
     onForget: () => void;
@@ -48,12 +50,21 @@ const SigninForm: React.FC<SigninFormProps> = ({ onForget, onSignup }) => {
                 }));
 
                 if (signinUser.fulfilled.match(resultAction)) {
-                    resetForm();
-                    router.push("/exploremore");
+                    const message = resultAction.payload?.message;
+                    toast.success(message, {
+                        onClose: () => {
+                            router.push("/exploremore");
+                        },
+                    });
+                    resetForm();                    
+                } else if (signinUser.rejected.match(resultAction)) {
+                    const errorMessage = resultAction.payload as string;
+                    toast.error(errorMessage);
                 }
             } catch (error) {
                 console.error("Login error:", error);
                 setFieldError("password", "An unexpected error occurred");
+
             } finally {
                 setSubmitting(false);
             }
@@ -62,6 +73,7 @@ const SigninForm: React.FC<SigninFormProps> = ({ onForget, onSignup }) => {
 
     return (
         <form onSubmit={formik.handleSubmit} className="flex flex-col justify-between h-[37.8rem]">
+            <ToastContainer position="top-right" autoClose={3000} />
             <div className="px-10 xl:px-12 space-y-1">
                 <h2 className="text-[#012A50] font-extrabold text-[40px] font-plusjakarta">SailAway Charters</h2>
                 <h2 className="text-[#1E1E1E] text-[19px] font-bold font-plusjakarta">Anchor Your Dreams</h2>

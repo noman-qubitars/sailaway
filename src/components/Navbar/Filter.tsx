@@ -40,6 +40,8 @@ const Filter: React.FC = () => {
   });
   const [selectedCheckboxes, setSelectedCheckboxes] = useState<{ [key: number]: string[] }>({});
   const [predictions, setPredictions] = useState<Prediction[]>([]);
+  const [loading, setLoading] = useState(false);
+
 
 
   type GuestType = "Adults" | "Children";
@@ -109,7 +111,7 @@ const Filter: React.FC = () => {
       }));
       return;
     }
-  
+
     if (
       typeof description === "string" &&
       typeof placeId === "string" &&
@@ -119,13 +121,13 @@ const Filter: React.FC = () => {
       const firstWord = description.split(',')[0].trim();
       setSelectedValues((prev) => ({
         ...prev,
-        [itemId]: { 
-          display: firstWord,  
+        [itemId]: {
+          display: firstWord,
           fullDisplay: description,
-          placeId 
+          placeId
         },
       }));
-  
+
       setSelectedIndex((prev) => ({
         ...prev,
         [itemId]: index,
@@ -153,17 +155,32 @@ const Filter: React.FC = () => {
   };
 
   useEffect(() => {
-    if (!searchQuery) return;
-    const fetchPredictions = debounce(async () => {
+  if (!searchQuery) {
+    setPredictions([]);
+    return;
+  }
+
+  const fetchPredictions = debounce(async () => {
+    setLoading(true);
+    try {
       const predictions = await autocomplete(searchQuery);
       const validPredictions = predictions.filter(
         (prediction) => prediction.place_id !== undefined
       );
       setPredictions(validPredictions as Prediction[]);
-    }, 300);
-    fetchPredictions();
-    return () => fetchPredictions.cancel();
-  }, [searchQuery]);
+    } catch (error) {
+      console.error("Failed to fetch predictions:", error);
+      setPredictions([]);
+    } finally {
+      setLoading(false);
+    }
+  }, 300);
+
+  fetchPredictions();
+
+  return () => fetchPredictions.cancel();
+}, [searchQuery]);
+
 
 
   const widthMap: Record<number, string> = {
@@ -260,24 +277,33 @@ const Filter: React.FC = () => {
                     </div>
                   </div>
                   <h2 className="mt-[11px] text-[#012A50] font-plusjakarta font-bold text-[13px]">Most popular searches</h2>
-                  <ul className="mt-[11px]">
-                    {predictions.map((prediction, idx) => (
-                      <li
-                        key={prediction.place_id}
-                        onClick={() => handleSelect(prediction.description, prediction.place_id, idx, item.id)}
-                        className={`cursor-pointer font-plusjakarta font-semibold text-[13px] hover:bg-[#012A50] hover:text-white text-[#1E1E1E] mb-1.5 last:mb-0 ${selectedValues[item.id]?.placeId === prediction.place_id
-                          ? 'bg-[#012A50] text-white'
-                          : ''
-                          }`}
-                      >
-                        {prediction.description}
-                      </li>
-                    ))}
-                  </ul>
-                  {predictions.length === 0 && searchQuery && (
-                    <p className="font-plusjakarta font-semibold text-[13px] text-[#1E1E1E]">
-                      No locations found
-                    </p>
+                  {searchQuery && (
+                    <div className="mt-[11px]">
+                      {loading ? (
+                        <div className="flex items-center justify-center py-2">
+                          <div className="w-5 h-5 border-2 border-t-transparent border-[#012A50] rounded-full animate-spin" />
+                        </div>
+                      ) : predictions.length === 0 ? (
+                        <p className="font-plusjakarta font-semibold text-[13px] text-[#1E1E1E]">
+                          No locations found
+                        </p>
+                      ) : (
+                        <ul>
+                          {predictions.map((prediction, idx) => (
+                            <li
+                              key={prediction.place_id}
+                              onClick={() => handleSelect(prediction.description, prediction.place_id, idx, item.id)}
+                              className={`cursor-pointer font-plusjakarta font-semibold text-[13px] hover:bg-[#012A50] hover:text-white text-[#1E1E1E] mb-1.5 last:mb-0 ${selectedValues[item.id]?.placeId === prediction.place_id
+                                  ? 'bg-[#012A50] text-white'
+                                  : ''
+                                }`}
+                            >
+                              {prediction.description}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
                   )}
                 </div>
               )}

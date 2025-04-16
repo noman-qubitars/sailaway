@@ -1,12 +1,18 @@
 import { configureStore } from "@reduxjs/toolkit";
-import SignupReducer from "@/lib/features/auth/signup/signupslice";
-import SigninReducer from "@/lib/features/auth/signin/signinslice"
+import SignupReducer from "@/lib/features/auth/signupslice";
+import SigninReducer from "@/lib/features/auth/signinslice";
+import ForgetReducer from "@/lib/features/auth/forgetslice";
+import OtpReducer from "@/lib/features/auth/otpslice";
+import ResetReducer from "@/lib/features/auth/resetslice";
 
 export const makeStore = () => {
   return configureStore({
     reducer: {
       signup: SignupReducer,
       signin: SigninReducer,
+      forget: ForgetReducer,
+      otp: OtpReducer,
+      reset: ResetReducer,
     },
     middleware: (getDefaultMiddleware) =>
       getDefaultMiddleware({
