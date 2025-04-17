@@ -138,6 +138,7 @@ const OtpVerificationForm: React.FC<OtpVerificationFormProps> = ({ onNext, conte
             }
         } catch (error) {
             toast.error("Something went wrong while resending OTP.");
+            console.log(error);
         }
     };
 
