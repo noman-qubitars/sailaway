@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import Input from "@/common/Input";
 import { useFormik } from "formik";
 import * as Yup from "yup";
@@ -21,7 +20,6 @@ interface SigninFormProps {
 }
 
 const SigninForm: React.FC<SigninFormProps> = ({ onForget, onSignup, onSuccess }) => {
-    const router = useRouter();
     const dispatch = useDispatch<AppDispatch>();
     const { error } = useSelector((state: RootState) => state.signin);
 
