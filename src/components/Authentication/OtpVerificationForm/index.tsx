@@ -1,25 +1,28 @@
 "use client";
-import React, { ChangeEvent } from "react";
+import React, { ChangeEvent, useState, useEffect } from "react";
 import Button from "@/common/Button";
 import { useFormik } from "formik";
 import { useSelector, useDispatch } from "react-redux";
 import { otpUser } from "@/lib/features/auth/otpslice";
+import { forgetUser } from "@/lib/features/auth/forgetslice";
 import type { AppDispatch, RootState } from '@/lib/store/store';
 import { toast, ToastContainer } from "react-toastify";
 import 'react-toastify/dist/ReactToastify.css';
 
 interface OtpVerificationFormProps {
     onNext: () => void;
+    context: "signup" | "forget";
 }
 
 interface FormValues {
     otp: string[];
 }
 
-const OtpVerificationForm: React.FC<OtpVerificationFormProps> = ({ onNext }) => {
+const OtpVerificationForm: React.FC<OtpVerificationFormProps> = ({ onNext, context }) => {
 
     const dispatch = useDispatch<AppDispatch>();
     const { error } = useSelector((state: RootState) => state.otp);
+    const [resendTimer, setResendTimer] = useState(0);
 
     const formik = useFormik({
         initialValues: {
@@ -44,13 +47,17 @@ const OtpVerificationForm: React.FC<OtpVerificationFormProps> = ({ onNext }) => 
 
             try {
                 const resultAction = await dispatch(
-                    otpUser({ email: storedEmail, otp: Number(otpString) })
+                    otpUser({ email: storedEmail, otp: Number(otpString), mode: context === "signup" ? "signup" : "forget" })
                 );
                 if (otpUser.fulfilled.match(resultAction)) {
                     const message = resultAction.payload?.message;
                     toast.success(message, {
                         onClose: () => {
-                            onNext();
+                            if (context === "signup") {
+                                onNext();
+                            } else {
+                                onNext();
+                            }
                         },
                     });
                     resetForm();
@@ -70,17 +77,23 @@ const OtpVerificationForm: React.FC<OtpVerificationFormProps> = ({ onNext }) => 
         },
     });
 
-
+    useEffect(() => {
+        let interval: NodeJS.Timeout;
+        if (resendTimer > 0) {
+            interval = setInterval(() => {
+                setResendTimer((prev) => prev - 1);
+            }, 1000);
+        }
+        return () => clearInterval(interval);
+    }, [resendTimer]);
 
     // Handle OTP input change
     const handleOtpChange = (e: ChangeEvent<HTMLInputElement>, index: number) => {
         const value = e.target.value;
-        // Allow only one character input
         if (value.length <= 1 && /^[0-9]*$/.test(value)) {
             const newOtp = [...formik.values.otp];
             newOtp[index] = value;
             formik.setFieldValue("otp", newOtp);
-            // Move to next input field
             if (value && index < newOtp.length - 1) {
                 (document.getElementById(`otp-input-${index + 1}`) as HTMLInputElement)?.focus();
             }
@@ -103,10 +116,29 @@ const OtpVerificationForm: React.FC<OtpVerificationFormProps> = ({ onNext }) => 
     };
 
     // Resend OTP function
-    const handleResendOtp = () => {
-        console.log("Resending OTP...");
-        resetOtpInputs();
-        formik.setErrors({});
+    const handleResendOtp = async () => {
+        const storedEmail = typeof window !== "undefined" ? localStorage.getItem("userEmail") : null;
+        if (!storedEmail) {
+            toast.error("Email not found. Please go back and enter email again.");
+            return;
+        }
+        try {
+            setResendTimer(120);
+            resetOtpInputs();
+            formik.setErrors({});
+
+            const resultAction = await dispatch(forgetUser({ email: storedEmail }));
+
+            if (forgetUser.fulfilled.match(resultAction)) {
+                const message = resultAction.payload?.message;
+                toast.success(message);
+            } else if (forgetUser.rejected.match(resultAction)) {
+                const errorMessage = resultAction.payload as string;
+                toast.error(errorMessage);
+            }
+        } catch (error) {
+            toast.error("Something went wrong while resending OTP.");
+        }
     };
 
     return (
@@ -147,8 +179,11 @@ const OtpVerificationForm: React.FC<OtpVerificationFormProps> = ({ onNext }) => 
                     </div>
                     <p className="text-center text-[14px] font-semibold text-[#B0B0B0] font-plusjakarta">
                         Didn&apos;t receive OTP?{" "}{" "}
-                        <button type="button" onClick={handleResendOtp} className="text-[#009AFF] underline cursor-pointer">
-                            Resend OTP
+                        <button type="button" onClick={handleResendOtp}
+                            className={`${resendTimer > 0 ? "cursor-not-allowed text-[#1E1E1E]" : "underline cursor-pointer text-[#009AFF]"}`}
+                            disabled={resendTimer > 0}
+                        >
+                            {resendTimer > 0 ? `Resend OTP in ${resendTimer}s` : "Resend OTP"}
                         </button>{" "}
                     </p>
                 </div>

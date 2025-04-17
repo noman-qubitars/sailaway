@@ -14,6 +14,11 @@ export const MenuItems: MenuItem[] = [
   { id: 3, label: "Help Center", href: "#" },
 ];
 
+export const MenusItems: MenuItem[] = [
+  { id: 1, label: "Help Center", href: "#" },
+  { id: 2, label: "Logout", href: "#" },
+];
+
 export interface DropdownMenuItem {
   id: number;
   icon?: IconType;

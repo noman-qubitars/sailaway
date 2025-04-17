@@ -17,9 +17,10 @@ import 'react-toastify/dist/ReactToastify.css';
 interface SigninFormProps {
     onForget: () => void;
     onSignup: () => void;
+    onSuccess: () => void;
 }
 
-const SigninForm: React.FC<SigninFormProps> = ({ onForget, onSignup }) => {
+const SigninForm: React.FC<SigninFormProps> = ({ onForget, onSignup, onSuccess }) => {
     const router = useRouter();
     const dispatch = useDispatch<AppDispatch>();
     const { error } = useSelector((state: RootState) => state.signin);
@@ -53,12 +54,14 @@ const SigninForm: React.FC<SigninFormProps> = ({ onForget, onSignup }) => {
                     const message = resultAction.payload?.message;
                     toast.success(message, {
                         onClose: () => {
-                            router.push("/exploremore");
+                            onSuccess(); 
                         },
                     });
-                    resetForm();                    
+                    resetForm();        
                 } else if (signinUser.rejected.match(resultAction)) {
-                    const errorMessage = resultAction.payload as string;
+                    const errorPayload = resultAction.payload as { error: { message: string } };
+                    const errorMessage = errorPayload?.error?.message || "Something went wrong.";
+                    console.log(errorMessage, "testing")
                     toast.error(errorMessage);
                 }
             } catch (error) {

@@ -4,6 +4,7 @@ import SigninReducer from "@/lib/features/auth/signinslice";
 import ForgetReducer from "@/lib/features/auth/forgetslice";
 import OtpReducer from "@/lib/features/auth/otpslice";
 import ResetReducer from "@/lib/features/auth/resetslice";
+import YachtReducer from "@/lib/features/data/yachtslice";
 
 export const makeStore = () => {
   return configureStore({
@@ -13,6 +14,7 @@ export const makeStore = () => {
       forget: ForgetReducer,
       otp: OtpReducer,
       reset: ResetReducer,
+      yacht: YachtReducer,
     },
     middleware: (getDefaultMiddleware) =>
       getDefaultMiddleware({

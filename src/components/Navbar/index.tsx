@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { HiOutlineMenu } from "react-icons/hi";
-import { MenuItems, NavbarData } from "@/data/Navbar";
+import { MenuItems, NavbarData, MenusItems } from "@/data/Navbar";
 import Filter from "./Filter";
 import { IoSearch } from "react-icons/io5";
 import SigninForm from "../Authentication/SigninForm";
@@ -20,9 +20,13 @@ const Navbar = () => {
     const [scrolled, setScrolled] = useState(false);
     const [isOpen, setIsOpen] = useState(false);
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [authView, setAuthView] = useState<"signin" | "signup" | "forget" | "otp" | "reset" | "resetdone">("signin");
+    const [authState, setAuthState] = useState<{
+        view: "signin" | "signup" | "forget" | "otp" | "reset" | "resetdone";
+        context?: "signup" | "forget";
+    }>({ view: "signin" });
     const dropdownRef = useRef<HTMLDivElement>(null);
     const [showFilterContent, setShowFilterContent] = useState(false);
+    const [isAuthenticated, setIsAuthenticated] = useState(false);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -51,15 +55,25 @@ const Navbar = () => {
         };
     }, []);
 
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+        setIsAuthenticated(!!token);
+    }, []);
+
     const handleMenuClick = (label: string) => {
+        if (label === "Logout") {
+            localStorage.removeItem("token");
+            localStorage.removeItem("user");
+            setIsAuthenticated(false); 
+        }
         if (label === "Sign in") {
-            setAuthView("signin");
+            setAuthState({ view: "signin" });
             setIsModalOpen(true);
         } else if (label === "Sign up") {
-            setAuthView("signup");
+            setAuthState({ view: "signup" });
             setIsModalOpen(true);
         }
-        setIsOpen(false); // close dropdown
+        setIsOpen(false);
     };
 
     useEffect(() => {
@@ -149,13 +163,17 @@ const Navbar = () => {
                             onClick={() => setIsOpen(!isOpen)}
                         >
                             <HiOutlineMenu className="text-[#7B7B7B] cursor-pointer" />
-                            <Image src="/images/avator.svg" alt="avatar" width={28} height={28} />
+                            {isAuthenticated ? (
+                                <Image src="/images/avator.svg" alt="avatar" width={28} height={28} />
+                            ) : (
+                                <Image src="/images/avator-one.svg" alt="avatar" width={28} height={28} />
+                            )}
                             {isOpen && (
                                 <div
                                     ref={dropdownRef}
                                     className="absolute boxshadow-btn-one right-0 top-12 py-[5px] px-[4px] w-[162px] border border-[#E7E7E7] bg-white shadow-lg rounded-lg overflow-hidden"
                                 >
-                                    {MenuItems.map((item) => (
+                                    {(isAuthenticated ? MenusItems : MenuItems).map((item) => (
                                         <Link
                                             key={item.id}
                                             href=""
@@ -207,23 +225,53 @@ const Navbar = () => {
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#A7A7A7]/50 bg-opacity-50">
                     <div className="bg-white rounded-xl w-[500px] sm:w-[500px] xl:w-[1100px] flex gap-6 p-6 relative shadow-xl animate-fadeIn">
                         <div className="w-[770px]">
-                            {authView === "signin" && (
-                                <SigninForm onForget={() => setAuthView("forget")} onSignup={() => setAuthView("signup")} />
+                            {authState.view === "signin" && (
+                                <SigninForm
+                                    onForget={() => setAuthState({ view: "forget" })}
+                                    onSignup={() => setAuthState({ view: "signup" })}
+                                    onSuccess={() => {
+                                        setIsModalOpen(false);      
+                                        setIsAuthenticated(true); 
+                                      }}
+                                />
                             )}
-                            {authView === "forget" && (
-                                <ForgetPasswordForm onNext={() => setAuthView("otp")} onSignup={() => setAuthView("signup")} />
+
+                            {authState.view === "forget" && (
+                                <ForgetPasswordForm
+                                    onNext={() => setAuthState({ view: "otp", context: "forget" })}
+                                    onSignup={() => setAuthState({ view: "signup" })}
+                                />
                             )}
-                            {authView === "otp" && (
-                                <OtpVerificationForm onNext={() => setAuthView("reset")} />
+
+                            {authState.view === "otp" && (
+                                <OtpVerificationForm
+                                    context={authState.context ?? "signup"}
+                                    onNext={() =>
+                                        setAuthState({
+                                            view: authState.context === "signup" ? "signin" : "reset",
+                                        })
+                                    }
+                                />
                             )}
-                            {authView === "reset" && (
-                                <ResetPasswordForm onNext={() => setAuthView("resetdone")} />
+                            {authState.view === "reset" && (
+                                <ResetPasswordForm
+                                    onNext={() => setAuthState({ view: "resetdone" })}
+                                />
                             )}
-                            {authView === "resetdone" && (
-                                <ResetPasswordDoneForm onNext={() => setAuthView("signin")} />
+
+                            {authState.view === "resetdone" && (
+                                <ResetPasswordDoneForm
+                                    onNext={() => setAuthState({ view: "signin" })}
+                                />
                             )}
-                            {authView === "signup" && <SignupForm onSignin={() => setAuthView("signin")} />}
-                            <IoClose className="text-[#1C274C] text-[24px] cursor-pointer absolute right-5 top-4 block xl:hidden"  onClick={() => setIsModalOpen(false)} />
+
+                            {authState.view === "signup" && (
+                                <SignupForm
+                                    onSignin={() => setAuthState({ view: "otp", context: "signup" })}
+                                    onNext={() => setAuthState({ view: "signin" })}
+                                />
+                            )}
+                            <IoClose className="text-[#1C274C] text-[24px] cursor-pointer absolute right-5 top-4 block xl:hidden" onClick={() => setIsModalOpen(false)} />
                         </div>
                         <div className="hidden xl:block">
                             <SailAwayCard onClose={() => setIsModalOpen(false)} />

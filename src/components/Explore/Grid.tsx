@@ -1,30 +1,43 @@
 "use client";
 
-import { useState, useRef } from "react";
-import { BodyData } from "@/data/Explore";
-import { useRouter } from 'next/navigation'
+import { useState, useRef, useEffect } from "react";
+// import { useRouter } from 'next/navigation'
 import Image from "next/image";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { FaRegHeart, FaHeart } from "react-icons/fa";
+import { useSelector, useDispatch } from "react-redux";
+import { yachtData } from "@/lib/features/data/yachtslice";
+import type { RootState, AppDispatch } from '@/lib/store/store';
+import { CiCalendar, CiLocationOn } from "react-icons/ci";
+
 
 const Grid = () => {
 
+    const dispatch = useDispatch<AppDispatch>();
+    const { yachts, loading, hasFetched } = useSelector((state: RootState) => state.yacht);
     const [favorites, setFavorites] = useState<Record<number, Record<number, boolean>>>({});
     const [activeSlide, setActiveSlide] = useState(0);
     const sliderRef = useRef<InstanceType<typeof Slider> | null>(null);
-    const router = useRouter();
+    // const router = useRouter();
 
-    const toggleFavorite = (itemId: number, imgIndex: number) => {
+    useEffect(() => {
+        if (!hasFetched) {
+            dispatch(yachtData());
+        }
+    }, [dispatch, hasFetched]);
+
+    const toggleFavorite = (groupIndex: number, yachtIndex: number) => {
         setFavorites((prev) => ({
             ...prev,
-            [itemId]: {
-                ...(prev[itemId] || {}),
-                [imgIndex]: !prev[itemId]?.[imgIndex] || false,
+            [groupIndex]: {
+                ...(prev[groupIndex] || {}),
+                [yachtIndex]: !prev[groupIndex]?.[yachtIndex] || false,
             },
         }));
     };
+
 
     const settings = {
         dots: false,
@@ -38,106 +51,169 @@ const Grid = () => {
         afterChange: (index: number) => setActiveSlide(index),
     };
 
-    const handleNavigate = (id: number | string) => {
-        router.push(`/detail/${id}`);
-    };
+    // const handleNavigate = (id: number | string) => {
+    //     router.push(`/detail/${id}`);
+    // };
 
     return (
-        <div className="grid grid-cols-3 gap-3 mt-[12px]">
-            {BodyData.map((item, index) => (
-                <div key={index} className="bg-white rounded-lg shadow-md overflow-hidden h-[28.4rem] cursor-pointer border border-[#CECECE]" onClick={() => handleNavigate(item.id)}>
-                    <div className="relative">
-                        <Slider ref={sliderRef} {...settings}>
-                            {item.image?.map((imgSrc, index) => (
-                                <div key={index} className="relative">
-                                    <Image
-                                        src={imgSrc}
-                                        alt={item.label as string}
-                                        width={344}
-                                        height={258}
-                                    />
-                                    <div className="flex flex-col gap-2 absolute right-4 top-[6rem]">
-                                        {item.image?.map((_, idx) => (
-                                            <button
-                                                key={idx}
-                                                className={`w-[3px] h-[24px] cursor-pointer rounded-md bg-[#B0B0B0] ${idx === activeSlide ? "bg-white" : ""}`}
-                                                onClick={() => sliderRef.current?.slickGoTo(idx)}
-                                            ></button>
-                                        ))}
+        <>
+            {loading ? (
+                <div className="flex items-center justify-center lg:h-[calc(100vh-10.1rem)]">
+                    <div className="w-10 h-10 border-3 border-t-transparent border-[#012A50] rounded-full animate-spin" />
+                </div>
+            ) : (
+                <div className="grid grid-cols-3 gap-3 mt-[12px]">
+                    {yachts.map((item, index) => (
+                        item.yacht.map((yachtItem, yachtIndex) => {
+                            const Box = [
+                                {
+                                    id: 1,
+                                    img: "/images/Home/featured-ft.svg",
+                                    label: "75 ft.",
+                                },
+                                {
+                                    id: 2,
+                                    img: "/images/Home/featured-guest.svg",
+                                    label: yachtItem?.maxPersons ? `${yachtItem.maxPersons} guests` : null,
+                                },
+                                {
+                                    id: 3,
+                                    icon: CiCalendar,
+                                    label: yachtItem?.launchedYear ?? null,
+                                },
+                            ];
+                            const Cabins = [
+                                {
+                                    id: 1,
+                                    img: "/images/Home/featured-cap.svg",
+                                    label: "With skipper",
+                                },
+                                {
+                                    id: 2,
+                                    img: "/images/Home/featured-cabin.svg",
+                                    label: yachtItem?.cabins ? `${yachtItem.cabins} guests` : null,
+                                },
+                                {
+                                    id: 3,
+                                    img: "/images/Home/featured-berth.svg",
+                                    label: yachtItem?.berthsCabin ? `${yachtItem.berthsCabin} guests` : null,
+                                }
+                            ];
+                            return (
+                                <div key={`${index}-${yachtIndex}`} className="bg-white rounded-lg shadow-md overflow-hidden cursor-pointer border border-[#CECECE]">
+                                    <div className="relative">
+                                        {yachtItem.picturesURL?.length > 1 ? (
+                                            <div className="relative">
+                                                <Slider ref={sliderRef} {...settings}>
+                                                    {yachtItem.picturesURL.map((imgSrc, index) => (
+                                                        <div key={index}>
+                                                            <Image
+                                                                src={imgSrc}
+                                                                alt={`Yacht image ${index + 1}`}
+                                                                width={300}
+                                                                height={258}
+                                                                className="w-full h-[220px] object-cover"
+                                                                priority={index === 0}
+                                                                unoptimized={true}
+                                                            />
+                                                        </div>
+                                                    ))}
+                                                </Slider>
+                                                <div className="flex flex-col gap-2 absolute right-4 top-[5rem]">
+                                                    {yachtItem.picturesURL.slice(0, 4).map((_, idx) => (
+                                                        <button
+                                                            key={idx}
+                                                            className={`w-[3px] h-[24px] cursor-pointer rounded-md bg-[#B0B0B0] ${idx === activeSlide ? "bg-white" : ""
+                                                                }`}
+                                                            onClick={() => sliderRef.current?.slickGoTo(idx)}
+                                                        ></button>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        ) : (
+                                            <div className="relative">
+                                                <Image
+                                                    src={yachtItem.picturesURL?.[0] || "/default.jpg"}
+                                                    alt="Yacht image"
+                                                    width={300}
+                                                    height={258}
+                                                    className="w-full h-[220px] object-cover"
+                                                    unoptimized={true}
+                                                />
+                                            </div>
+                                        )}
+
+                                        <div className="absolute top-2 right-2 text-[#F7F7F7]/50 text-[24px] cursor-pointer"
+                                            onClick={() => toggleFavorite(index, yachtIndex)}>
+                                            {favorites[index]?.[index] ? (
+                                                <FaHeart className="text-[#C3974C]" />
+                                            ) : (
+                                                <FaRegHeart />
+                                            )}
+                                        </div>
+                                        <div className="absolute top-[12rem] left-[0.5rem] flex py-[9px] px-[18px] bg-white rounded-md" style={{ boxShadow: "0px 4px 24px 0px #B5B5B540" }}>
+                                            {Box.map((item) => (
+                                                <div
+                                                    key={item.id}
+                                                    className="flex items-center px-2 border-r last:border-r-0 border-[#E8E8E8] py-1 rounded-md"
+                                                >
+                                                    {item.img && (
+                                                        <Image src={item.img} alt="feature icon" width={16} height={16} />
+                                                    )}
+                                                    {item.icon && <item.icon className="text-[#122B3F] text-[16px]" />}
+                                                    {item.label && (
+                                                        <span className="ml-1 font-normal text-[12px] text-[#1A2C37] font-plusjakarta">
+                                                            {item.label}
+                                                        </span>
+                                                    )}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                    <div className="pt-7 p-4">
+                                        <div className="flex justify-between items-center">
+                                            <h3 className="font-plusjakarta font-extrabold text-[19px] text-[#0061B1]">{yachtItem.name}</h3>
+                                            <div className="flex items-center">
+                                                <Image src="/images/Home/featured-star.svg" alt="star" width={10} height={10} />
+                                                <span className="ml-1 text-[#1E1E1E] font-plusjakarta font-normal text-[13px]">(4.9)</span>
+                                            </div>
+                                        </div>
+                                        <div className="flex flex-wrap gap-2 mt-[12px] items-center h-[3rem]">
+                                            {Cabins.map((item) => (
+                                                <div key={item.id} className="flex items-center">
+                                                    <Image src={item.img as string} alt="img" width={12} height={12} />
+                                                    <span className="ml-1 font-plusjakarta font-normal text-[13px] text-[#6D6D6D]">{item.label}</span>
+                                                </div>
+                                            ))}
+                                        </div>
+                                        <div className="flex items-center mt-[8px]">
+                                            <CiLocationOn className="text-[#012A50]" />
+                                            <span className="ml-1 text-[#012A50] font-plusjakarta font-extrabold text-[13px]">Monaco, French Riviera</span>
+                                        </div>
+                                        <p className="mt-[16px] text-[#3D3D3D] font-normal text-[13px] font-plusjakarta">
+                                            From
+                                        </p>
+                                        <div className="mt-1 flex items-center justify-between">
+                                            <div>
+                                                <span className="text-[#C3974C] font-plusjakarta font-extrabold text-[23px]">
+                                                €{yachtItem.seasonSpecificData?.[0]?.prices?.[0]?.price}
+                                                </span>
+                                                <span className="text-[#3D3D3D] font-plusjakarta font-normal text-[13px]">/{yachtItem.seasonSpecificData?.[0]?.prices?.[0]?.type}</span>
+                                            </div>
+                                            <button className="px-[24px] py-[8px] cursor-pointer font-plusjakarta font-extrabold text-[13px] bg-[#001B48] text-white rounded-full"
+                                            // onClick={() => handleNavigate(item.id)}
+                                            >
+                                                Detail
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
-                            ))}
-                        </Slider>
-                        {item.feature && (
-                            <div className={`absolute left-2 top-2 text-white px-[8px] py-[4px] rounded-full font-plusjakarta font-extrabold text-[11px]
-                                         ${item.feature === "Instant booking" ? "bg-[#001B48]" : "bg-[#C3974C]"}
-                                        `}>
-                                {item.feature}
-                            </div>
-                        )}
-                        <div className="absolute top-2 right-2 text-[#F7F7F7]/50 text-[24px] cursor-pointer"
-                            onClick={() => toggleFavorite(item.id, index)}>
-                            {favorites[item.id]?.[index] ? (
-                                <FaHeart className="text-[#C3974C]" />
-                            ) : (
-                                <FaRegHeart />
-                            )}
-                        </div>
-                        <div className="absolute top-[12rem] left-[0.5rem] flex py-[9px] px-[18px] bg-white rounded-md" style={{ boxShadow: "0px 4px 24px 0px #B5B5B540" }}>
-                            {item.arrayft?.map((ft) => (
-                                <div
-                                    key={ft.id}
-                                    className="flex items-center px-2 border-r last:border-r-0 border-[#E8E8E8] py-1 rounded-md"
-                                >
-                                    {ft.img && (
-                                        <Image src={ft.img} alt={ft.label as string} width={16} height={16} />
-                                    )}
-                                    {ft.icon && <ft.icon className="text-[#122B3F] text-[16px]" />}
-                                    <span className="ml-1 font-normal text-[12px] text-[#1A2C37] font-plusjakarta">{ft.label}</span>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                    <div className="pt-7 p-4">
-                        <div className="flex justify-between items-center">
-                            <h3 className="font-plusjakarta font-extrabold text-[19px] text-[#0061B1]">{item.label}</h3>
-                            <div className="flex items-center">
-                                <Image src={item.imgstar as string} alt="star" width={10} height={10} />
-                                <span className="ml-1 text-[#1E1E1E] font-plusjakarta font-normal text-[13px]">{item.per}</span>
-                            </div>
-                        </div>
-                        <div className="flex flex-wrap gap-3 mt-[12px] items-center">
-                            {item.arraysk?.map((sk) => (
-                                <div key={sk.id} className="flex items-center">
-                                    <Image src={sk.img as string} alt={sk.label as string} width={12} height={12} />
-                                    <span className="ml-1 font-plusjakarta font-normal text-[13px] text-[#6D6D6D]">{sk.label}</span>
-                                </div>
-                            ))}
-                        </div>
-                        <div className="flex items-center mt-[8px]">
-                            {item.icon && <item.icon className="text-[#012A50]" />}
-                            <span className="ml-1 text-[#012A50] font-plusjakarta font-extrabold text-[13px]">{item.location}</span>
-                        </div>
-                        <p className="mt-[16px] text-[#3D3D3D] font-normal text-[13px] font-plusjakarta">
-                            {item.from}
-                        </p>
-                        <div className="mt-1 flex items-center justify-between">
-                            <div>
-                                <span className="text-[#C3974C] font-plusjakarta font-extrabold text-[23px]">
-                                    {item.price}
-                                </span>
-                                <span className="text-[#3D3D3D] font-plusjakarta font-normal text-[13px]">{item.day}</span>
-                            </div>
-                            <button className="px-[24px] py-[8px] cursor-pointer font-plusjakarta font-extrabold text-[13px] bg-[#001B48] text-white rounded-full"
-                                onClick={() => handleNavigate(item.id)}
-                            >
-                                {item.btn}
-                            </button>
-                        </div>
-                    </div>
+                            );
+                        })
+                    ))}
                 </div>
-            ))}
-        </div>
+            )}
+        </>
     );
 };
 

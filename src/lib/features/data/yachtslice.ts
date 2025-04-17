@@ -8,42 +8,52 @@ export const yachtData = createAsyncThunk(
       const response = await axios.get(
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/yacht/v1/get-all-yachts`
       );
-      return response.data;
+      return response.data.data;
     } catch (error: unknown) {
       const axiosError = error as AxiosError<{ message: string }>;
-      console.log("AXIOS ERROR:", axiosError);
-      const status = axiosError.response?.status;
-      const backendMessage = axiosError.response?.data?.message;
-
       const message =
-        status === 401 ||
-        status === 500 ||
-        backendMessage?.toLowerCase().includes("invalid")
-          ? "Failed to fetch yacht data"
-          : backendMessage || "Something went wrong. Please try again.";
-
-      return rejectWithValue(message);
+        axiosError.response?.data?.message ||
+        axiosError.message ||
+        "Something went wrong";
+      return rejectWithValue({ error: { message } });
     }
   }
 );
 
 interface Yacht {
-  id: string;
+  picturesURL: string[];
+  maxPersons: number;
+  cabins: number;
+  berthsCabin: number;
+  launchedYear: number;
   name: string;
+  seasonSpecificData: {
+    prices:{
+      price: number;
+      type: string;
+    }[]
+  }[];
+  price: number;
+  type: string;
+}
+
+export interface YachtGroup {
+  yacht: Yacht[];
 }
 
 interface YachtState {
   loading: boolean;
-  yachts: Yacht[]; 
+  yachts: YachtGroup[];
   error: string | null;
+  hasFetched: boolean;
 }
 
 const initialState: YachtState = {
   loading: false,
   yachts: [],
   error: null,
+  hasFetched: false,
 };
-
 
 const yachtSlice = createSlice({
   name: "yacht",
@@ -59,6 +69,7 @@ const yachtSlice = createSlice({
       .addCase(yachtData.fulfilled, (state, action) => {
         state.loading = false;
         state.yachts = action.payload;
+        state.hasFetched = true;
         state.error = null;
       })
       .addCase(yachtData.rejected, (state, action) => {

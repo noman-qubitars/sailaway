@@ -12,15 +12,26 @@ export const signinUser = createAsyncThunk(
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/users/user/v1/signin`,
         credentials
       );
-      if(response?.data.error){
-        throw new Error(response?.data?.error?.message || "Something went wrong");
+      console.log(response.data, "response data");
+      if (response?.data.error) {
+        throw new Error(
+          response?.data?.error?.message || "Something went wrong"
+        );
+      }
+      const token = response.data.data;
+      if (token) {
+        localStorage.setItem("token", token);
+        console.log(token, "token stored");
       }
       localStorage.setItem("user", JSON.stringify(response.data));
       return response.data;
     } catch (error: unknown) {
       const axiosError = error as AxiosError<{ message: string }>;
-      const message = axiosError.message;
-      return rejectWithValue(message);
+      const message =
+        axiosError.response?.data?.message ||
+        axiosError.message ||
+        "Something went wrong";
+      return rejectWithValue({ error: { message } });
     }
   }
 );
@@ -34,12 +45,6 @@ interface AuthState {
   loading: boolean;
   user: User | null;
   error: string | null;
-}
-
-interface CustomErrorPayload {
-  error: {
-    message: string;
-  };
 }
 
 const initialState: AuthState = {
@@ -67,8 +72,8 @@ const signinSlice = createSlice({
       .addCase(signinUser.rejected, (state, action) => {
         state.loading = false;
         state.user = null;
-        const payload = action.payload as CustomErrorPayload;
-        state.error = payload.error.message;
+        const payload = action.payload as { error: { message: string } };
+        state.error = payload?.error?.message || "Signup failed.";
       });
   },
 });

@@ -3,14 +3,23 @@ import axios, { AxiosError } from "axios";
 
 export const otpUser = createAsyncThunk(
   "user/otpUser",
-  async (credentials: { email: string; otp: number }, { rejectWithValue }) => {
+  async (
+    {email, otp, mode}: { email: string; otp: number; mode: "signup" | "forget" },
+    { rejectWithValue }
+  ) => {
     try {
+      const endpoint =
+        mode === "signup"
+          ? "/users/user/v1/varify-signup"
+          : "/users/user/v1/varify-otp";
       const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/users/user/v1/varify-otp`,
-        credentials
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}${endpoint}`,
+        {email, otp}
       );
-      if(response?.data.error){
-        throw new Error(response?.data?.error?.message || "Something went wrong");
+      if (response?.data.error) {
+        throw new Error(
+          response?.data?.error?.message || "Something went wrong"
+        );
       }
       localStorage.setItem("user", JSON.stringify(response.data));
       return response.data;

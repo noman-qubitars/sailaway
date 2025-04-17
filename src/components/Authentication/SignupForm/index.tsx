@@ -16,9 +16,10 @@ import 'react-toastify/dist/ReactToastify.css';
 
 interface SignupFormProps {
     onSignin: () => void;
+    onNext: () => void;
 }
 
-const SignupForm: React.FC<SignupFormProps> = ({ onSignin }) => {
+const SignupForm: React.FC<SignupFormProps> = ({ onSignin, onNext }) => {
 
     const dispatch = useDispatch<AppDispatch>();
     const { error } = useSelector((state: RootState) => state.signup);
@@ -62,12 +63,14 @@ const SignupForm: React.FC<SignupFormProps> = ({ onSignin }) => {
                     const message = resultAction.payload?.message;
                     toast.success(message, {
                         onClose: () => {
-                            onSignin(); 
+                            onSignin();
                         },
                     });
+                    localStorage.setItem("userEmail", values.email);
                     resetForm();
                 } else if (signupUser.rejected.match(resultAction)) {
-                    const errorMessage = resultAction.payload as string;
+                    const errorPayload = resultAction.payload as { error: { message: string } };
+                    const errorMessage = errorPayload?.error?.message || "Something went wrong.";
                     toast.error(errorMessage);
                 }
             } catch (error) {
@@ -80,7 +83,7 @@ const SignupForm: React.FC<SignupFormProps> = ({ onSignin }) => {
     });
 
 
-    
+
     return (
         <form onSubmit={formik.handleSubmit} className="flex flex-col justify-between h-[37.8rem] overflow-y-auto custom-scrollbar">
             <ToastContainer position="top-right" autoClose={3000} />
@@ -177,7 +180,7 @@ const SignupForm: React.FC<SignupFormProps> = ({ onSignin }) => {
                     Already have an account?{" "}
                     <button
                         className="text-[#1E1E1E] underline text-[16px] font-plusjakarta cursor-pointer"
-                        onClick={onSignin}
+                        onClick={onNext}
                     >
                         Sign In
                     </button>{" "}
