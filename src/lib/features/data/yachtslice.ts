@@ -23,6 +23,7 @@ export const yachtData = createAsyncThunk(
 interface Yacht {
   picturesURL: string[];
   maxPersons: number;
+  crewedCharterType: string;
   cabins: number;
   berthsCabin: number;
   launchedYear: number;

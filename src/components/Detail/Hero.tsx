@@ -6,11 +6,26 @@ import { DetailData } from '@/data/Detail';
 import Gallery from './Gallery';
 import ReservationModal from './ReservationModal';
 import About from './About';
+import { useSelector, useDispatch } from "react-redux";
+import { yachtData } from "@/lib/features/data/yachtslice";
+import type { RootState, AppDispatch } from '@/lib/store/store';
 
-const Hero = ({ id }: { id: string | number }) => {
+const Hero = ({ index }: { index: string | number }) => {
 
+    const dispatch = useDispatch<AppDispatch>();
+    const { yachts, loading, hasFetched } = useSelector((state: RootState) => state.yacht);
+    const selectedItem = hasFetched ? yachts[isNaN(Number(index)) ? 0 : Number(index)]?.yacht[0] : null;
+    console.log(index, "index")
+
+    // const selectedItem = yachts.find((item) => Number(index) === Number(index));
+    // const selectedItem = hasFetched ? yachts[Number(index)] : null;
     const [isScrolled, setIsScrolled] = useState(false);
-    const selectedItem = BodyData.find((item) => String(item.id) === String(id));
+
+    useEffect(() => {
+        if (!hasFetched) {
+            dispatch(yachtData());
+        }
+    }, [dispatch, hasFetched]);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -31,9 +46,9 @@ const Hero = ({ id }: { id: string | number }) => {
                     {BodyHeaderData[0].main}
                 </h2>
                 <h2 className="font-plusjakarta text-[#B0B0B0] font-normal text-[13px]">/</h2>
-                <p className="font-plusjakarta text-[#012A50] font-normal text-[13px]">{selectedItem?.label}</p>
+                <p className="font-plusjakarta text-[#012A50] font-normal text-[13px]">{selectedItem?.name}</p>
             </div>
-            {DetailData.map((item, index) => (
+            {/* {DetailData.map((item, index) => (
                 <div key={index}>
                     <div className='flex justify-between items-center mt-[20px]'>
                         <div className='flex items-center gap-2'>
@@ -64,7 +79,7 @@ const Hero = ({ id }: { id: string | number }) => {
                         </div>
                     </div>
                 </div>
-            ))}
+            ))} */}
 
         </header>
     );
