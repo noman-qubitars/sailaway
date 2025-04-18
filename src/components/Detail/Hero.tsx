@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { BodyData, BodyHeaderData } from '@/data/Explore';
-import { DetailData } from '@/data/Detail';
-import Gallery from './Gallery';
-import ReservationModal from './ReservationModal';
-import About from './About';
+import { BodyHeaderData } from '@/data/Explore';
+// import { DetailData } from '@/data/Detail';
+// import Gallery from './Gallery';
+// import ReservationModal from './ReservationModal';
+// import About from './About';
 import { useSelector, useDispatch } from "react-redux";
 import { yachtData } from "@/lib/features/data/yachtslice";
 import type { RootState, AppDispatch } from '@/lib/store/store';
