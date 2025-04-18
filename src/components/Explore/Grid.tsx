@@ -58,10 +58,9 @@ const Grid = () => {
         afterChange: (index: number) => setActiveSlide(index),
     };
 
-    const handleNavigate = (index: number | string) => {
-        router.push(`/detail/${index}`);
-
-        console.log(index, "grid index")
+    const handleNavigate = (id: number | string) => {
+        router.push(`/detail/${id}`);
+        console.log(id, "grid index")
     };
 
     const handlePageChange = (page: number) => {

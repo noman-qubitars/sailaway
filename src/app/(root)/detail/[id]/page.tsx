@@ -1,18 +1,18 @@
-import Hero from "@/components/Detail/Hero";
+// import Hero from "@/components/Detail/Hero";
 
-const DetailPage = async ({
-    params,
-}: {
-    params: Promise<{ id: string | number }>
-}) => {
+// const DetailPage = async ({
+//     params,
+// }: {
+//     params: Promise<{ id: string | number }>
+// }) => {
 
-    const { id } = await params
+//     const { id } = await params
 
-    return (
-        <div className="bg-white">
-            <Hero id={id}  />
-        </div>
-    );
-};
+//     return (
+//         <div className="bg-white">
+//             <Hero id={id}  />
+//         </div>
+//     );
+// };
 
-export default DetailPage;
+// export default DetailPage;
