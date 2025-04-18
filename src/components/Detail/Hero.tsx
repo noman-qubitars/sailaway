@@ -13,13 +13,15 @@ import type { RootState, AppDispatch } from '@/lib/store/store';
 const Hero = ({ index }: { index: string | number }) => {
 
     const dispatch = useDispatch<AppDispatch>();
-    const { yachts, loading, hasFetched } = useSelector((state: RootState) => state.yacht);
+    const { yachts, hasFetched } = useSelector((state: RootState) => state.yacht);
     const selectedItem = hasFetched ? yachts[isNaN(Number(index)) ? 0 : Number(index)]?.yacht[0] : null;
     console.log(index, "index")
 
     // const selectedItem = yachts.find((item) => Number(index) === Number(index));
     // const selectedItem = hasFetched ? yachts[Number(index)] : null;
     const [isScrolled, setIsScrolled] = useState(false);
+
+    console.log(isScrolled);
 
     useEffect(() => {
         if (!hasFetched) {
@@ -31,7 +33,6 @@ const Hero = ({ index }: { index: string | number }) => {
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 0);
         };
-
         window.addEventListener("scroll", handleScroll);
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
