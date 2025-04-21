@@ -38,7 +38,7 @@ const Info = () => {
                     </Link>
                 </div>
             </div>
-            <div className="h-[calc(100vh-2rem)] flex items-center justify-center">
+            <div className="mt-3 sm:mt-0 sm:h-[calc(100vh-2rem)] flex items-center justify-center">
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                     {InfoData.map((item) => (
                         <div
