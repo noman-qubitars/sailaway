@@ -73,7 +73,7 @@ const Info = () => {
                             </button>
                             <div className="flex items-center gap-4 mb-4">
                                 <Image
-                                    src="/images/avator.jpg"
+                                    src="/images/avator.png"
                                     alt="Hadeed Idrees"
                                     width={50}
                                     height={50}
