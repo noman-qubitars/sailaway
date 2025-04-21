@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { InfoData, InfoItem } from "@/data/Info";
 import { FaWhatsapp } from "react-icons/fa";
-
+import { CiMail } from "react-icons/ci";
 
 const Info = () => {
 
@@ -31,7 +31,7 @@ const Info = () => {
         <>
             <div className="w-full transition-colors duration-500 bg-white border-b border-b-[#C3C3C3] boxshadow-navbar">
                 <div className="max-w-7xl mx-auto px-6 py-4">
-                    <Link href="/" className="hidden md:block">
+                    <Link href="/">
                         <h2 className="font-extrabold md:text-[21px] lg:text-[23px] text-primary font-plusjakarta text-center">
                             SailAway Charters
                         </h2>
@@ -63,7 +63,7 @@ const Info = () => {
                 </div>
                 {/* Modal */}
                 {isModalOpen && (
-                    <div className="fixed inset-0 z-50 bg-black bg-opacity-50 flex items-center justify-center">
+                    <div className="fixed inset-0 z-50 bg-[#A7A7A7]/50 bg-opacity-50 flex items-center justify-center">
                         <div className="bg-white p-6 rounded-lg max-w-sm w-full relative">
                             <button
                                 className="absolute top-2 right-3 text-black text-xl cursor-pointer"
@@ -71,37 +71,30 @@ const Info = () => {
                             >
                                 ✕
                             </button>
-                            <div className="flex justify-center">
-                             <Image src="/images/avator.svg" alt="avatar" width={28} height={28} />
+                            <div className="flex items-center gap-4 mb-4">
+                                <Image
+                                    src="/images/avator.jpg"
+                                    alt="Hadeed Idrees"
+                                    width={50}
+                                    height={50}
+                                    className="w-16 h-16 rounded-full object-cover"
+                                />
+                                <div>
+                                    <h2 className="text-xl font-bold text-[#C3974C]">Florian</h2>
+                                </div>
                             </div>
-                            <h3 className="text-lg font-semibold mb-4 text-black">Contact Us</h3>
-                            <form className="space-y-4">
-                                <input
-                                    type="text"
-                                    placeholder="Name"
-                                    className="w-full border border-gray-300 rounded-md p-2 text-black"
-                                />
-                                <input
-                                    type="email"
-                                    placeholder="Email"
-                                    className="w-full border border-gray-300 rounded-md p-2 text-black"
-                                />
-                                <input
-                                    type="text"
-                                    placeholder="WhatsApp Number"
-                                    className="w-full border border-gray-300 rounded-md p-2 text-black"
-                                />
-                                <button
-                                    type="submit"
-                                    className="w-full text-white p-2 flex justify-center gap-2 items-center rounded-full font-semibold cursor-pointer bg-[#022252]"
-                                >
-                                    <FaWhatsapp />
-                                    Submit
-                                </button>
-                            </form>
+                            <div className="space-y-2 text-base text-[#022252]">
+                                <p className="flex items-center gap-2">
+                                    <CiMail /> <span> Flo.tretter@gmail.com</span>
+                                </p>
+                                <p className="flex items-center gap-2">
+                                    <FaWhatsapp /> <span> +66 95 414 2143</span>
+                                </p>
+                            </div>
                         </div>
                     </div>
                 )}
+
             </div>
         </>
     );
