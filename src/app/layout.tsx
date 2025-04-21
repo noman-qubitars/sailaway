@@ -5,6 +5,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import StoreProvider from "./StoreProvider";
+import ClientLayout from "@/components/ClientLayout";
 
 const PlusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plusjakarta-sans",
@@ -42,13 +43,7 @@ export default function RootLayout({
         className={`flex flex-col min-h-screen bg-white ${PlusJakartaSans.variable} ${DMSerifDisplay.variable} ${gloss.variable} antialiased`}
       >
         <StoreProvider>
-          <div className="fixed top-0 z-40 w-full">
-            <Navbar />
-          </div>
-          <main className="flex-1 pt-[3.9rem] md:pt-[10.1rem]">
-            {children}
-          </main>
-          <Footer />
+          <ClientLayout>{children}</ClientLayout>
         </StoreProvider>
       </body>
     </html>

@@ -60,7 +60,6 @@ const Grid = () => {
 
     const handleNavigate = (id: number | string) => {
         router.push(`/detail/${id}`);
-        console.log(id, "grid index")
     };
 
     const handlePageChange = (page: number) => {
@@ -142,7 +141,7 @@ const Grid = () => {
                             }
                         ];
                         return (
-                            <div key={yachtIndex} className="bg-white rounded-lg shadow-md overflow-hidden cursor-pointer border border-[#CECECE]" onClick={() => handleNavigate(yachtIndex + 1)}>
+                            <div key={yachtIndex} className="bg-white rounded-lg shadow-md overflow-hidden cursor-pointer border border-[#CECECE]" onClick={() => handleNavigate(yachtIndex)}>
                                 <div className="relative">
                                     {yachtItem.picturesURL?.length > 1 ? (
                                         <div className="relative">

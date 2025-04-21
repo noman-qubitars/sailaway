@@ -249,7 +249,6 @@ const Detail = () => {
                                                 />
                                             </div>
                                         ))}
-
                                         {yachtItem.picturesURL.length > 6 && (
                                             <div
                                                 className="relative cursor-pointer"
@@ -268,8 +267,6 @@ const Detail = () => {
                                             </div>
                                         )}
                                     </div>
-
-
                                 </div>
                                 <div className="pt-[1px] flex flex-col justify-between h-[16rem] w-[20%]">
                                     <div className="flex justify-end">

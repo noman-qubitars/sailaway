@@ -10,12 +10,12 @@ import { useSelector, useDispatch } from "react-redux";
 import { yachtData } from "@/lib/features/data/yachtslice";
 import type { RootState, AppDispatch } from '@/lib/store/store';
 
-const Hero = ({ index }: { index: string | number }) => {
+const Hero = ({ id }: { id: string | number }) => {
 
     const dispatch = useDispatch<AppDispatch>();
     const { yachts, hasFetched } = useSelector((state: RootState) => state.yacht);
-    const selectedItem = hasFetched ? yachts[isNaN(Number(index)) ? 0 : Number(index)]?.yacht[0] : null;
-    console.log(index, "index")
+    const selectedItem = hasFetched ? yachts[isNaN(Number(id)) ? 0 : Number(id)]?.yacht[0] : null;
+    console.log(id, "index")
 
     // const selectedItem = yachts.find((item) => Number(index) === Number(index));
     // const selectedItem = hasFetched ? yachts[Number(index)] : null;
