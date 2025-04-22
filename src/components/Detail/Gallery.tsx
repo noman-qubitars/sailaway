@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { useSelector, useDispatch } from "react-redux";
 import { yachtData } from "@/lib/features/data/yachtslice";
 import type { RootState, AppDispatch } from '@/lib/store/store';
-import { CiCalendar, CiLocationOn } from "react-icons/ci";
+import { CiCalendar } from "react-icons/ci";
 
 interface GalleryProps {
     data: {
