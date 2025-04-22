@@ -23,7 +23,6 @@ const Gallery: React.FC<GalleryProps> = ({ data }) => {
 
     const maxImages = 9;
     const pictures = selectedYacht?.picturesURL || [];
-    const hasMoreImages = pictures.length > maxImages;
     const visiblePictures = pictures.slice(0, maxImages);
 
     useEffect(() => {
