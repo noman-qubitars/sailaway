@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { HiOutlineMenu } from "react-icons/hi";
-import { MenuItems, NavbarData, MenusItems } from "@/data/Navbar";
+import { MenuItems, NavbarData, MenusItems, LanData, CurData } from "@/data/Navbar";
 import Filter from "./Filter";
 import { IoSearch } from "react-icons/io5";
 import SigninForm from "../Authentication/SigninForm";
@@ -27,6 +27,28 @@ const Navbar = () => {
     const dropdownRef = useRef<HTMLDivElement>(null);
     const [showFilterContent, setShowFilterContent] = useState(false);
     const [isAuthenticated, setIsAuthenticated] = useState(false);
+    const [selectedLang, setSelectedLang] = useState("ENG");
+    const [selectedCur, setSelectedCur] = useState("$USD");
+    const [showLangOptions, setShowLangOptions] = useState(false);
+    const [showCurOptions, setShowCurOptions] = useState(false);
+    const langRef = useRef<HTMLDivElement>(null);
+    const curRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (
+                langRef.current &&
+                !langRef.current.contains(event.target as Node) &&
+                curRef.current &&
+                !curRef.current.contains(event.target as Node)
+            ) {
+                setShowLangOptions(false);
+                setShowCurOptions(false);
+            }
+        };
+        document.addEventListener("mousedown", handleClickOutside);
+        return () => document.removeEventListener("mousedown", handleClickOutside);
+    }, []);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -64,7 +86,7 @@ const Navbar = () => {
         if (label === "Logout") {
             localStorage.removeItem("token");
             localStorage.removeItem("user");
-            setIsAuthenticated(false); 
+            setIsAuthenticated(false);
         }
         if (label === "Sign in") {
             setAuthState({ view: "signin" });
@@ -96,7 +118,7 @@ const Navbar = () => {
             ${showFilterContent
                     ? "h-[10.2rem]"
                     : scrolled
-                        ? "h-[5.7rem]"
+                        ? "h-[5.2rem]"
                         : "h-[10.2rem]"
                 }`}
             >
@@ -149,15 +171,63 @@ const Navbar = () => {
                         <h3 className="hidden xl:block font-plusjakarta font-extrabold text-[16px] text-blue-accent cursor-pointer">
                             List Your Yacht
                         </h3>
-                        <button
-                            className="flex items-center bg-white boxshadow-btn gap-2 z-10 font-medium cursor-pointer min-w-[112px] h-[26px] border border-[#E4E4E4] text-button rounded-full font-plusjakarta text-[13px]"
-                        >
-                            <div className="flex items-center pl-[0.4rem] pr-2 gap-1 border-r border-[#888888]">
-                                <Image src="/images/world.svg" alt="world" width={13} height={13} />
-                                <span>ENG</span>
+                        <div className="relative">
+                            <div className="flex items-center bg-white boxshadow-btn gap-2 font-medium cursor-pointer min-w-[112px] h-[26px] border border-[#E4E4E4] text-button rounded-full font-plusjakarta text-[13px] overflow-visible">
+                                <div
+                                    ref={langRef}
+                                    onClick={() => {
+                                        setShowLangOptions(!showLangOptions);
+                                        setShowCurOptions(false);
+                                    }}
+                                    className="flex items-center pl-[0.4rem] pr-1.5 gap-1 border-r border-[#888888] relative"
+                                >
+                                    <Image src="/images/world.svg" alt="world" width={13} height={13} />
+                                    <span className="w-[29px]">{selectedLang}</span>
+                                    {showLangOptions && (
+                                        <div className="absolute top-[24px] left-0 bg-white shadow-lg border rounded-md w-[80px] z-50">
+                                            {LanData.map((lang) => (
+                                                <div
+                                                    key={lang.id}
+                                                    className="px-3 py-2 bg-white hover:text-white rounded-md hover:font-bold font-medium text-[#454545] text-start hover:bg-[#001B48]"
+                                                    onClick={() => {
+                                                        setSelectedLang(lang.label);
+                                                        setShowLangOptions(false);
+                                                    }}
+                                                >
+                                                    {lang.label}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                                <div
+                                    ref={curRef}
+                                    onClick={() => {
+                                        setShowCurOptions(!showCurOptions);
+                                        setShowLangOptions(false);
+                                    }}
+                                    className="relative"
+                                >
+                                    <span>{selectedCur}</span>
+                                    {showCurOptions && (
+                                        <div className="absolute top-[24px] -right-3 bg-white shadow-lg border rounded-md w-[80px] z-50">
+                                            {CurData.map((cur) => (
+                                                <div
+                                                    key={cur.id}
+                                                    className="px-3 py-2 bg-white hover:text-white rounded-md hover:font-bold font-medium text-[#454545] text-start hover:bg-[#001B48]"
+                                                    onClick={() => {
+                                                        setSelectedCur(cur.label);
+                                                        setShowCurOptions(false);
+                                                    }}
+                                                >
+                                                    {cur.label}
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
                             </div>
-                            <span>$USD</span>
-                        </button>
+                        </div>
                         <button
                             className="relative flex items-center z-10 gap-3 border border-[#D4D4D4] rounded-full px-3 py-2 cursor-pointer"
                             onClick={() => setIsOpen(!isOpen)}
@@ -230,9 +300,9 @@ const Navbar = () => {
                                     onForget={() => setAuthState({ view: "forget" })}
                                     onSignup={() => setAuthState({ view: "signup" })}
                                     onSuccess={() => {
-                                        setIsModalOpen(false);      
-                                        setIsAuthenticated(true); 
-                                      }}
+                                        setIsModalOpen(false);
+                                        setIsAuthenticated(true);
+                                    }}
                                 />
                             )}
 

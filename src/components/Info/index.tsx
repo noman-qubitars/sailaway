@@ -4,15 +4,17 @@ import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { InfoData, InfoItem } from "@/data/Info";
-import { FaWhatsapp } from "react-icons/fa";
+import { FaWhatsapp, FaLinkedin } from "react-icons/fa";
 import { CiMail } from "react-icons/ci";
+import { CiCalendar } from "react-icons/ci";
+
 
 const Info = () => {
 
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     const handleClick = (item: InfoItem) => {
-        if (item.label === "Contact Us") {
+        if (item.label === "Contact Founder") {
             setIsModalOpen(true);
         } else if (item.label === "PDF") {
             const link = document.createElement("a");
@@ -61,7 +63,6 @@ const Info = () => {
                         </div>
                     ))}
                 </div>
-                {/* Modal */}
                 {isModalOpen && (
                     <div className="fixed inset-0 z-50 bg-[#A7A7A7]/50 bg-opacity-50 flex items-center justify-center">
                         <div className="bg-white p-6 rounded-lg max-w-sm w-full relative">
@@ -73,28 +74,33 @@ const Info = () => {
                             </button>
                             <div className="flex items-center gap-4 mb-4">
                                 <Image
-                                    src="/images/avator.png"
+                                    src="/images/user.jpeg"
                                     alt="Hadeed Idrees"
                                     width={50}
                                     height={50}
                                     className="w-16 h-16 rounded-full object-cover"
                                 />
                                 <div>
-                                    <h2 className="text-xl font-bold text-[#C3974C]">Florian</h2>
+                                    <h2 className="text-xl font-bold text-[#C3974C]">Florian Tretter (Flo)</h2>
                                 </div>
                             </div>
                             <div className="space-y-2 text-base text-[#022252]">
                                 <p className="flex items-center gap-2">
-                                    <CiMail /> <span> Flo.tretter@gmail.com</span>
+                                    <CiMail size={20} /> <span> flo@far-away.net</span>
                                 </p>
                                 <p className="flex items-center gap-2">
-                                    <FaWhatsapp /> <span> +66 95 414 2143</span>
+                                    <FaWhatsapp size={20} /> <span> +66 95 414 2143</span>
+                                </p>
+                                <p className="flex items-center gap-2">
+                                    <FaLinkedin size={20} /> <a href="https://www.linkedin.com/in/florian-tretter-1a6954166/" target="_blank" rel="noopener noreferrer" className="cursor-pointer"> https://www.linkedin.com/in/florian-tretter-1a6954166/</a>
+                                </p>
+                                <p className="flex items-center gap-2">
+                                    <CiCalendar size={20} /> <a href="https://calendly.com/flowed/30min" target="_blank" rel="noopener noreferrer" className="cursor-pointer"> https://calendly.com/flowed/30min</a>
                                 </p>
                             </div>
                         </div>
                     </div>
                 )}
-
             </div>
         </>
     );

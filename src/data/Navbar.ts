@@ -19,6 +19,26 @@ export const MenusItems: MenuItem[] = [
   { id: 2, label: "Logout", href: "#" },
 ];
 
+export interface LangItem {
+  id: number;
+  label: string;
+}
+
+export const LanData: LangItem[] = [
+  { id: 1, label: "ENG" },
+  { id: 2, label: "FRE" },
+];
+
+export interface CurItem {
+  id: number;
+  label: string;
+}
+
+export const CurData: CurItem[] = [
+  { id: 1, label: "$USD" },
+  { id: 2, label: "€EUR" },
+];
+
 export interface DropdownMenuItem {
   id: number;
   icon?: IconType;
