@@ -40,8 +40,17 @@ const Info = () => {
                     </Link>
                 </div>
             </div>
-            <div className="mt-3 sm:mt-0 sm:h-[calc(100vh-2rem)] flex items-center justify-center">
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            <div className="mt-3 sm:mt-0 sm:h-[calc(100vh-2rem)] flex items-center justify-center flex-col">
+                <div className="flex justify-center">
+                    <Image
+                        src="/images/qr.png"
+                        alt="qr"
+                        width={150}
+                        height={150}
+                        className="object-cover"
+                    />
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mt-2">
                     {InfoData.map((item) => (
                         <div
                             key={item.id}
