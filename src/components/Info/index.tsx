@@ -89,7 +89,7 @@ const Info = () => {
                                     <CiMail size={20} /> <span> flo@far-away.net</span>
                                 </p>
                                 <p className="flex items-center gap-2">
-                                    <FaWhatsapp size={20} /> <span> +66 95 414 2143</span>
+                                    <FaWhatsapp size={20} /> <a href="https://wa.me/66954142143" target="_blank" rel="noopener noreferrer" className="cursor-pointer"> +66 95 414 2143</a>
                                 </p>
                                 <p className="flex items-center gap-2">
                                     <FaLinkedin size={20} /> <a href="https://www.linkedin.com/in/florian-tretter-1a6954166/" target="_blank" rel="noopener noreferrer" className="cursor-pointer"> https://www.linkedin.com/in/florian-tretter-1a6954166/</a>
