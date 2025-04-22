@@ -40,7 +40,7 @@ const Info = () => {
                     </Link>
                 </div>
             </div>
-            <div className="mt-3 sm:mt-0 sm:h-[calc(100vh-2rem)] flex items-center justify-center flex-col">
+            <div className="mt-3 sm:mt-0 sm:h-[calc(100vh-4.2rem)] flex items-center justify-center flex-col">
                 <div className="flex justify-center">
                     <Image
                         src="/images/qr.png"
