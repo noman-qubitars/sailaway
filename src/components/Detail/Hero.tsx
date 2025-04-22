@@ -2,26 +2,21 @@
 
 import { useEffect, useState } from "react";
 import { BodyHeaderData } from '@/data/Explore';
-// import { DetailData } from '@/data/Detail';
-// import Gallery from './Gallery';
-// import ReservationModal from './ReservationModal';
-// import About from './About';
+import { DetailData } from '@/data/Detail';
+import Gallery from './Gallery';
+import ReservationModal from './ReservationModal';
+import About from './About';
 import { useSelector, useDispatch } from "react-redux";
 import { yachtData } from "@/lib/features/data/yachtslice";
 import type { RootState, AppDispatch } from '@/lib/store/store';
 
-const Hero = ({ id }: { id: string | number }) => {
+const Hero = ({ id }: { id: number }) => {
 
     const dispatch = useDispatch<AppDispatch>();
     const { yachts, hasFetched } = useSelector((state: RootState) => state.yacht);
-    const selectedItem = hasFetched ? yachts[isNaN(Number(id)) ? 0 : Number(id)]?.yacht[0] : null;
-    console.log(id, "index")
-
-    // const selectedItem = yachts.find((item) => Number(index) === Number(index));
-    // const selectedItem = hasFetched ? yachts[Number(index)] : null;
+    const allYachts = hasFetched ? yachts.flatMap(group => group.yacht) : [];
+    const selectedYacht = allYachts[Number(id) - 1];
     const [isScrolled, setIsScrolled] = useState(false);
-
-    console.log(isScrolled);
 
     useEffect(() => {
         if (!hasFetched) {
@@ -47,19 +42,19 @@ const Hero = ({ id }: { id: string | number }) => {
                     {BodyHeaderData[0].main}
                 </h2>
                 <h2 className="font-plusjakarta text-[#B0B0B0] font-normal text-[13px]">/</h2>
-                <p className="font-plusjakarta text-[#012A50] font-normal text-[13px]">{selectedItem?.name}</p>
+                <p className="font-plusjakarta text-[#012A50] font-normal text-[13px]">{selectedYacht?.name}</p>
             </div>
-            {/* {DetailData.map((item, index) => (
+            {DetailData.map((item, index) => (
                 <div key={index}>
                     <div className='flex justify-between items-center mt-[20px]'>
                         <div className='flex items-center gap-2'>
-                            <h1 className="font-plusjakarta text-[#012A50] font-extrabold text-[33px]">{selectedItem?.label}</h1>
-                            {selectedItem?.feature && (
+                            <h1 className="font-plusjakarta text-[#012A50] font-extrabold text-[33px]">{selectedYacht?.name}</h1>
+                            {/* {selectedItem?.feature && (
                                 <div className={`text-white px-[8px] mb-3 py-[4px] rounded-md font-plusjakarta font-extrabold text-[11px]
                             ${selectedItem.feature === "Instant booking" ? "bg-[#001B48]" : "bg-[#C3974C]"}`}>
                                     {selectedItem?.feature}
                                 </div>
-                            )}
+                            )} */}
                         </div>
                         <div className="flex gap-2 items-center">
                             {item?.arrays?.map((item, index) => (
@@ -72,15 +67,15 @@ const Hero = ({ id }: { id: string | number }) => {
                     </div>
                     <div className='flex gap-5 mt-[24px] relative'>
                         <div className='w-[75%] h-full'>
-                            <Gallery />
-                            <About data={selectedItem as { id: string | number; label: string; day: string; price: string; }} />
+                            <Gallery data={{id}} />
+                            <About data={{id}} />
                         </div>
                         <div className={`w-[25%] h-full sticky transition-all duration-300 ${isScrolled ? "top-[5.7rem]" : "top-0"}`}>
-                            <ReservationModal data={selectedItem as { id: string | number; label: string; }} />
+                            <ReservationModal data={{id}} />
                         </div>
                     </div>
                 </div>
-            ))} */}
+            ))}
 
         </header>
     );

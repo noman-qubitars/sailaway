@@ -1,7 +1,54 @@
+"use client";
+
+import { useEffect } from "react";
 import { DetailData } from '@/data/Detail';
 import Image from 'next/image';
+import { useSelector, useDispatch } from "react-redux";
+import { yachtData } from "@/lib/features/data/yachtslice";
+import type { RootState, AppDispatch } from '@/lib/store/store';
+import { CiCalendar, CiLocationOn } from "react-icons/ci";
 
-const Gallery = () => {
+interface GalleryProps {
+    data: {
+        id: number;
+    };
+}
+
+const Gallery: React.FC<GalleryProps> = ({ data }) => {
+
+    const dispatch = useDispatch<AppDispatch>();
+    const { yachts, hasFetched } = useSelector((state: RootState) => state.yacht);
+    const allYachts = hasFetched ? yachts.flatMap(group => group.yacht) : [];
+    const selectedYacht = allYachts[Number(data.id) - 1];
+
+    const maxImages = 9;
+    const pictures = selectedYacht?.picturesURL || [];
+    const hasMoreImages = pictures.length > maxImages;
+    const visiblePictures = pictures.slice(0, maxImages);
+
+    useEffect(() => {
+        if (!hasFetched) {
+            dispatch(yachtData());
+        }
+    }, [dispatch, hasFetched]);
+
+    const arrayft = [
+        {
+            id: 1,
+            img: "/images/Home/featured-ft.svg",
+            label: "75 ft.",
+        },
+        {
+            id: 2,
+            img: "/images/Home/featured-guest.svg",
+            label: selectedYacht?.maxPersons ? `${selectedYacht.maxPersons} guests` : null,
+        },
+        {
+            id: 3,
+            icon: CiCalendar,
+            label: selectedYacht?.launchedYear ?? null,
+        },
+    ];
 
     return (
         <div>
@@ -10,10 +57,10 @@ const Gallery = () => {
                     <div className='flex flex-col justify-between h-[30rem]'>
                         <div className='grid grid-cols-5 gap-2'>
                             {/* First ID takes up 2 columns */}
-                            {item?.arrayi?.slice(0, 1).map((arrayItem, index) => (
+                            {visiblePictures.slice(0, 1).map((arrayItem, index) => (
                                 <div key={index} className="col-span-2 row-span-2">
                                     <Image
-                                        src={arrayItem.img as string}
+                                        src={arrayItem}
                                         alt="main-img"
                                         className="rounded-xl h-full w-full cursor-pointer"
                                         width={387}
@@ -24,12 +71,12 @@ const Gallery = () => {
 
                             {/* Second & Third ID share column 3 */}
                             <div className="col-span-1 grid grid-rows-2 gap-2">
-                                {item?.arrayi?.slice(1, 3).map((arrayItem, index) => (
+                                {visiblePictures.slice(1, 3).map((arrayItem, index) => (
                                     <div key={index} className="row-span-1">
                                         <Image
-                                            src={arrayItem.img as string}
+                                            src={arrayItem}
                                             alt={`img-${index}`}
-                                            className="rounded-lg w-full h-full cursor-pointer"
+                                            className="rounded-lg w-full h-[150px] cursor-pointer"
                                             width={200}
                                             height={210}
                                         />
@@ -39,12 +86,12 @@ const Gallery = () => {
 
                             {/* Fourth & Fifth ID share column 4 */}
                             <div className="col-span-1 grid grid-rows-2 gap-2">
-                                {item?.arrayi?.slice(3, 5).map((arrayItem, index) => (
+                                {visiblePictures.slice(3, 5).map((arrayItem, index) => (
                                     <div key={index} className="row-span-1">
                                         <Image
-                                            src={arrayItem.img as string}
+                                            src={arrayItem}
                                             alt={`img-${index}`}
-                                            className="rounded-lg w-full h-full cursor-pointer"
+                                            className="rounded-lg w-full h-[150px] cursor-pointer"
                                             width={200}
                                             height={210}
                                         />
@@ -54,17 +101,27 @@ const Gallery = () => {
 
                             {/* Remaining IDs use column 5 */}
                             <div className="col-span-1 grid grid-rows-3 gap-2">
-                                {item?.arrayi?.slice(5, 9).map((arrayItem, index) => (
-                                    <div key={index} className="row-span-1">
-                                        <Image
-                                            src={arrayItem.img as string}
-                                            alt={`img-${index}`}
-                                            className="rounded-lg cursor-pointer"
-                                            width={100}
-                                            height={81}
-                                        />
-                                    </div>
-                                ))}
+                                {visiblePictures.slice(5, 9).map((arrayItem, index) => {
+                                    const actualIndex = index + 5; // since slice starts at 5
+                                    const isLastVisible = actualIndex === maxImages - 1 && pictures.length > maxImages;
+                                    return (
+                                        <div key={index} className="relative row-span-1">
+                                            <Image
+                                                src={arrayItem}
+                                                alt={`img-${actualIndex}`}
+                                                className="rounded-lg h-[81px] w-full cursor-pointer"
+                                                width={100}
+                                                height={81}
+
+                                            />
+                                            {isLastVisible && (
+                                                <div className="absolute inset-0 font-plusjakarta flex items-center justify-center text-white bg-black/60 font-bold text-sm rounded-lg">
+                                                    +{pictures.length - maxImages}
+                                                </div>
+                                            )}
+                                        </div>
+                                    );
+                                })}
                             </div>
                         </div>
                         <div>
@@ -77,14 +134,14 @@ const Gallery = () => {
                             </div>
                             <div className='mt-[12px] flex justify-between items-start'>
                                 <div className="flex items-center gap-2" >
-                                    {item.arrayft?.map((ft) => (
+                                    {arrayft.map((ft) => (
                                         <div
                                             key={ft.id}
                                             className="flex items-center border border-[#E8E8E8] bg-white py-[10px] px-[16px] rounded-md"
                                             style={{ boxShadow: "0px 4px 24px 0px #B5B5B540" }}
                                         >
                                             {ft.img && (
-                                                <Image src={ft.img} alt={ft.label as string} width={16} height={16} />
+                                                <Image src={ft.img} alt="feature icon" width={16} height={16} />
                                             )}
                                             {ft.icon && <ft.icon className="text-[#122B3F] text-[16px]" />}
                                             <span className="ml-1 font-normal text-[12px] text-[#1A2C37] font-plusjakarta">{ft.label}</span>

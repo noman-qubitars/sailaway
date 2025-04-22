@@ -7,10 +7,7 @@ import Amenities from './Amenities';
 
 interface AboutProps {
     data: {
-        id: number | string;
-        label: string;
-        price: string;
-        day: string;
+        id: number;
     };
 }
 
@@ -48,7 +45,7 @@ const About: React.FC<AboutProps> = ({ data }) => {
                     </div>
 
                     {/* Conditional rendering of components */}
-                    {activeIndices[item.id] === 0 && <Description data={data as { id: string | number; label: string; day: string; price: string; }} />}
+                    {activeIndices[item.id] === 0 && <Description data={{id: data.id}} />}
                     {activeIndices[item.id] === 1 && <Amenities />}
                     {/* {activeIndices[item.id] === 2 && <Add />} */}
                     {/* {activeIndices[item.id] === 3 && <Good />} */}

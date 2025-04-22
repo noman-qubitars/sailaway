@@ -22,11 +22,12 @@ export const MenusItems: MenuItem[] = [
 export interface LangItem {
   id: number;
   label: string;
+  value: string;
 }
 
 export const LanData: LangItem[] = [
-  { id: 1, label: "ENG" },
-  { id: 2, label: "FRE" },
+  { id: 1, label: 'ENG', value: 'en' },
+  { id: 2, label: 'FER', value: 'fr' },
 ];
 
 export interface CurItem {

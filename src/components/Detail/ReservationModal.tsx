@@ -1,14 +1,30 @@
+"use client";
+
+import { useEffect } from "react";
 import { DetailData } from '@/data/Detail';
 import Image from 'next/image';
+import { useSelector, useDispatch } from "react-redux";
+import { yachtData } from "@/lib/features/data/yachtslice";
+import type { RootState, AppDispatch } from '@/lib/store/store';
 
 interface ReservationProps {
     data: {
-        id: number | string;
-        label: string;
+        id: number;
     };
 }
 
 const ReservationModal: React.FC<ReservationProps> = ({ data }) => {
+
+    const dispatch = useDispatch<AppDispatch>();
+    const { yachts, hasFetched } = useSelector((state: RootState) => state.yacht);
+    const allYachts = hasFetched ? yachts.flatMap(group => group.yacht) : [];
+    const selectedYacht = allYachts[Number(data.id) - 1];
+
+    useEffect(() => {
+        if (!hasFetched) {
+            dispatch(yachtData());
+        }
+    }, [dispatch, hasFetched]);
 
     return (
         <div>
@@ -23,7 +39,7 @@ const ReservationModal: React.FC<ReservationProps> = ({ data }) => {
                         </div>
                         <div className='py-[14px] px-[10px]'>
                             <div className='flex justify-between items-center'>
-                                <p className='text-[#0061B1] font-extrabold text-[19px] font-plusjakarta'>{data?.label}</p>
+                                <p className='text-[#0061B1] font-extrabold text-[19px] font-plusjakarta'>{selectedYacht?.name}</p>
                                 <div className='flex items-center gap-1'>
                                     <Image src={item.imgstar} alt='img' width={10} height={10} />
                                     <p className='text-[#1E1E1E] font-normal text-[13px] font-plusjakarta'>{item.per}</p>

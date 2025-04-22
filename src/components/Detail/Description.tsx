@@ -13,10 +13,7 @@ import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 
 interface DescriptionProps {
     data: {
-        id: number | string;
-        label: string;
-        price: string;
-        day: string;
+        id: number;
     };
 }
 

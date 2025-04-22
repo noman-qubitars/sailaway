@@ -15,6 +15,7 @@ import ResetPasswordDoneForm from "../Authentication/ResetPasswordDone";
 import SignupForm from "../Authentication/SignupForm";
 import SailAwayCard from "../SailAwayCard";
 import { IoClose } from "react-icons/io5";
+import { useTranslation } from 'next-i18next';
 
 const Navbar = () => {
     const [scrolled, setScrolled] = useState(false);
@@ -33,6 +34,11 @@ const Navbar = () => {
     const [showCurOptions, setShowCurOptions] = useState(false);
     const langRef = useRef<HTMLDivElement>(null);
     const curRef = useRef<HTMLDivElement>(null);
+    const {i18n } = useTranslation();
+
+    const changeLanguage = (lng: string) => {
+        i18n?.changeLanguage(lng); 
+    };
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
@@ -168,7 +174,7 @@ const Navbar = () => {
                         ))}
                     </div>
                     <div className="hidden md:flex items-center gap-3">
-                        <h3 className="hidden xl:block font-plusjakarta font-extrabold text-[16px] text-blue-accent cursor-pointer">
+                        <h3 className="hidden xl:block font-plusjakarta font-extrabold text-[16px] text-blue-accent">
                             List Your Yacht
                         </h3>
                         <div className="relative">
@@ -191,6 +197,7 @@ const Navbar = () => {
                                                     className="px-3 py-2 bg-white hover:text-white rounded-md hover:font-bold font-medium text-[#454545] text-start hover:bg-[#001B48]"
                                                     onClick={() => {
                                                         setSelectedLang(lang.label);
+                                                        changeLanguage(lang.value);
                                                         setShowLangOptions(false);
                                                     }}
                                                 >
