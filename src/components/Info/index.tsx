@@ -86,16 +86,24 @@ const Info = () => {
                             </div>
                             <div className="space-y-2 text-base text-[#022252]">
                                 <p className="flex items-center gap-2">
-                                    <CiMail size={20} /> <span> flo@far-away.net</span>
+                                    <CiMail size={20} />
+                                    <a
+                                        href="https://mail.google.com/mail/?view=cm&fs=1&to=flo@far-away.net"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="hover:underline cursor-pointer"
+                                    >
+                                        flo@far-away.net
+                                    </a>
                                 </p>
                                 <p className="flex items-center gap-2">
-                                    <FaWhatsapp size={20} /> <a href="https://wa.me/66954142143" target="_blank" rel="noopener noreferrer" className="cursor-pointer"> +66 95 414 2143</a>
+                                    <FaWhatsapp size={20} /> <a href="https://wa.me/66954142143" target="_blank" rel="noopener noreferrer" className="hover:underline cursor-pointer"> +66 95 414 2143</a>
                                 </p>
                                 <p className="flex items-center gap-2">
-                                    <FaLinkedin size={20} /> <a href="https://www.linkedin.com/in/florian-tretter-1a6954166/" target="_blank" rel="noopener noreferrer" className="cursor-pointer"> https://www.linkedin.com/in/florian-tretter-1a6954166/</a>
+                                    <FaLinkedin size={20} /> <a href="https://www.linkedin.com/in/florian-tretter-1a6954166/" target="_blank" rel="noopener noreferrer" className="hover:underline cursor-pointer"> https://www.linkedin.com/in/florian-tretter-1a6954166/</a>
                                 </p>
                                 <p className="flex items-center gap-2">
-                                    <CiCalendar size={20} /> <a href="https://calendly.com/flowed/30min" target="_blank" rel="noopener noreferrer" className="cursor-pointer"> https://calendly.com/flowed/30min</a>
+                                    <CiCalendar size={20} /> <a href="https://calendly.com/flowed/30min" target="_blank" rel="noopener noreferrer" className="hover:underline cursor-pointer"> https://calendly.com/flowed/30min</a>
                                 </p>
                             </div>
                         </div>
