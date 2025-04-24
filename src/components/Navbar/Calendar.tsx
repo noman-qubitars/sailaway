@@ -115,19 +115,19 @@ const Calendar: React.FC<{ onSelectDate: (value: string) => void }> = ({ onSelec
             return (
               <button
                 key={day.toString()}
-                className={`p-3 rounded-full text-center text-[#888888] transition-all
-                  ${isStart || isEnd
-                    ? "bg-[#012A50] text-white font-bold"
-                    : isInRange
-                      ? "bg-blue-200"
-                      : isCurrentMonth
-                      ? "hover:bg-gray-200"
-                        : "cursor-not-allowed text-[#E7E7E7]"
+                className={`p-3 rounded-full text-center text-[#888888] transition-all ${isCurrentMonth
+                    ? isStart || isEnd
+                      ? "bg-[#012A50] text-white font-bold"
+                      : isInRange
+                        ? "bg-blue-200"
+                        : "" 
+                    : "cursor-not-allowed text-[#E7E7E7]"
                   }`}
                 onClick={() => isCurrentMonth && handleDateClick(day)}
               >
                 {format(day, "d")}
               </button>
+
             );
           })}
         </div>

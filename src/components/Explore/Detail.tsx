@@ -16,24 +16,17 @@ import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 const Detail = () => {
 
     const dispatch = useDispatch<AppDispatch>();
-    const { yachts, loading, hasFetched } = useSelector((state: RootState) => state.yacht);
+    const { yachts, loading, totalPages } = useSelector((state: RootState) => state.yacht);
     const [favorites, setFavorites] = useState<Record<number, Record<number, boolean>>>({});
     const [activeSlide, setActiveSlide] = useState(0);
     const sliderRef = useRef<InstanceType<typeof Slider> | null>(null);
     const router = useRouter();
-    const [currentPage, setCurrentPage] = useState(1);
     const yachtsPerPage = 5;
-    // const allYachts = yachts.flatMap(group => group.yacht);
-    const totalPages = Math.ceil(yachts.length / yachtsPerPage);
-    const indexOfLastYacht = currentPage * yachtsPerPage;
-    const indexOfFirstYacht = indexOfLastYacht - yachtsPerPage;
-    const currentYachts = yachts.slice(indexOfFirstYacht, indexOfLastYacht);
+    const [page, setPage] = useState(1);
 
     useEffect(() => {
-        if (!hasFetched) {
-            dispatch(yachtData());
-        }
-    }, [dispatch, hasFetched]);
+        dispatch(yachtData({ page, limit: yachtsPerPage }));
+    }, [page, dispatch]);
 
     const toggleFavorite = (itemId: number, imgIndex: number) => {
         setFavorites((prev) => ({
@@ -61,33 +54,33 @@ const Detail = () => {
         router.push(`/detail/${id}`);
     };
 
-    const handlePageChange = (page: number) => {
-        if (page >= 1 && page <= totalPages) {
-            setCurrentPage(page);
+    const handlePageChange = (newPage: number) => {
+        if (newPage >= 1 && newPage <= totalPages) {
+            setPage(newPage);
         }
     };
 
     const renderPagination = () => {
         if (totalPages <= 1) return null;
         const pages: (number | string)[] = [];
-        if (currentPage === 1) {
+        if (page === 1) {
             pages.push(1, 2, "...", totalPages);
-        } else if (currentPage === totalPages) {
+        } else if (page === totalPages) {
             pages.push(1, "...", totalPages - 1, totalPages);
-        } else if (currentPage === 2) {
+        } else if (page === 2) {
             pages.push(1, 2, "...", totalPages);
         } else {
-            pages.push(currentPage - 1, currentPage, "...", totalPages);
+            pages.push(page - 1, page, "...", totalPages);
         }
-        return pages.map((page, index) => (
+        return pages.map((p, index) => (
             <button
                 key={index}
-                className={`w-[35px] h-[35px] rounded-full border cursor-pointer ${currentPage === page ? "bg-[#012A50] text-white" : "bg-white text-[#012A50]"
+                className={`w-[35px] h-[35px] rounded-full border cursor-pointer ${page === p ? "bg-[#012A50] text-white" : "bg-white text-[#012A50]"
                     }`}
-                onClick={() => typeof page === "number" && handlePageChange(page)}
-                disabled={page === "..."}
+                onClick={() => typeof p === "number" && handlePageChange(p)}
+                disabled={p === "..."}
             >
-                {page}
+                {p}
             </button>
         ));
     };
@@ -100,7 +93,7 @@ const Detail = () => {
                 </div>
             ) : yachts?.length > 0 ? (
                 <div className="grid grid-cols-1 gap-3 mt-[12px]">
-                    {currentYachts.map((yachtItem, yachtIndex) => {
+                    {yachts.map((yachtItem, yachtIndex) => {
                         const Box = [
                             {
                                 id: 1,
@@ -143,7 +136,7 @@ const Detail = () => {
                             { id: 5, imgstar: "/images/Explore/star-four.svg" },
                         ];
                         return (
-                            <div key={yachtIndex} className="bg-white border border-[#CECECE] rounded-lg shadow-md px-[8px] py-[8px] flex gap-4 items-center overflow-hidden cursor-pointer" onClick={() => handleNavigate(yachtIndex + 1)}>
+                            <div key={yachtIndex} className="bg-white border border-[#CECECE] rounded-lg shadow-md px-[8px] py-[8px] flex gap-4 items-center overflow-hidden cursor-pointer" onClick={() => handleNavigate(yachtItem.id)}>
                                 <div className="relative w-[37%] overflow-hidden">
                                     {yachtItem.picturesURL?.length > 1 ? (
                                         <div className="relative">
@@ -255,7 +248,7 @@ const Detail = () => {
                                                 onClick={() => console.log("See All clicked")}
                                             >
                                                 <Image
-                                                    src={yachtItem.picturesURL[6]} 
+                                                    src={yachtItem.picturesURL[6]}
                                                     alt="Yacht image see all"
                                                     width={54}
                                                     height={44}
@@ -281,7 +274,7 @@ const Detail = () => {
                                         </p>
                                         <p className="text-[#3D3D3D] font-plusjakarta font-normal text-[13px]">{yachtItem.seasonSpecificData?.[0]?.prices?.[0]?.type}</p>
                                         <button className="px-[24px] py-[8px] mt-1 cursor-pointer font-plusjakarta font-extrabold text-[13px] bg-[#001B48] text-white rounded-full"
-                                            onClick={() => handleNavigate(yachtIndex + 1)}
+                                            onClick={() => handleNavigate(yachtItem.id)}
                                         >
                                             Detail
                                         </button>
@@ -299,19 +292,19 @@ const Detail = () => {
             <div className="flex justify-center mt-10">
                 {yachts.length > 0 && (
                     <div className="flex gap-2 items-center">
-                        {currentPage > 1 && (
+                        {page > 1 && (
                             <button
                                 className="w-[35px] h-[35px] text-[16px] cursor-pointer text-[#012A50] flex justify-end items-center"
-                                onClick={() => handlePageChange(currentPage - 1)}
+                                onClick={() => handlePageChange(page - 1)}
                             >
                                 <FaChevronLeft />
                             </button>
                         )}
                         {renderPagination()}
-                        {currentPage < totalPages && (
+                        {page < totalPages && (
                             <button
                                 className="w-[35px] h-[35px] text-[16px] cursor-pointer text-[#012A50]"
-                                onClick={() => handlePageChange(currentPage + 1)}
+                                onClick={() => handlePageChange(page + 1)}
                             >
                                 <FaChevronRight />
                             </button>

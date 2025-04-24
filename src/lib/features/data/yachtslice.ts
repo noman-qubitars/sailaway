@@ -3,10 +3,13 @@ import axios, { AxiosError } from "axios";
 
 export const yachtData = createAsyncThunk(
   "yacht/fetchYachtData",
-  async (_, { rejectWithValue }) => {
+  async (
+    { page, limit }: { page: number; limit: number },
+    { rejectWithValue }
+  ) => {
     try {
       const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/yacht/v1/get-all-yachts`
+        `${process.env.NEXT_PUBLIC_API_BASE_URL}/yacht/v1/get-all-yachts?page=${page}&limit=${limit}`
       );
       return response.data.data;
     } catch (error: unknown) {
@@ -20,38 +23,25 @@ export const yachtData = createAsyncThunk(
   }
 );
 
-// interface Yacht {
-//   picturesURL: string[];
-//   maxPersons: number;
-//   crewedCharterType: string;
-//   cabins: number;
-//   berthsCabin: number;
-//   launchedYear: number;
-//   name: string;
-//   seasonSpecificData: {
-//     prices:{
-//       price: number;
-//       type: string;
-//     }[]
-//   }[];
-//   price: number;
-//   type: string;
-// }
-
 export interface YachtGroup {
-  // yacht: Yacht[];
+  id: number;
   picturesURL: string[];
   maxPersons: number;
   crewedCharterType: string;
   cabins: number;
   berthsCabin: number;
   launchedYear: number;
+  location: {
+    name: {
+      textEN: string;
+    }
+  };
   name: string;
   seasonSpecificData: {
-    prices:{
+    prices: {
       price: number;
       type: string;
-    }[]
+    }[];
   }[];
   price: number;
   type: string;
@@ -62,6 +52,8 @@ interface YachtState {
   yachts: YachtGroup[];
   error: string | null;
   hasFetched: boolean;
+  currentPage: number;
+  totalPages: number;
 }
 
 const initialState: YachtState = {
@@ -69,6 +61,8 @@ const initialState: YachtState = {
   yachts: [],
   error: null,
   hasFetched: false,
+  currentPage: 1,
+  totalPages: 1,
 };
 
 const yachtSlice = createSlice({
@@ -84,7 +78,9 @@ const yachtSlice = createSlice({
       })
       .addCase(yachtData.fulfilled, (state, action) => {
         state.loading = false;
-        state.yachts = action.payload;
+        state.yachts = action.payload.data;
+        state.currentPage = Number(action.payload.currentPage);
+        state.totalPages = action.payload.totalPages;
         state.hasFetched = true;
         state.error = null;
       })

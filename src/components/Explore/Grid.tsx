@@ -17,26 +17,17 @@ import { FaChevronLeft, FaChevronRight } from "react-icons/fa";
 const Grid = () => {
 
     const dispatch = useDispatch<AppDispatch>();
-    const { yachts, loading, hasFetched } = useSelector((state: RootState) => state.yacht);
+    const { yachts, loading, totalPages } = useSelector((state: RootState) => state.yacht);
     const [favorites, setFavorites] = useState<Record<number, Record<number, boolean>>>({});
     const [activeSlide, setActiveSlide] = useState(0);
     const sliderRef = useRef<InstanceType<typeof Slider> | null>(null);
-    const [currentPage, setCurrentPage] = useState(1);
-    const router = useRouter();
     const yachtsPerPage = 6;
-    // const allYachts = yachts.flatMap(group => group.yacht);
-    const totalPages = Math.ceil(yachts.length / yachtsPerPage);
-    const indexOfLastYacht = currentPage * yachtsPerPage;
-    const indexOfFirstYacht = indexOfLastYacht - yachtsPerPage;
-    const currentYachts = yachts.slice(indexOfFirstYacht, indexOfLastYacht);
-
-    // console.log(allYachts, "store Data")
+    const [page, setPage] = useState(1);
+    const router = useRouter();
 
     useEffect(() => {
-        if (!hasFetched) {
-            dispatch(yachtData());
-        }
-    }, [dispatch, hasFetched]);
+        dispatch(yachtData({ page, limit: yachtsPerPage }));
+      }, [page, dispatch]);
 
     const toggleFavorite = (groupIndex: number, yachtIndex: number) => {
         setFavorites((prev) => ({
@@ -64,40 +55,37 @@ const Grid = () => {
         router.push(`/detail/${id}`);
     };
 
-    const handlePageChange = (page: number) => {
-        if (page >= 1 && page <= totalPages) {
-            setCurrentPage(page);
+    const handlePageChange = (newPage: number) => {
+        if (newPage >= 1 && newPage <= totalPages) {
+            setPage(newPage);
         }
     };
 
     const renderPagination = () => {
         if (totalPages <= 1) return null;
         const pages: (number | string)[] = [];
-        if (currentPage === 1) {
+        if (page === 1) {
             pages.push(1, 2, "...", totalPages);
-        } else if (currentPage === totalPages) {
+        } else if (page === totalPages) {
             pages.push(1, "...", totalPages - 1, totalPages);
-        } else if (currentPage === 2) {
+        } else if (page === 2) {
             pages.push(1, 2, "...", totalPages);
         } else {
-            pages.push(currentPage - 1, currentPage, "...", totalPages);
+            pages.push(page - 1, page, "...", totalPages);
         }
-        return pages.map((page, index) => (
+        return pages.map((p, index) => (
             <button
                 key={index}
                 className={`w-[35px] h-[35px] rounded-full border cursor-pointer ${
-                    currentPage === page ? "bg-[#012A50] text-white" : "bg-white text-[#012A50]"
+                    page === p ? "bg-[#012A50] text-white" : "bg-white text-[#012A50]"
                 }`}
-                onClick={() => typeof page === "number" && handlePageChange(page)}
-                disabled={page === "..."}
+                onClick={() => typeof p === "number" && handlePageChange(p)}
+                disabled={p === "..."}
             >
-                {page}
+                {p}
             </button>
         ));
     };
-    
-
-
 
     return (
         <>
@@ -107,7 +95,7 @@ const Grid = () => {
                 </div>
             ) : yachts?.length > 0 ? (
                 <div className="grid grid-cols-3 gap-3 mt-[12px]">
-                    {currentYachts.map((yachtItem, yachtIndex) => {
+                    {yachts.map((yachtItem, yachtId) => {
                         const Box = [
                             {
                                 id: 1,
@@ -143,7 +131,7 @@ const Grid = () => {
                             }
                         ];
                         return (
-                            <div key={yachtIndex} className="bg-white rounded-lg shadow-md overflow-hidden cursor-pointer border border-[#CECECE]" onClick={() => handleNavigate(yachtIndex + 1)}>
+                            <div key={yachtId} className="bg-white rounded-lg shadow-md overflow-hidden cursor-pointer border border-[#CECECE]" onClick={() => handleNavigate(yachtItem.id)}>
                                 <div className="relative">
                                     {yachtItem.picturesURL?.length > 1 ? (
                                         <div className="relative">
@@ -187,8 +175,8 @@ const Grid = () => {
                                     )}
 
                                     <div className="absolute top-2 right-2 text-[#F7F7F7]/50 text-[24px] cursor-pointer"
-                                        onClick={() => toggleFavorite(yachtIndex, yachtIndex)}>
-                                        {favorites[yachtIndex]?.[yachtIndex] ? (
+                                        onClick={() => toggleFavorite(yachtId, yachtId)}>
+                                        {favorites[yachtId]?.[yachtId] ? (
                                             <FaHeart className="text-[#C3974C]" />
                                         ) : (
                                             <FaRegHeart />
@@ -231,7 +219,7 @@ const Grid = () => {
                                     </div>
                                     <div className="flex items-center mt-[8px]">
                                         <CiLocationOn className="text-[#012A50]" />
-                                        <span className="ml-1 text-[#012A50] font-plusjakarta font-extrabold text-[13px]">Monaco, French Riviera</span>
+                                        <span className="ml-1 text-[#012A50] font-plusjakarta font-extrabold text-[13px]">{yachtItem.location.name.textEN}</span>
                                     </div>
                                     <p className="mt-[16px] text-[#3D3D3D] font-normal text-[13px] font-plusjakarta">
                                         From
@@ -244,7 +232,7 @@ const Grid = () => {
                                             <span className="text-[#3D3D3D] font-plusjakarta font-normal text-[13px]">/{yachtItem.seasonSpecificData?.[0]?.prices?.[0]?.type}</span>
                                         </div>
                                         <button className="px-[24px] py-[8px] cursor-pointer font-plusjakarta font-extrabold text-[13px] bg-[#001B48] text-white rounded-full"
-                                        onClick={() => handleNavigate(yachtIndex + 1)}
+                                        onClick={() => handleNavigate(yachtItem.id)}
                                         >
                                             Detail
                                         </button>
@@ -262,19 +250,19 @@ const Grid = () => {
             <div className="flex justify-center mt-10">
                 {yachts.length > 0 && (
                     <div className="flex gap-2 items-center">
-                        {currentPage > 1 && (
+                        {page > 1 && (
                             <button
                                 className="w-[35px] h-[35px] text-[16px] cursor-pointer text-[#012A50] flex justify-end items-center"
-                                onClick={() => handlePageChange(currentPage - 1)}
+                                onClick={() => handlePageChange(page - 1)}
                             >
                                 <FaChevronLeft />
                             </button>
                         )}
                         {renderPagination()}
-                        {currentPage < totalPages && (
+                        {page < totalPages && (
                             <button
                                 className="w-[35px] h-[35px] text-[16px] cursor-pointer text-[#012A50]"
-                                onClick={() => handlePageChange(currentPage + 1)}
+                                onClick={() => handlePageChange(page + 1)}
                             >
                                 <FaChevronRight />
                             </button>
@@ -282,7 +270,6 @@ const Grid = () => {
                     </div>
                 )}
             </div>
-
         </>
     );
 };
