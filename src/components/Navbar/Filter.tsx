@@ -134,7 +134,7 @@ const Filter: React.FC = () => {
       }));
       setActiveDropdown(null);
     }
-    console.log(description, "calendar")
+    console.log(selectedIndex)
   };
 
   const getButtonLabel = (item: Item) => {
