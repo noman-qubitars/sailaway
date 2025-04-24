@@ -29,8 +29,8 @@ const Availability: React.FC<AvailabilityProps> = ({ data }) => {
 
     const dispatch = useDispatch<AppDispatch>();
     const { yachts, hasFetched } = useSelector((state: RootState) => state.yacht);
-    const allYachts = hasFetched ? yachts.flatMap(group => group.yacht) : [];
-    const selectedYacht = allYachts[Number(data.id) - 1];
+    // const allYachts = hasFetched ? yachts.flatMap(group => group.yacht) : [];
+    const selectedYacht = yachts[Number(data.id) - 1];
 
     useEffect(() => {
         if (!hasFetched) {
