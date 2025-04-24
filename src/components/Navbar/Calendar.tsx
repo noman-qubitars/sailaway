@@ -14,6 +14,8 @@ import {
   addDays
 } from "date-fns";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
+import { useDispatch } from "react-redux";
+import { setDateRange } from "@/lib/features/data/dateRangeSlice";
 
 const Calendar: React.FC<{ onSelectDate: (value: string) => void }> = ({ onSelectDate }) => {
   const [currentMonth, setCurrentMonth] = useState(new Date());
@@ -31,18 +33,7 @@ const Calendar: React.FC<{ onSelectDate: (value: string) => void }> = ({ onSelec
   };
   const isPrevDisabled = startOfMonth(currentMonth) <= minMonth;
   const handleNextMonth = () => setCurrentMonth(addMonths(currentMonth, 1));
-
-  // const handleDateClick = (date: Date) => {
-  //   if (!selectedRange.start || (selectedRange.start && selectedRange.end)) {
-  //     setSelectedRange({ start: date, end: null });
-  //   } else if (selectedRange.start && !selectedRange.end) {
-  //     if (date < selectedRange.start) {
-  //       setSelectedRange({ start: date, end: selectedRange.start });
-  //     } else {
-  //       setSelectedRange({ start: selectedRange.start, end: date });
-  //     }
-  //   }
-  // };
+  const dispatch = useDispatch();
 
   const handleDateClick = (date: Date) => {
     if (!selectedRange.start || (selectedRange.start && selectedRange.end)) {
@@ -51,24 +42,18 @@ const Calendar: React.FC<{ onSelectDate: (value: string) => void }> = ({ onSelec
       if (date < selectedRange.start) {
         const newRange = { start: date, end: selectedRange.start };
         setSelectedRange(newRange);
+        dispatch(setDateRange(newRange));
         const formattedRange = `${format(newRange.start, "dd MMM")} - ${format(newRange.end, "dd MMM")}`;
         onSelectDate(formattedRange);
       } else {
         const newRange = { start: selectedRange.start, end: date };
         setSelectedRange(newRange);
+        dispatch(setDateRange(newRange));
         const formattedRange = `${format(newRange.start, "dd MMM")} - ${format(newRange.end, "dd MMM")}`;
         onSelectDate(formattedRange);
       }
     }
   };
-  
-
-  // useEffect(() => {
-  //   if (selectedRange.start && selectedRange.end) {
-  //     const formattedRange = `${format(selectedRange.start, "dd MMM")} - ${format(selectedRange.end, "dd MMM")}`;
-  //     onSelectDate(formattedRange);
-  //   }
-  // }, [selectedRange]);
 
   const renderCalendar = (monthOffset: number) => {
     const firstDay = startOfMonth(addMonths(currentMonth, monthOffset));

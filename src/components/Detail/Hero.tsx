@@ -10,12 +10,16 @@ import { useSelector, useDispatch } from "react-redux";
 import { yachtData } from "@/lib/features/data/yachtslice";
 import type { RootState, AppDispatch } from '@/lib/store/store';
 
-const Hero = ({ id }: { id: number }) => {
+interface HeroProps {
+    id: number;
+}
+
+const Hero: React.FC<HeroProps> = ({ id }) => {
 
     const dispatch = useDispatch<AppDispatch>();
     const { yachts, hasFetched } = useSelector((state: RootState) => state.yacht);
-    const allYachts = hasFetched ? yachts.flatMap(group => group.yacht) : [];
-    const selectedYacht = allYachts[Number(id) - 1];
+    // const allYachts = hasFetched ? yachts.flatMap(group => group.yacht) : [];
+    const selectedYacht = yachts[Number(id) - 1];
     const [isScrolled, setIsScrolled] = useState(false);
 
     useEffect(() => {
@@ -67,16 +71,15 @@ const Hero = ({ id }: { id: number }) => {
                     </div>
                     <div className='flex gap-5 mt-[24px] relative'>
                         <div className='w-[75%] h-full'>
-                            <Gallery data={{id}} />
-                            <About data={{id}} />
+                            <Gallery data={{ id }} />
+                            <About data={{ id }} />
                         </div>
                         <div className={`w-[25%] h-full sticky transition-all duration-300 ${isScrolled ? "top-[5.7rem]" : "top-0"}`}>
-                            <ReservationModal data={{id}} />
+                            <ReservationModal data={{ id }} />
                         </div>
                     </div>
                 </div>
             ))}
-
         </header>
     );
 };

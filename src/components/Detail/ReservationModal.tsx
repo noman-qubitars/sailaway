@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { useSelector, useDispatch } from "react-redux";
 import { yachtData } from "@/lib/features/data/yachtslice";
 import type { RootState, AppDispatch } from '@/lib/store/store';
+import { format } from "date-fns";
 
 interface ReservationProps {
     data: {
@@ -17,8 +18,12 @@ const ReservationModal: React.FC<ReservationProps> = ({ data }) => {
 
     const dispatch = useDispatch<AppDispatch>();
     const { yachts, hasFetched } = useSelector((state: RootState) => state.yacht);
-    const allYachts = hasFetched ? yachts.flatMap(group => group.yacht) : [];
-    const selectedYacht = allYachts[Number(data.id) - 1];
+    // const allYachts = hasFetched ? yachts.flatMap(group => group.yacht) : [];
+    const selectedYacht = yachts[Number(data.id) - 1];
+    const start = useSelector((state: RootState) => state.dateRange.start);
+    const end = useSelector((state: RootState) => state.dateRange.end);
+    const formattedStart = start ? format(start, "dd MMMM yyyy") : "";
+    const formattedEnd = end ? format(end, "dd MMMM yyyy") : "";
 
     useEffect(() => {
         if (!hasFetched) {
@@ -56,9 +61,11 @@ const ReservationModal: React.FC<ReservationProps> = ({ data }) => {
                             <div className='border border-[#D1D1D1] rounded-md mt-[16px] px-[12px] py-[12px] flex justify-between'>
                                 <div className='flex items-center gap-1'>
                                     <p className='text-[#012A50] font-bold font-plusjakarta text-[13px]'>{item.from}</p>
+                                    <p className="text-[#888888] font-semibold font-plusjakarta text-[13px]">{formattedStart}</p>
                                 </div>
                                 <div className='flex items-center gap-1'>
                                     <p className='text-[#012A50] font-bold font-plusjakarta text-[13px]'>{item.to}</p>
+                                    <p className="text-[#888888] font-semibold font-plusjakarta text-[13px]">{formattedEnd}</p>
                                 </div>
                             </div>
                             <div className='flex items-center flex-col mt-[24px]'>

@@ -20,7 +20,26 @@ export const yachtData = createAsyncThunk(
   }
 );
 
-interface Yacht {
+// interface Yacht {
+//   picturesURL: string[];
+//   maxPersons: number;
+//   crewedCharterType: string;
+//   cabins: number;
+//   berthsCabin: number;
+//   launchedYear: number;
+//   name: string;
+//   seasonSpecificData: {
+//     prices:{
+//       price: number;
+//       type: string;
+//     }[]
+//   }[];
+//   price: number;
+//   type: string;
+// }
+
+export interface YachtGroup {
+  // yacht: Yacht[];
   picturesURL: string[];
   maxPersons: number;
   crewedCharterType: string;
@@ -36,10 +55,6 @@ interface Yacht {
   }[];
   price: number;
   type: string;
-}
-
-export interface YachtGroup {
-  yacht: Yacht[];
 }
 
 interface YachtState {

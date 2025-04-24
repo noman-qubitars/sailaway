@@ -24,11 +24,13 @@ const Grid = () => {
     const [currentPage, setCurrentPage] = useState(1);
     const router = useRouter();
     const yachtsPerPage = 6;
-    const allYachts = yachts.flatMap(group => group.yacht);
-    const totalPages = Math.ceil(allYachts.length / yachtsPerPage);
+    // const allYachts = yachts.flatMap(group => group.yacht);
+    const totalPages = Math.ceil(yachts.length / yachtsPerPage);
     const indexOfLastYacht = currentPage * yachtsPerPage;
     const indexOfFirstYacht = indexOfLastYacht - yachtsPerPage;
-    const currentYachts = allYachts.slice(indexOfFirstYacht, indexOfLastYacht);
+    const currentYachts = yachts.slice(indexOfFirstYacht, indexOfLastYacht);
+
+    // console.log(allYachts, "store Data")
 
     useEffect(() => {
         if (!hasFetched) {
@@ -258,7 +260,7 @@ const Grid = () => {
                 </div>
             )}
             <div className="flex justify-center mt-10">
-                {allYachts.length > 0 && (
+                {yachts.length > 0 && (
                     <div className="flex gap-2 items-center">
                         {currentPage > 1 && (
                             <button

@@ -2,8 +2,14 @@
 
 import { useState } from 'react';
 import { DetailbtnData } from '@/data/Detail';
-import Description from './Description';
-import Amenities from './Amenities';
+import Description from './Description/Description';
+import Amenities from './Amenities/Amenities';
+import Add from './Add-on-Services/Add';
+import Good from './Good-to-Know/Good';
+import Location from './Location/Location';
+import Faq from './FAQ/Faq';
+import Review from './Reviews/Review';
+import Availability from './Availability/Availability';
 
 interface AboutProps {
     data: {
@@ -14,7 +20,7 @@ interface AboutProps {
 const About: React.FC<AboutProps> = ({ data }) => {
 
     const initialActiveIndices = DetailbtnData.reduce((acc, item) => {
-        acc[item.id] = 0; // Set first button as active
+        acc[item.id] = 0;
         return acc;
     }, {} as { [key: number]: number });
 
@@ -27,7 +33,7 @@ const About: React.FC<AboutProps> = ({ data }) => {
     return (
         <div>
             {DetailbtnData.map((item) => (
-                <div key={item.id}>
+                <div key={item.id} className='mt-4'>
                     <div className="flex gap-2 items-center">
                         {item.arraybtn.map((buttonItem, buttonIndex) => (
                             <button
@@ -43,16 +49,14 @@ const About: React.FC<AboutProps> = ({ data }) => {
                             </button>
                         ))}
                     </div>
-
-                    {/* Conditional rendering of components */}
                     {activeIndices[item.id] === 0 && <Description data={{id: data.id}} />}
                     {activeIndices[item.id] === 1 && <Amenities />}
-                    {/* {activeIndices[item.id] === 2 && <Add />} */}
-                    {/* {activeIndices[item.id] === 3 && <Good />} */}
-                    {/* {activeIndices[item.id] === 4 && <Location />} */}
-                    {/* {activeIndices[item.id] === 5 && <FAQ />} */}
-                    {/* {activeIndices[item.id] === 6 && <Review />} */}
-                    {/* {activeIndices[item.id] === 7 && <Availability />} */}
+                    {activeIndices[item.id] === 2 && <Add data={{id: data.id}} />}
+                    {activeIndices[item.id] === 3 && <Good />}
+                    {activeIndices[item.id] === 4 && <Location />}
+                    {activeIndices[item.id] === 5 && <Faq />}
+                    {activeIndices[item.id] === 6 && <Review data={{id: data.id}} />}
+                    {activeIndices[item.id] === 7 && <Availability data={{id: data.id}} />}
                 </div>
             ))}
         </div>

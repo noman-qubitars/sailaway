@@ -18,8 +18,8 @@ const Gallery: React.FC<GalleryProps> = ({ data }) => {
 
     const dispatch = useDispatch<AppDispatch>();
     const { yachts, hasFetched } = useSelector((state: RootState) => state.yacht);
-    const allYachts = hasFetched ? yachts.flatMap(group => group.yacht) : [];
-    const selectedYacht = allYachts[Number(data.id) - 1];
+    // const allYachts = hasFetched ? yachts.flatMap(group => group.yacht) : [];
+    const selectedYacht = yachts[Number(data.id) - 1];
 
     const maxImages = 9;
     const pictures = selectedYacht?.picturesURL || [];
@@ -53,15 +53,15 @@ const Gallery: React.FC<GalleryProps> = ({ data }) => {
         <div>
             {DetailData.map((item, index) => (
                 <div key={index}>
-                    <div className='flex flex-col justify-between h-[30rem]'>
-                        <div className='grid grid-cols-5 gap-2'>
+                    <div className='flex flex-col justify-between h-[29.7rem]'>
+                        <div className={`grid ${pictures.length <= 4 ? 'grid-cols-4' : 'grid-cols-5'} gap-2`}>
                             {/* First ID takes up 2 columns */}
                             {visiblePictures.slice(0, 1).map((arrayItem, index) => (
-                                <div key={index} className="col-span-2 row-span-2">
+                                <div key={index} className="col-span-2 row-span-2 h-[350px]">
                                     <Image
                                         src={arrayItem}
                                         alt="main-img"
-                                        className="rounded-xl h-full w-full cursor-pointer"
+                                        className="rounded-xl h-[350px] w-full cursor-pointer"
                                         width={387}
                                         height={313}
                                     />
@@ -75,7 +75,7 @@ const Gallery: React.FC<GalleryProps> = ({ data }) => {
                                         <Image
                                             src={arrayItem}
                                             alt={`img-${index}`}
-                                            className="rounded-lg w-full h-[150px] cursor-pointer"
+                                            className="rounded-lg w-full h-[170px] cursor-pointer"
                                             width={200}
                                             height={210}
                                         />
@@ -90,7 +90,7 @@ const Gallery: React.FC<GalleryProps> = ({ data }) => {
                                         <Image
                                             src={arrayItem}
                                             alt={`img-${index}`}
-                                            className="rounded-lg w-full h-[150px] cursor-pointer"
+                                            className="rounded-lg w-full h-[170px] cursor-pointer"
                                             width={200}
                                             height={210}
                                         />
@@ -114,7 +114,7 @@ const Gallery: React.FC<GalleryProps> = ({ data }) => {
 
                                             />
                                             {isLastVisible && (
-                                                <div className="absolute inset-0 font-plusjakarta flex items-center justify-center text-white bg-black/60 font-bold text-sm rounded-lg">
+                                                <div className="absolute inset-0 font-plusjakarta cursor-pointer flex items-center justify-center text-white bg-gradient-to-b from-[#022252]/80 to-[#013D70]/80 font-bold text-sm rounded-lg">
                                                     +{pictures.length - maxImages}
                                                 </div>
                                             )}
@@ -132,7 +132,7 @@ const Gallery: React.FC<GalleryProps> = ({ data }) => {
                                 </div>
                             </div>
                             <div className='mt-[12px] flex justify-between items-start'>
-                                <div className="flex items-center gap-2" >
+                                <div className="flex items-center gap-2">
                                     {arrayft.map((ft) => (
                                         <div
                                             key={ft.id}

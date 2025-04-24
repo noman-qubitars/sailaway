@@ -6,7 +6,7 @@ const DetailPage = async ({
     params: Promise<{ id: number }>
 }) => {
 
-    const { id } = await params
+    const { id } = await params;
 
     return (
         <div className="bg-white">

@@ -134,7 +134,7 @@ const Filter: React.FC = () => {
       }));
       setActiveDropdown(null);
     }
-    console.log(selectedIndex)
+    console.log(description, "calendar")
   };
 
   const getButtonLabel = (item: Item) => {
@@ -312,7 +312,7 @@ const Filter: React.FC = () => {
               {item.dropdownType === "calendar" && (
                 <>
                   <p className="text-center font-plusjakarta font-normal text-[16px] text-[#000000]">Select pick-up date - Select drop-off date</p>
-                  <Calendar onSelectDate={(value) => handleSelect(item.id, value, -1)} />
+                  <Calendar onSelectDate={(value) => handleSelect(item.id, value)} />
                 </>
               )}
 
