@@ -3,6 +3,8 @@ import Image from 'next/image';
 import { useSelector } from "react-redux";
 import type { RootState } from '@/lib/store/store';
 import { CiCalendar } from "react-icons/ci";
+import { LuShowerHead } from "react-icons/lu";
+
 
 const Gallery = () => {
 
@@ -27,6 +29,66 @@ const Gallery = () => {
             id: 3,
             icon: CiCalendar,
             label: yachtsdetail?.launchedYear ?? null,
+        },
+    ];
+
+    const arraysk = [
+        {
+            id: 1,
+            img: "/images/Detail/skipper.svg",
+            label: yachtsdetail?.crewedCharterType ? `${yachtsdetail.crewedCharterType}` : null,
+        },
+        {
+            id: 2,
+            img: "/images/Detail/cabin.svg",
+            label: yachtsdetail?.cabins ? `${yachtsdetail.cabins} Cabins` : null,
+        },
+        {
+            id: 3,
+            img: "/images/Detail/berth.svg",
+            label: yachtsdetail?.berthsCabin ? `${yachtsdetail.berthsCabin} Berths` : null,
+        },
+        {
+            id: 4,
+            img: "/images/Detail/wifi.svg",
+            label: yachtsdetail?.standardYachtEquipment?.[0]?.equipment?.name?.textEN
+                ? `${yachtsdetail.standardYachtEquipment[0]?.equipment?.name.textEN}`
+                : null,
+        },
+        {
+            id: 5,
+            img: "/images/Detail/fans.svg",
+            label: yachtsdetail?.standardYachtEquipment?.[1]?.equipment?.name?.textEN
+                ? `${yachtsdetail.standardYachtEquipment[1]?.equipment?.name.textEN}`
+                : null,
+        },
+        {
+            id: 6,
+            img: "/images/Detail/gps.svg",
+            label: yachtsdetail?.standardYachtEquipment?.[2]?.equipment?.name?.textEN
+                ? yachtsdetail.standardYachtEquipment[2].equipment.name.textEN.split(",")?.[1]?.trim()
+                : null,
+        },
+        {
+            id: 7,
+            img: "/images/Detail/stove.svg",
+            label: yachtsdetail?.standardYachtEquipment?.[3]?.equipment?.name?.textEN
+                ? `${yachtsdetail.standardYachtEquipment[3]?.equipment?.name.textEN}`
+                : null,
+        },
+        {
+            id: 8,
+            img: "/images/Detail/depth.svg",
+            label: yachtsdetail?.standardYachtEquipment?.[4]?.equipment?.name?.textEN
+                ? `${yachtsdetail.standardYachtEquipment[4]?.equipment?.name.textEN}`
+                : null,
+        },
+        {
+            id: 9,
+            img: "/images/Detail/gps.svg",
+            label: yachtsdetail?.standardYachtEquipment?.[5]?.equipment?.name?.textEN
+                ? `${yachtsdetail.standardYachtEquipment[5]?.equipment?.name.textEN}`
+                : null,
         },
     ];
 
@@ -109,7 +171,7 @@ const Gallery = () => {
                                 <p className='text-[#007ADB] font-extrabold text-[19px] font-plusjakarta'>{item.luxury}</p>
                                 <div className='flex items-center gap-1'>
                                     {item.icon && <item.icon className="text-[#012A50]" />}
-                                    <p className="text-[#012A50] font-plusjakarta font-extrabold text-[16px]">{item.location}</p>
+                                    <p className="text-[#012A50] font-plusjakarta font-extrabold text-[16px]">{yachtsdetail?.location?.name?.textEN}</p>
                                 </div>
                             </div>
                             <div className='mt-[12px] flex justify-between items-start'>
@@ -128,7 +190,7 @@ const Gallery = () => {
                                         </div>
                                     ))}
                                 </div>
-                                <div className='flex items-center gap-1 pr-[40px]'>
+                                <div className='flex items-center gap-1'>
                                     <div className='flex items-center gap-1'>
                                         {item.arraystar.map((star, index) => (
                                             <Image key={index} src={star.img} alt="img" width={10} height={10} />
@@ -139,7 +201,7 @@ const Gallery = () => {
                                 </div>
                             </div>
                             <div className="flex items-center gap-2 mt-[12px]">
-                                {item.arraysk.map((ft) => (
+                                {arraysk.map((ft) => (
                                     <div
                                         key={ft.id}
                                         className="flex items-center gap-1 border border-[#E8E8E8] bg-white py-[5px] px-[8px] rounded-md"

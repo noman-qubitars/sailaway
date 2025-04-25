@@ -18,7 +18,6 @@ const Hero: React.FC<HeroProps> = ({ id }) => {
 
     const dispatch = useDispatch<AppDispatch>();
     const { yachtsdetail, fetchedIds, loading } = useSelector((state: RootState) => state.yachtdetail);
-    console.log(yachtsdetail, "Store Data Detail");
     const [isScrolled, setIsScrolled] = useState(false);
 
     const hasFetchedRef = useRef(false);

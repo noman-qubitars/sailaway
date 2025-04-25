@@ -155,31 +155,31 @@ const Filter: React.FC = () => {
   };
 
   useEffect(() => {
-  if (!searchQuery) {
-    setPredictions([]);
-    return;
-  }
-
-  const fetchPredictions = debounce(async () => {
-    setLoading(true);
-    try {
-      const predictions = await autocomplete(searchQuery);
-      const validPredictions = predictions.filter(
-        (prediction) => prediction.place_id !== undefined
-      );
-      setPredictions(validPredictions as Prediction[]);
-    } catch (error) {
-      console.error("Failed to fetch predictions:", error);
+    if (!searchQuery) {
       setPredictions([]);
-    } finally {
-      setLoading(false);
+      return;
     }
-  }, 300);
 
-  fetchPredictions();
+    const fetchPredictions = debounce(async () => {
+      setLoading(true);
+      try {
+        const predictions = await autocomplete(searchQuery);
+        const validPredictions = predictions.filter(
+          (prediction) => prediction.place_id !== undefined
+        );
+        setPredictions(validPredictions as Prediction[]);
+      } catch (error) {
+        console.error("Failed to fetch predictions:", error);
+        setPredictions([]);
+      } finally {
+        setLoading(false);
+      }
+    }, 300);
 
-  return () => fetchPredictions.cancel();
-}, [searchQuery]);
+    fetchPredictions();
+
+    return () => fetchPredictions.cancel();
+  }, [searchQuery]);
 
 
 
@@ -262,7 +262,8 @@ const Filter: React.FC = () => {
                 <div>
                   <div className="border border-[#E7E7E7] rounded-lg flex items-center py-[8px] px-[8px] gap-2" style={{ boxShadow: "0px 4px 4px 0px #DEDEDE40" }}>
                     <IoSearch className="text-[#1E1E1E] text-[16px]" />
-                    <input type="text"
+                    <input
+                      type="text"
                       placeholder="Search location"
                       className="placeholder-[#D1D1D1] w-full outline-none border-none text-black font-semibold font-plusjakarta"
                       value={searchQuery}
@@ -294,8 +295,8 @@ const Filter: React.FC = () => {
                               key={prediction.place_id}
                               onClick={() => handleSelect(prediction.description, prediction.place_id, idx, item.id)}
                               className={`cursor-pointer font-plusjakarta font-semibold text-[13px] hover:bg-[#012A50] hover:text-white text-[#1E1E1E] mb-1.5 last:mb-0 ${selectedValues[item.id]?.placeId === prediction.place_id
-                                  ? 'bg-[#012A50] text-white'
-                                  : ''
+                                ? 'bg-[#012A50] text-white'
+                                : ''
                                 }`}
                             >
                               {prediction.description}

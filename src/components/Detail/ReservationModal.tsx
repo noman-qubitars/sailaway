@@ -33,7 +33,7 @@ const ReservationModal = () => {
                             </div>
                             <div className='flex items-center gap-1 mt-[12px]'>
                                 {item.icon && <item.icon className="text-[#012A50]" />}
-                                <p className="text-[#012A50] font-plusjakarta font-normal text-[13px]">{item.location}</p>
+                                <p className="text-[#012A50] font-plusjakarta font-normal text-[13px]">{yachtsdetail?.location?.name?.textEN}</p>
                             </div>
                             <div className='flex items-center gap-1 mt-[15px]'>
                                 {item.iconc && <item.iconc className="text-[#012A50]" />}

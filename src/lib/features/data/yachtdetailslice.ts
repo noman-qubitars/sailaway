@@ -8,7 +8,6 @@ export const yachtDetailData = createAsyncThunk(
       const response = await axios.get(
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/yacht/v1/get-yacht-detail?id=${id}`
       );
-      console.log(response.data.data, id, "testing Detail Data");
       return response.data.data;
     } catch (error: unknown) {
       const axiosError = error as AxiosError<{ message: string }>;
@@ -43,6 +42,14 @@ export interface YachtDetailGroup {
   }[];
   price: number;
   type: string;
+  standardYachtEquipment:{
+    equipment:{
+      name:{
+        textEN: string;
+      };
+    }
+    
+  }[];
 }
 
 interface YachtState {

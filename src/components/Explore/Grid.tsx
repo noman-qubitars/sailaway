@@ -217,9 +217,9 @@ const Grid = () => {
                                             </div>
                                         ))}
                                     </div>
-                                    <div className="flex items-center mt-[8px]">
+                                    <div className="flex items-center mt-[8px] h-[2rem]">
                                         <CiLocationOn className="text-[#012A50]" />
-                                        <span className="ml-1 text-[#012A50] font-plusjakarta font-extrabold text-[13px]">{yachtItem.location.name.textEN}</span>
+                                        <span className="ml-1 text-[#012A50] font-plusjakarta font-extrabold text-[13px]">{yachtItem?.location?.name?.textEN}</span>
                                     </div>
                                     <p className="mt-[16px] text-[#3D3D3D] font-normal text-[13px] font-plusjakarta">
                                         From
