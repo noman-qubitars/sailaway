@@ -204,7 +204,7 @@ const Detail = () => {
                                     </div>
                                     <div className="flex items-center mt-[12px]">
                                         <CiLocationOn className="text-[#012A50]" />
-                                        <span className="ml-1 text-[#012A50] font-plusjakarta font-extrabold text-[13px]">Monaco, French Riviera</span>
+                                        <span className="ml-1 text-[#012A50] font-plusjakarta font-extrabold text-[13px]">{yachtItem.location.name.textEN}</span>
                                     </div>
                                     <div className="flex items-center gap-2 mt-[8px]">
                                         {Box.map((ft, index) => (

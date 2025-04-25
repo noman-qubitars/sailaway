@@ -1,11 +1,7 @@
-"use client";
-
-import { useEffect } from 'react';
 import { DescriptionData } from '@/data/Detail';
 import Image from 'next/image';
-import { useSelector, useDispatch } from "react-redux";
-import { yachtData } from "@/lib/features/data/yachtslice";
-import type { RootState, AppDispatch } from '@/lib/store/store';
+import { useSelector } from "react-redux";
+import type { RootState } from '@/lib/store/store';
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -13,30 +9,15 @@ import Calendar from '../Calendar';
 import Slides from '../Slides';
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
 
-interface AvailabilityProps {
-    data: {
-        id: number;
-    };
-}
-
 interface CustomPrevArrowProps {
     onClick?: React.MouseEventHandler<HTMLButtonElement>;
     className?: string;
     style?: React.CSSProperties;
 }
 
-const Availability: React.FC<AvailabilityProps> = ({ data }) => {
+const Availability = () => {
 
-    const dispatch = useDispatch<AppDispatch>();
-    const { yachts, hasFetched } = useSelector((state: RootState) => state.yacht);
-    // const allYachts = hasFetched ? yachts.flatMap(group => group.yacht) : [];
-    const selectedYacht = yachts[Number(data.id) - 1];
-
-    useEffect(() => {
-        if (!hasFetched) {
-            dispatch(yachtData());
-        }
-    }, [dispatch, hasFetched]);
+    const { yachtsdetail } = useSelector((state: RootState) => state.yachtdetail);
 
     const CustomPrevArrow = (props: CustomPrevArrowProps) => {
         const { onClick } = props;
@@ -115,7 +96,7 @@ const Availability: React.FC<AvailabilityProps> = ({ data }) => {
                     </div>
                     <div className='mt-[34px] bg-[#EEF8FF] border border-[#D1D1D1] flex justify-between rounded-md shadow-md py-[12px] px-[16px]'>
                         <div className='flex gap-2 h-[1.6rem]'>
-                            <p className='text-[#001B48] font-extrabold text-[19px] font-plusjakarta border-r-2 border-[#001B48] pr-2'>{selectedYacht?.name}</p>
+                            <p className='text-[#001B48] font-extrabold text-[19px] font-plusjakarta border-r-2 border-[#001B48] pr-2'>{yachtsdetail?.name}</p>
                             <p className='text-[#001B48] font-extrabold text-[19px] font-plusjakarta'>{item.luxury}</p>
                         </div>
                         <div className='flex flex-col gap-3 items-end'>
@@ -126,8 +107,8 @@ const Availability: React.FC<AvailabilityProps> = ({ data }) => {
                             <div className='flex items-end flex-col'>
                                 <p className='text-[#3D3D3D] font-normal text-[13px] font-plusjakarta'>{item.starting}</p>
                                 <div className='flex items-center gap-1'>
-                                    <p className='text-[#C3974C] font-bold text-[20px] font-plusjakarta'>{selectedYacht?.seasonSpecificData?.[0]?.prices?.[0]?.price}</p>
-                                    <p className='text-[#3D3D3D] font-normal text-[13px] font-plusjakarta'>{selectedYacht?.seasonSpecificData?.[0]?.prices?.[0]?.type}</p>
+                                    <p className='text-[#C3974C] font-bold text-[20px] font-plusjakarta'>€{yachtsdetail?.seasonSpecificData?.[0]?.prices?.[0]?.price}</p>
+                                    <p className='text-[#3D3D3D] font-normal text-[13px] font-plusjakarta'>{yachtsdetail?.seasonSpecificData?.[0]?.prices?.[0]?.type}</p>
                                 </div>
                             </div>
                             <button className='bg-[#001B48] text-white cursor-pointer font-normal text-[13px] font-plusjakarta px-[24px] py-[8px] rounded-full'>

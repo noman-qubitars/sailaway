@@ -1,35 +1,16 @@
-"use client";
-
-import { useEffect } from "react";
 import { DetailData } from '@/data/Detail';
 import Image from 'next/image';
-import { useSelector, useDispatch } from "react-redux";
-import { yachtData } from "@/lib/features/data/yachtslice";
-import type { RootState, AppDispatch } from '@/lib/store/store';
+import { useSelector } from "react-redux";
+import type { RootState } from '@/lib/store/store';
 import { CiCalendar } from "react-icons/ci";
 
-interface GalleryProps {
-    data: {
-        id: number;
-    };
-}
+const Gallery = () => {
 
-const Gallery: React.FC<GalleryProps> = ({ data }) => {
-
-    const dispatch = useDispatch<AppDispatch>();
-    const { yachts, hasFetched } = useSelector((state: RootState) => state.yacht);
-    // const allYachts = hasFetched ? yachts.flatMap(group => group.yacht) : [];
-    const selectedYacht = yachts[Number(data.id) - 1];
+    const { yachtsdetail } = useSelector((state: RootState) => state.yachtdetail);
 
     const maxImages = 9;
-    const pictures = selectedYacht?.picturesURL || [];
+    const pictures = yachtsdetail?.picturesURL || [];
     const visiblePictures = pictures.slice(0, maxImages);
-
-    useEffect(() => {
-        if (!hasFetched) {
-            dispatch(yachtData());
-        }
-    }, [dispatch, hasFetched]);
 
     const arrayft = [
         {
@@ -40,12 +21,12 @@ const Gallery: React.FC<GalleryProps> = ({ data }) => {
         {
             id: 2,
             img: "/images/Home/featured-guest.svg",
-            label: selectedYacht?.maxPersons ? `${selectedYacht.maxPersons} guests` : null,
+            label: yachtsdetail?.maxPersons ? `${yachtsdetail.maxPersons} guests` : null,
         },
         {
             id: 3,
             icon: CiCalendar,
-            label: selectedYacht?.launchedYear ?? null,
+            label: yachtsdetail?.launchedYear ?? null,
         },
     ];
 

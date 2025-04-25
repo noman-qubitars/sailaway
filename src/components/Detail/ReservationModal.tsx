@@ -1,35 +1,16 @@
-"use client";
-
-import { useEffect } from "react";
 import { DetailData } from '@/data/Detail';
 import Image from 'next/image';
-import { useSelector, useDispatch } from "react-redux";
-import { yachtData } from "@/lib/features/data/yachtslice";
-import type { RootState, AppDispatch } from '@/lib/store/store';
+import { useSelector } from "react-redux";
+import type { RootState } from '@/lib/store/store';
 import { format } from "date-fns";
 
-interface ReservationProps {
-    data: {
-        id: number;
-    };
-}
+const ReservationModal = () => {
 
-const ReservationModal: React.FC<ReservationProps> = ({ data }) => {
-
-    const dispatch = useDispatch<AppDispatch>();
-    const { yachts, hasFetched } = useSelector((state: RootState) => state.yacht);
-    // const allYachts = hasFetched ? yachts.flatMap(group => group.yacht) : [];
-    const selectedYacht = yachts[Number(data.id) - 1];
+    const { yachtsdetail } = useSelector((state: RootState) => state.yachtdetail);
     const start = useSelector((state: RootState) => state.dateRange.start);
     const end = useSelector((state: RootState) => state.dateRange.end);
     const formattedStart = start ? format(start, "dd MMMM yyyy") : "";
     const formattedEnd = end ? format(end, "dd MMMM yyyy") : "";
-
-    useEffect(() => {
-        if (!hasFetched) {
-            dispatch(yachtData());
-        }
-    }, [dispatch, hasFetched]);
 
     return (
         <div>
@@ -44,7 +25,7 @@ const ReservationModal: React.FC<ReservationProps> = ({ data }) => {
                         </div>
                         <div className='py-[14px] px-[10px]'>
                             <div className='flex justify-between items-center'>
-                                <p className='text-[#0061B1] font-extrabold text-[19px] font-plusjakarta'>{selectedYacht?.name}</p>
+                                <p className='text-[#0061B1] font-extrabold text-[19px] font-plusjakarta'>{yachtsdetail?.name}</p>
                                 <div className='flex items-center gap-1'>
                                     <Image src={item.imgstar} alt='img' width={10} height={10} />
                                     <p className='text-[#1E1E1E] font-normal text-[13px] font-plusjakarta'>{item.per}</p>

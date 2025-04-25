@@ -3,15 +3,12 @@ import axios, { AxiosError } from "axios";
 
 export const yachtDetailData = createAsyncThunk(
   "yacht/fetchYachtData",
-  async (
-    { id }: { id: number },
-    { rejectWithValue }
-  ) => {
+  async ({ id }: { id: number }, { rejectWithValue }) => {
     try {
       const response = await axios.get(
         `${process.env.NEXT_PUBLIC_API_BASE_URL}/yacht/v1/get-yacht-detail?id=${id}`
       );
-      console.log(response.data.data, id, "testing Detail Data")
+      console.log(response.data.data, id, "testing Detail Data");
       return response.data.data;
     } catch (error: unknown) {
       const axiosError = error as AxiosError<{ message: string }>;
@@ -24,7 +21,7 @@ export const yachtDetailData = createAsyncThunk(
   }
 );
 
-export interface YachtGroup {
+export interface YachtDetailGroup {
   id: number;
   picturesURL: string[];
   maxPersons: number;
@@ -35,7 +32,7 @@ export interface YachtGroup {
   location: {
     name: {
       textEN: string;
-    }
+    };
   };
   name: string;
   seasonSpecificData: {
@@ -50,16 +47,18 @@ export interface YachtGroup {
 
 interface YachtState {
   loading: boolean;
-  yachts: YachtGroup[];
+  yachtsdetail: YachtDetailGroup | null;
   error: string | null;
   hasFetched: boolean;
+  fetchedIds: number[];
 }
 
 const initialState: YachtState = {
   loading: false,
-  yachts: [],
+  yachtsdetail: null,
   error: null,
   hasFetched: false,
+  fetchedIds: [],
 };
 
 const yachtDetailSlice = createSlice({
@@ -70,18 +69,22 @@ const yachtDetailSlice = createSlice({
     builder
       .addCase(yachtDetailData.pending, (state) => {
         state.loading = true;
-        state.yachts = [];
+        state.yachtsdetail = null;
         state.error = null;
       })
       .addCase(yachtDetailData.fulfilled, (state, action) => {
         state.loading = false;
-        state.yachts = action.payload;
+        state.yachtsdetail = action.payload;
         state.hasFetched = true;
+        const id = action.payload.id || null;
+        if (id && !state.fetchedIds.includes(id)) {
+          state.fetchedIds.push(id);
+        }
         state.error = null;
       })
       .addCase(yachtDetailData.rejected, (state, action) => {
         state.loading = false;
-        state.yachts = [];
+        state.yachtsdetail = null;
         state.error = action.payload as string;
       });
   },

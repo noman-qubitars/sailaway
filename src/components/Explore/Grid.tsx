@@ -248,7 +248,7 @@ const Grid = () => {
                 </div>
             )}
             <div className="flex justify-center mt-10">
-                {yachts.length > 0 && (
+                {Array.isArray(yachts) && yachts.length > 0 && (
                     <div className="flex gap-2 items-center">
                         {page > 1 && (
                             <button

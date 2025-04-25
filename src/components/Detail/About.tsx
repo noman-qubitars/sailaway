@@ -11,13 +11,7 @@ import Faq from './FAQ/Faq';
 import Review from './Reviews/Review';
 import Availability from './Availability/Availability';
 
-interface AboutProps {
-    data: {
-        id: number;
-    };
-}
-
-const About: React.FC<AboutProps> = ({ data }) => {
+const About = () => {
 
     const initialActiveIndices = DetailbtnData.reduce((acc, item) => {
         acc[item.id] = 0;
@@ -49,14 +43,14 @@ const About: React.FC<AboutProps> = ({ data }) => {
                             </button>
                         ))}
                     </div>
-                    {activeIndices[item.id] === 0 && <Description data={{id: data.id}} />}
+                    {activeIndices[item.id] === 0 && <Description />}
                     {activeIndices[item.id] === 1 && <Amenities />}
-                    {activeIndices[item.id] === 2 && <Add data={{id: data.id}} />}
+                    {activeIndices[item.id] === 2 && <Add />}
                     {activeIndices[item.id] === 3 && <Good />}
                     {activeIndices[item.id] === 4 && <Location />}
                     {activeIndices[item.id] === 5 && <Faq />}
-                    {activeIndices[item.id] === 6 && <Review data={{id: data.id}} />}
-                    {activeIndices[item.id] === 7 && <Availability data={{id: data.id}} />}
+                    {activeIndices[item.id] === 6 && <Review />}
+                    {activeIndices[item.id] === 7 && <Availability />}
                 </div>
             ))}
         </div>

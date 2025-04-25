@@ -1,30 +1,11 @@
-"use client";
-
-import { useEffect } from 'react';
 import { DescriptionData } from '@/data/Detail';
 import Image from 'next/image';
-import { useSelector, useDispatch } from "react-redux";
-import { yachtData } from "@/lib/features/data/yachtslice";
-import type { RootState, AppDispatch } from '@/lib/store/store';
+import { useSelector } from "react-redux";
+import type { RootState } from '@/lib/store/store';
 
-interface ReviewProps {
-    data: {
-        id: number;
-    };
-}
+const Review = () => {
 
-const Review: React.FC<ReviewProps> = ({ data }) => {
-
-    const dispatch = useDispatch<AppDispatch>();
-    const { yachts, hasFetched } = useSelector((state: RootState) => state.yacht);
-    // const allYachts = hasFetched ? yachts.flatMap(group => group.yacht) : [];
-    const selectedYacht = yachts[Number(data.id) - 1];
-
-    useEffect(() => {
-        if (!hasFetched) {
-            dispatch(yachtData());
-        }
-    }, [dispatch, hasFetched]);
+    const { yachtsdetail } = useSelector((state: RootState) => state.yachtdetail);
 
     return (
         <div>
@@ -39,7 +20,7 @@ const Review: React.FC<ReviewProps> = ({ data }) => {
                         <p className="font-plusjakarta font-extrabold text-[#001B48] text-[19px]">
                             {item.review.split("{label}")[0]}
                             <span className="font-bold">
-                                {selectedYacht?.name}
+                                {yachtsdetail?.name}
                             </span>
                         </p>
                     </div>

@@ -1,30 +1,11 @@
-"use client";
-
-import { useEffect } from 'react';
 import { DescriptionData } from '@/data/Detail';
 import Image from 'next/image';
-import { useSelector, useDispatch } from "react-redux";
-import { yachtData } from "@/lib/features/data/yachtslice";
-import type { RootState, AppDispatch } from '@/lib/store/store';
+import { useSelector } from "react-redux";
+import type { RootState } from '@/lib/store/store';
 
-interface AddProps {
-    data: {
-        id: number;
-    };
-}
+const Add = () => {
 
-const Add: React.FC<AddProps> = ({ data }) => {
-
-    const dispatch = useDispatch<AppDispatch>();
-    const { yachts, hasFetched } = useSelector((state: RootState) => state.yacht);
-    // const allYachts = hasFetched ? yachts.flatMap(group => group.yacht) : [];
-    const selectedYacht = yachts[Number(data.id) - 1];
-
-    useEffect(() => {
-        if (!hasFetched) {
-            dispatch(yachtData());
-        }
-    }, [dispatch, hasFetched]);
+    const { yachtsdetail } = useSelector((state: RootState) => state.yachtdetail);
 
     return (
         <div>
@@ -58,7 +39,7 @@ const Add: React.FC<AddProps> = ({ data }) => {
                                 {category.title && (
                                     <p className="font-plusjakarta font-normal text-[#1E1E1E] text-[16px] pl-[30px]">
                                         {category.title.split("{label}")[0]}{" "}
-                                        <span className="font-bold">{selectedYacht?.name}</span>
+                                        <span className="font-bold">{yachtsdetail?.name}</span>
                                         {category.title.split("{label}")[1]}
                                     </p>
                                 )}

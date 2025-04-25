@@ -1,31 +1,11 @@
-"use client";
-
-import { useEffect } from 'react';
 import { DescriptionData } from '@/data/Detail';
 import Image from 'next/image';
-import { useSelector, useDispatch } from "react-redux";
-import { yachtData } from "@/lib/features/data/yachtslice";
-import type { RootState, AppDispatch } from '@/lib/store/store';
+import { useSelector } from "react-redux";
+import type { RootState } from '@/lib/store/store';
 
-interface DescriptionProps {
-    data: {
-        id: number;
-    };
-}
+const Description = () => {
 
-const Description: React.FC<DescriptionProps> = ({ data }) => {
-
-    const dispatch = useDispatch<AppDispatch>();
-    const { yachts, hasFetched } = useSelector((state: RootState) => state.yacht);
-    // const allYachts = hasFetched ? yachts.flatMap(group => group.yacht) : [];
-    const selectedYacht = yachts[Number(data.id) - 1];
-
-    useEffect(() => {
-        if (!hasFetched) {
-            dispatch(yachtData());
-        }
-    }, [dispatch, hasFetched]);
-
+    const { yachtsdetail } = useSelector((state: RootState) => state.yachtdetail);
 
     return (
         <div>
@@ -45,7 +25,7 @@ const Description: React.FC<DescriptionProps> = ({ data }) => {
                     <p className="font-plusjakarta font-normal text-[#1E1E1E] text-[16px] mt-[12px]">
                         {item.desp.split("{label}")[0]}
                         <span className="font-bold">
-                            {selectedYacht?.name}
+                            {yachtsdetail?.name}
                         </span>
                         {item.desp.split("{label}")[1]}
                         <span className="font-bold">
@@ -55,7 +35,7 @@ const Description: React.FC<DescriptionProps> = ({ data }) => {
                     <p className="font-plusjakarta font-normal text-[#1E1E1E] text-[16px] mt-[12px]">
                         {item.despt?.split("{label}")[0]}
                         <span className="font-bold">
-                            {selectedYacht?.name}
+                            {yachtsdetail?.name}
                         </span>
                         {item.despt?.split("{label}")[1]}
                     </p>
