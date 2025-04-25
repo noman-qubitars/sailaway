@@ -3,7 +3,6 @@ import Image from 'next/image';
 import { useSelector } from "react-redux";
 import type { RootState } from '@/lib/store/store';
 import { CiCalendar } from "react-icons/ci";
-import { LuShowerHead } from "react-icons/lu";
 
 
 const Gallery = () => {
