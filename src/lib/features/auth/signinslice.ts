@@ -9,7 +9,7 @@ export const signinUser = createAsyncThunk(
   ) => {
     try {
       const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/users/user/v1/signin`,
+        `https://rizwan.thedevapp.online/users/user/v1/signin`,
         credentials
       );
       console.log(response.data, "response data");

@@ -9,7 +9,7 @@ export const yachtData = createAsyncThunk(
   ) => {
     try {
       const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/yacht/v1/get-all-yachts?page=${page}&limit=${limit}`
+        `https://rizwan.thedevapp.online/yacht/v1/get-all-yachts?page=${page}&limit=${limit}`
       );
       return response.data.data;
     } catch (error: unknown) {

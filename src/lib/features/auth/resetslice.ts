@@ -9,7 +9,7 @@ export const resetUser = createAsyncThunk(
   ) => {
     try {
       const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/users/user/v1/reset-password`,
+        `https://rizwan.thedevapp.online/users/user/v1/reset-password`,
         credentials
       );
       if(response?.data.error){

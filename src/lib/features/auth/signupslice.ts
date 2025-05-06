@@ -14,7 +14,7 @@ export const signupUser = createAsyncThunk(
   ) => {
     try {
       const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}/users/user/v1/signup`,
+        `https://rizwan.thedevapp.online/users/user/v1/signup`,
         credentials
       );
       if (response?.data.error) {

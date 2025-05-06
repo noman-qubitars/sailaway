@@ -13,7 +13,7 @@ export const otpUser = createAsyncThunk(
           ? "/users/user/v1/varify-signup"
           : "/users/user/v1/varify-otp";
       const response = await axios.post(
-        `${process.env.NEXT_PUBLIC_API_BASE_URL}${endpoint}`,
+        `https://rizwan.thedevapp.online/${endpoint}`,
         {email, otp}
       );
       if (response?.data.error) {
