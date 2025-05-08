@@ -10,8 +10,8 @@ export const otpUser = createAsyncThunk(
     try {
       const endpoint =
         mode === "signup"
-          ? "/users/user/v1/varify-signup"
-          : "/users/user/v1/varify-otp";
+          ? "users/user/v1/varify-signup"
+          : "users/user/v1/varify-otp";
       const response = await axios.post(
         `https://rizwan.thedevapp.online/${endpoint}`,
         {email, otp}
